@@ -479,18 +479,14 @@
       align-items: center;
       padding: 32px 24px calc(var(--view-title-clearance, 150px) + 48px);
       scrollbar-width: thin;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 calc(100% - var(--view-fade-top)),
-        transparent calc(100% - var(--view-fade-bottom))
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 calc(100% - var(--view-fade-top)),
-        transparent calc(100% - var(--view-fade-bottom))
-      );
+      -webkit-mask-image: linear-gradient(to bottom,
+          #000 0%,
+          #000 calc(100% - var(--view-fade-top)),
+          transparent calc(100% - var(--view-fade-bottom)));
+      mask-image: linear-gradient(to bottom,
+          #000 0%,
+          #000 calc(100% - var(--view-fade-top)),
+          transparent calc(100% - var(--view-fade-bottom)));
     }
 
     .scroll-fade-blur {
@@ -557,7 +553,7 @@
       text-transform: uppercase;
     }
 
-    .resume-entry + .resume-entry {
+    .resume-entry+.resume-entry {
       margin-top: 16px;
     }
 
@@ -733,32 +729,6 @@
       width: 100%;
     }
 
-    .carousel-stage::before,
-    .carousel-stage::after {
-      position: absolute;
-      z-index: 5;
-      top: 44px;
-      bottom: 20px;
-      width: clamp(84px, 13.5vw, 185px);
-      background: rgba(0, 0, 0, 0.001);
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
-      pointer-events: none;
-      content: "";
-    }
-
-    .carousel-stage::before {
-      left: 0;
-      -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
-    }
-
-    .carousel-stage::after {
-      right: 0;
-      -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
-      mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
-    }
-
     .grid {
       position: relative;
       z-index: 1;
@@ -774,6 +744,8 @@
       scroll-snap-type: none;
       scrollbar-width: none;
       overflow-anchor: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 clamp(24px, 7vw, 110px), #000 calc(100% - clamp(24px, 7vw, 110px)), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 clamp(24px, 7vw, 110px), #000 calc(100% - clamp(24px, 7vw, 110px)), transparent 100%);
     }
 
     .grid::-webkit-scrollbar {
@@ -941,6 +913,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: blur(var(--carousel-blur, 0px));
       transition: filter 0.3s ease;
     }
 
@@ -959,7 +932,7 @@
     .grid:has(.project-card.is-active) .project-card:not(.is-active) .tile video,
     .grid:has(.project-card:focus-within) .project-card:not(:focus-within) .tile img,
     .grid:has(.project-card:focus-within) .project-card:not(:focus-within) .tile video {
-      filter: grayscale(1) blur(2px);
+      filter: grayscale(1) blur(calc(var(--carousel-blur, 0px) + 2px));
     }
 
     .grid:has(.project-card.is-active) .project-card.is-active .tile img,
@@ -1199,16 +1172,11 @@
         grid-row: 2;
       }
 
-      .carousel-stage::before,
-      .carousel-stage::after {
-        top: 36px;
-        bottom: 20px;
-        width: clamp(16px, 6.5vw, 36px);
-      }
-
       .grid {
         gap: 12px;
         padding: 32px 0 16px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
       }
 
       .project-card {
@@ -1223,6 +1191,12 @@
         right: 16px;
         bottom: clamp(16px, 2vh, 28px);
         font-size: clamp(52px, 15vw, 96px);
+      }
+
+      body[data-view="home"] .view-title {
+        max-width: none;
+        white-space: nowrap;
+        font-size: clamp(28px, 11.5vw, 68px);
       }
 
       .project-details h2 {
@@ -1396,6 +1370,7 @@
         <p>
           I'm a motion designer and video editor studying Cognitive Science at UC San Diego.
           I'm passionate about creating engaging visual content and telling stories through motion.
+          I will add more stuff here soon. :P
         </p>
       </section>
 
@@ -1412,7 +1387,8 @@
             <p class="resume-contact">
               San Diego, CA &bull;
               <a href="mailto:isaiahnafarrete@gmail.com">isaiahnafarrete@gmail.com</a> &bull;
-              <a href="https://www.linkedin.com/in/isaiahnafarrete/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
+              <a href="https://www.linkedin.com/in/isaiahnafarrete/" target="_blank"
+                rel="noopener noreferrer">LinkedIn</a> &bull;
               <a href="tel:+16198661086">(619) 866-1086</a>
             </p>
           </header>
@@ -1429,8 +1405,10 @@
           <section class="resume-section" aria-labelledby="resume-skills">
             <h2 id="resume-skills">Skills &amp; Qualifications</h2>
             <ul class="resume-bullets">
-              <li>High-capacity crowd management (up to ~19,000 attendees), on-the-ground communication, two-way radio/walkie etiquette</li>
-              <li>Technical skills in Adobe After Effects, Adobe Photoshop, Adobe Premiere Pro, SOLIDWORKS, MATLAB, FL Studio, Google Workspace, DaVinci Resolve, Instagram, TikTok, Facebook</li>
+              <li>High-capacity crowd management (up to ~19,000 attendees), on-the-ground communication, two-way
+                radio/walkie etiquette</li>
+              <li>Technical skills in Adobe After Effects, Adobe Photoshop, Adobe Premiere Pro, SOLIDWORKS, MATLAB, FL
+                Studio, Google Workspace, DaVinci Resolve, Instagram, TikTok, Facebook</li>
               <li>Experience with multitasking in busy environments from leadership activities</li>
               <li>Strong interpersonal and teamwork skills in student clubs and community service</li>
             </ul>
@@ -1446,9 +1424,12 @@
               </div>
               <p class="resume-org">UC San Diego | La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Drive event media production, sponsorship timelines, and intern mentorship across ASCE campus and festival campaigns</li>
-                <li>Mentor and delegate tasks to Media Interns while supporting directors across campaign rollouts and event logistics</li>
-                <li>Uphold ASCE branding standards across digital rollouts, live festival screens, and promotional assets for major events</li>
+                <li>Drive event media production, sponsorship timelines, and intern mentorship across ASCE campus and
+                  festival campaigns</li>
+                <li>Mentor and delegate tasks to Media Interns while supporting directors across campaign rollouts and
+                  event logistics</li>
+                <li>Uphold ASCE branding standards across digital rollouts, live festival screens, and promotional
+                  assets for major events</li>
               </ul>
             </article>
 
@@ -1459,9 +1440,12 @@
               </div>
               <p class="resume-org">UC San Diego | La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Coordinated closely with directors and production crew via headset during live ESPN broadcasts ensuring precise execution</li>
-                <li>Operated professional broadcast equipment including Hitachi cameras and Yamaha CL1 audio mixing consoles</li>
-                <li>Assist with pre-game setup and post-game breakdown of broadcast equipment and safely transporting sensitive equipment</li>
+                <li>Coordinated closely with directors and production crew via headset during live ESPN broadcasts
+                  ensuring precise execution</li>
+                <li>Operated professional broadcast equipment including Hitachi cameras and Yamaha CL1 audio mixing
+                  consoles</li>
+                <li>Assist with pre-game setup and post-game breakdown of broadcast equipment and safely transporting
+                  sensitive equipment</li>
               </ul>
             </article>
 
@@ -1472,10 +1456,14 @@
               </div>
               <p class="resume-org">UCSD Associated Students Concerts and Events | La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Captured live event videography during Sun God Festival (~19,000 attendees) to produce post-event promotional content</li>
-                <li>Produce and edit high-energy promotional videos and motion graphics using Adobe After Effects and DaVinci Resolve</li>
-                <li>Create custom 2D animations and visual assets that maintain ASCE brand standards across diverse social media platforms</li>
-                <li>Manage post-production workflows and audio syncing while meeting strict marketing deadlines for upcoming events</li>
+                <li>Captured live event videography during Sun God Festival (~19,000 attendees) to produce post-event
+                  promotional content</li>
+                <li>Produce and edit high-energy promotional videos and motion graphics using Adobe After Effects and
+                  DaVinci Resolve</li>
+                <li>Create custom 2D animations and visual assets that maintain ASCE brand standards across diverse
+                  social media platforms</li>
+                <li>Manage post-production workflows and audio syncing while meeting strict marketing deadlines for
+                  upcoming events</li>
               </ul>
             </article>
           </section>
@@ -1490,8 +1478,10 @@
               </div>
               <p class="resume-org">UC San Diego | La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Assist students, alumni and visitors by answering inquiries, providing campus navigation and directional guidance</li>
-                <li>Maintaining secure building operations by managing elevator access, scanning visitors in and out while ensuring safety</li>
+                <li>Assist students, alumni and visitors by answering inquiries, providing campus navigation and
+                  directional guidance</li>
+                <li>Maintaining secure building operations by managing elevator access, scanning visitors in and out
+                  while ensuring safety</li>
                 <li>Coordinate with Welcome Center administration to assist with event setup and breakdown</li>
               </ul>
             </article>
@@ -1504,8 +1494,10 @@
               <p class="resume-org">Pho Cow Cali | La Jolla, CA</p>
               <ul class="resume-bullets">
                 <li>Greeted and served over 100+ guests daily, ensuring all customer needs and inquiries were met</li>
-                <li>Provided safe and efficient food service, serving hot entrees, specialized dishes and beverages to customers</li>
-                <li>Managed high volumes of orders using a specialized POS system to accurately process customer orders</li>
+                <li>Provided safe and efficient food service, serving hot entrees, specialized dishes and beverages to
+                  customers</li>
+                <li>Managed high volumes of orders using a specialized POS system to accurately process customer orders
+                </li>
               </ul>
             </article>
 
@@ -1517,7 +1509,8 @@
               <p class="resume-org">COTTON:ON | La Jolla, CA</p>
               <ul class="resume-bullets">
                 <li>Assisted customers with product selection, sizing, and styling to meet individual needs</li>
-                <li>Worked collaboratively with team members to meet daily sales goals and store performance targets</li>
+                <li>Worked collaboratively with team members to meet daily sales goals and store performance targets
+                </li>
                 <li>Operated POS systems to complete purchases, returns, and exchanges efficiently</li>
               </ul>
             </article>
@@ -1531,8 +1524,10 @@
               <ul class="resume-bullets">
                 <li>Engaged with guests to promote and sell merchandise, ensuring a positive shopping experience</li>
                 <li>Managed credit transactions accurately, processing sales using POS equipment</li>
-                <li>Maintained a clean and organized sales floor, restocking merchandise and ensuring attractive displays</li>
-                <li>Addressed guest inquiries and resolved minor issues but escalating complex problems to supervisors as needed</li>
+                <li>Maintained a clean and organized sales floor, restocking merchandise and ensuring attractive
+                  displays</li>
+                <li>Addressed guest inquiries and resolved minor issues but escalating complex problems to supervisors
+                  as needed</li>
               </ul>
             </article>
           </section>
@@ -1547,9 +1542,12 @@
               </div>
               <p class="resume-org">Out the Archive | La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Manage a 4-person marketing intern team to plan and execute social media campaigns for Out the Archive events</li>
-                <li>Produce promotional videos, motion graphics, and social media posts to drive campus engagement and attendance</li>
-                <li>Coordinate strategic campaign rollouts and content calendars with executive leadership across organization events</li>
+                <li>Manage a 4-person marketing intern team to plan and execute social media campaigns for Out the
+                  Archive events</li>
+                <li>Produce promotional videos, motion graphics, and social media posts to drive campus engagement and
+                  attendance</li>
+                <li>Coordinate strategic campaign rollouts and content calendars with executive leadership across
+                  organization events</li>
               </ul>
             </article>
 
@@ -1560,9 +1558,12 @@
               </div>
               <p class="resume-org">YONDER Dynamics | University of California San Diego &ndash; La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Collaborate with a multidisciplinary team of 10+ members to design and develop mechanical components for a Mars rover</li>
-                <li>Operate UCSD Makerspace equipment, including laser cutters and 3D printers, to manufacture rover components efficiently</li>
-                <li>Utilize SolidWorks to create highly detailed and functional CAD models optimized for 3D printing and prototyping</li>
+                <li>Collaborate with a multidisciplinary team of 10+ members to design and develop mechanical components
+                  for a Mars rover</li>
+                <li>Operate UCSD Makerspace equipment, including laser cutters and 3D printers, to manufacture rover
+                  components efficiently</li>
+                <li>Utilize SolidWorks to create highly detailed and functional CAD models optimized for 3D printing and
+                  prototyping</li>
               </ul>
             </article>
 
@@ -1573,9 +1574,12 @@
               </div>
               <p class="resume-org">Out the Archive | University of California San Diego &ndash; La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Brainstormed and collaborated with marketing directors to design and curate promotional material for club events</li>
-                <li>Produced and edited videos and graphics utilizing softwares like Adobe After Effects and Adobe Photoshop</li>
-                <li>Coordinated with club executive directors to ensure all produced content aligns with the club&rsquo;s visual identity</li>
+                <li>Brainstormed and collaborated with marketing directors to design and curate promotional material for
+                  club events</li>
+                <li>Produced and edited videos and graphics utilizing softwares like Adobe After Effects and Adobe
+                  Photoshop</li>
+                <li>Coordinated with club executive directors to ensure all produced content aligns with the
+                  club&rsquo;s visual identity</li>
               </ul>
             </article>
 
@@ -1586,9 +1590,12 @@
               </div>
               <p class="resume-org">Out the Archive | University of California San Diego &ndash; La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Collaborated with 20+ music hive members to write lyrics, produce, compose and arrange original songs</li>
-                <li>Contributed to the development of 12+ tracks for a collaborative album by assisting in songwriting or track arrangement</li>
-                <li>Utilized Digital Audio Workstations to produce songs including song structure, recording vocals and instruments</li>
+                <li>Collaborated with 20+ music hive members to write lyrics, produce, compose and arrange original
+                  songs</li>
+                <li>Contributed to the development of 12+ tracks for a collaborative album by assisting in songwriting
+                  or track arrangement</li>
+                <li>Utilized Digital Audio Workstations to produce songs including song structure, recording vocals and
+                  instruments</li>
               </ul>
             </article>
 
@@ -1599,8 +1606,10 @@
               </div>
               <p class="resume-org">UCSD Kaibigang Pilipino Club | La Jolla, CA</p>
               <ul class="resume-bullets">
-                <li>Brainstormed creative concepts and ideas with officers to attract 1,000+ attendees to large scale events</li>
-                <li>Utilized Instagram and TikTok to raise awareness for organization events by publishing promotional graphics and videos</li>
+                <li>Brainstormed creative concepts and ideas with officers to attract 1,000+ attendees to large scale
+                  events</li>
+                <li>Utilized Instagram and TikTok to raise awareness for organization events by publishing promotional
+                  graphics and videos</li>
                 <li>Managed a KP Formals Instagram account by monitoring comments, messages and engagement</li>
               </ul>
             </article>
@@ -1851,11 +1860,14 @@
         };
 
         if (cardVideo) {
-          cardVideo.addEventListener("canplay", function () {
-            if (canPlayCarouselVideos() && itemData.absOffset <= 1.55 && cardVideo.paused) {
+          function tryPlayOnReady() {
+            if (canPlayCarouselVideos() && itemData.absOffset <= getPlayableCarouselOffset() && cardVideo.paused) {
               playCarouselVideo(cardVideo);
             }
-          });
+          }
+          cardVideo.addEventListener("loadedmetadata", tryPlayOnReady);
+          cardVideo.addEventListener("loadeddata", tryPlayOnReady);
+          cardVideo.addEventListener("canplay", tryPlayOnReady);
         }
 
         return itemData;
@@ -2150,6 +2162,17 @@
 
       function updateViewTitleClearance() {
         if (!mainElement || !viewTitle) return;
+        viewTitle.style.fontSize = "";
+        if (window.innerWidth <= 760 && currentView === "home") {
+          var availableWidth = mainElement.clientWidth - 32;
+          if (availableWidth > 0 && viewTitle.scrollWidth > availableWidth) {
+            var currentFontSize = parseFloat(window.getComputedStyle(viewTitle).fontSize);
+            if (currentFontSize > 0) {
+              var fittedSize = Math.max(20, Math.floor(currentFontSize * (availableWidth / viewTitle.scrollWidth)));
+              viewTitle.style.fontSize = fittedSize + "px";
+            }
+          }
+        }
         var mainRect = mainElement.getBoundingClientRect();
         var titleRect = viewTitle.getBoundingClientRect();
         if (mainRect.height > 0 && titleRect.height > 0) {
@@ -2637,6 +2660,14 @@
         }
       }
 
+      function isMobileViewport() {
+        return window.innerWidth <= 760;
+      }
+
+      function getPlayableCarouselOffset() {
+        return isMobileViewport() ? 0.75 : 1.55;
+      }
+
       function canPlayCarouselVideos() {
         return cardsRevealed && currentView === "home" && !projectDialog.open && !document.hidden;
       }
@@ -2648,8 +2679,34 @@
         }
       }
 
+      function resumeVisibleCarouselVideos() {
+        if (!canPlayCarouselVideos()) return;
+        var playThreshold = getPlayableCarouselOffset();
+        for (var i = 0; i < carouselCards.length; i++) {
+          var item = carouselCards[i];
+          var video = item.video;
+          if (!video || item.absOffset > playThreshold) continue;
+          if (!item.loaded && item.videoSrc) {
+            video.autoplay = true;
+            video.preload = "auto";
+            video.src = item.videoSrc;
+            item.loaded = true;
+            video.load();
+          }
+          if (video.paused) {
+            playCarouselVideo(video);
+          }
+        }
+      }
+
       function syncCarouselVideos(entries) {
         var canPlay = canPlayCarouselVideos();
+        var mobile = isMobileViewport();
+        var playThreshold = mobile ? 0.75 : 1.55;
+        var loadThreshold = mobile ? 1.25 : 1.85;
+        var unloadThreshold = mobile ? 2.2 : 3.2;
+        var pauseThreshold = mobile ? 0.95 : 1.65;
+
         entries.sort(function (a, b) {
           return a.absOffset - b.absOffset;
         });
@@ -2663,11 +2720,12 @@
           var dist = entry.absOffset;
           item.absOffset = dist;
 
-          if (dist > 3.2) {
+          if (dist > unloadThreshold) {
             if (item.loaded) {
               if (!video.paused) {
                 video.pause();
               }
+              video.autoplay = false;
               video.removeAttribute("src");
               video.load();
               item.loaded = false;
@@ -2675,9 +2733,10 @@
             continue;
           }
 
-          if (dist <= 1.85) {
-            var desiredPreload = dist <= 1.55 ? "auto" : "metadata";
+          if (dist <= loadThreshold) {
+            var desiredPreload = dist <= playThreshold ? "auto" : "metadata";
             if (!item.loaded && item.videoSrc) {
+              video.autoplay = canPlay && dist <= playThreshold;
               video.preload = desiredPreload;
               video.src = item.videoSrc;
               item.loaded = true;
@@ -2687,11 +2746,13 @@
             }
           }
 
-          if (canPlay && dist <= 1.55) {
+          if (canPlay && dist <= playThreshold) {
+            video.autoplay = true;
             if (video.paused) {
               playCarouselVideo(video);
             }
-          } else if (!video.paused && (!canPlay || dist > 1.65)) {
+          } else if (!video.paused && (!canPlay || dist > pauseThreshold)) {
+            video.autoplay = false;
             video.pause();
           }
         }
@@ -2720,10 +2781,12 @@
           var scale = 1 - distance * 0.18;
           var rotation = Math.max(-36, Math.min(36, -offset * 28));
           var depth = Math.max(1, Math.round(100 - absOffset * 20));
+          var blurPx = absOffset <= 0.45 ? 0 : Math.min(7, (absOffset - 0.45) * 8);
 
           card.style.setProperty("--carousel-scale", scale.toFixed(3));
           card.style.setProperty("--carousel-rotation", rotation.toFixed(2) + "deg");
           card.style.setProperty("--carousel-depth", String(depth));
+          card.style.setProperty("--carousel-blur", blurPx.toFixed(2) + "px");
 
           if (item.video) {
             videoEntries.push({ item: item, absOffset: absOffset });
@@ -2977,8 +3040,10 @@
           playButtonHoverSound(button);
         }
       });
+      document.addEventListener("touchstart", resumeVisibleCarouselVideos, { passive: true });
       document.addEventListener("pointerdown", function (event) {
         updatePointerPosition(event, true);
+        resumeVisibleCarouselVideos();
       });
       document.addEventListener("pointerout", function (event) {
         if (
@@ -3080,10 +3145,10 @@
         }
 
         currentView = view;
+        document.body.dataset.view = view;
         if (viewChanged) {
           transitionViewTitle(view, Boolean(previousView));
         }
-        document.body.dataset.view = view;
 
         views.forEach(function (name) {
           document.getElementById(name).hidden = name !== view;
