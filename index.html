@@ -1,134 +1,2788 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="intro-active">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Isaiah</title>
-<style>
-:root{--bg:#f6f6f3;--fg:#141414;--mute:#7a7a75;--line:#d9d9d3;--acc:#2f5bff;
- box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--fg:#ececE8;--mute:#8a8a84;--line:#2a2a28}}
-:root[data-theme="dark"]{--bg:#0d0d0d;--fg:#ececE8;--mute:#8a8a84;--line:#2a2a28}
-*{box-sizing:border-box}
-html{color-scheme:light dark}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;transition:background .2s,color .2s}
-main{max-width:640px;margin:0 auto;padding:28px 20px 72px}
-a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
-a:hover,button:hover{color:var(--acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-nav,.tools{display:flex;gap:18px;flex-wrap:wrap}
-nav{margin-bottom:56px}
-button{font:inherit;color:var(--mute);background:none;border:0;padding:0;cursor:pointer}
-nav button[aria-current="page"]{color:var(--fg);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:5px}
-h1{font-size:clamp(26px,6vw,34px);line-height:1.15;font-weight:600;margin:0 0 24px;letter-spacing:-.02em}
-p{margin:0 0 16px}
-.mute{color:var(--mute)}
-section[hidden]{display:none}
-ul.list{list-style:none;margin:28px 0;padding:0}
-ul.list li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
-ul.list .d,ul.list .t{color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:28px 0}
-.tile{aspect-ratio:4/3;background:var(--line);display:flex;align-items:flex-end;padding:10px;font-size:13px;color:var(--mute);transition:background .2s}
-.tile:hover{background:var(--acc);color:#fff}
-footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description"
+    content="Portfolio of Isaiah Nafarrette, a motion designer and video editor studying Cognitive Science at UC San Diego.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="isaiah nafarrete">
+  <meta property="og:description"
+    content="Motion design and video work by Isaiah Nafarrette, a Cognitive Science student at UC San Diego.">
+  <title>isaiah nafarrete</title>
+
+  <style>
+    /* Theme colors */
+    :root {
+      --bg: #f6f6f3;
+      --sidebar-bg: #eaeae5;
+      --fg: #141414;
+      --mute: #7a7a75;
+      --line: #d9d9d3;
+      --acc: #2f5bff;
+
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Dark theme colors */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0d0d;
+        --sidebar-bg: #050505;
+        --fg: #ecece8;
+        --mute: #8a8a84;
+        --line: #2a2a28;
+      }
+    }
+
+    /* Base styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      overflow: hidden;
+      color-scheme: light dark;
+    }
+
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--acc);
+      text-underline-offset: 3px;
+    }
+
+    a:hover,
+    button:hover {
+      color: var(--acc);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 3px;
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(22px, 5vw, 30px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    p {
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+
+    button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--mute);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .intro-screen {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #000;
+      color: #fff;
+      animation: intro-screen-exit 1.3s ease 2.7s both;
+    }
+
+    .intro-screen span {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: -0.05em;
+      animation: intro-title 3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .intro-active main {
+      opacity: 0;
+      animation: page-reveal 0.8s ease 4.95s both;
+    }
+
+    .intro-active .project-card {
+      opacity: 0;
+      animation: project-card-reveal 0.55s ease 4.95s both;
+    }
+
+    .intro-active .sidebar-bg {
+      transform: translateX(-100%);
+      animation: sidebar-bg-reveal 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 4s both;
+    }
+
+    .intro-active .sidebar-heading {
+      opacity: 0;
+      animation: sidebar-heading-reveal 0.7s ease 4.4s both;
+    }
+
+    .intro-active .sidebar-heading::before {
+      transform: scaleX(0);
+      animation: sidebar-heading-highlight 0.55s ease-in 4.95s both;
+    }
+
+    .intro-active .floating-nav {
+      opacity: 0;
+      animation: page-reveal 0.65s ease 4.95s both;
+    }
+
+    .intro-active .sidebar-copy {
+      opacity: 0;
+      animation: sidebar-copy-reveal 0.25s ease both;
+    }
+
+    .intro-active .sidebar-copy:nth-of-type(1) {
+      animation-delay: 5.15s;
+    }
+
+    .intro-active .sidebar-copy:nth-of-type(2) {
+      animation-delay: 5.35s;
+    }
+
+    .intro-active .sidebar-copy:nth-of-type(3) {
+      animation-delay: 5.55s;
+    }
+
+    @keyframes intro-title {
+      0% {
+        color: #e93378;
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      22% {
+        color: #fff;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      76% {
+        color: #fff;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      100% {
+        color: #e93378;
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+    }
+
+    @keyframes intro-screen-exit {
+      from {
+        clip-path: inset(0 0 0 0);
+      }
+
+      to {
+        clip-path: inset(0 0 100% 0);
+      }
+    }
+
+    @keyframes page-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes project-card-reveal {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes title-rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sidebar-heading-reveal {
+      from {
+        opacity: 0;
+        transform: translateX(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes sidebar-heading-highlight {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes sidebar-bg-reveal {
+      from {
+        transform: translateX(-100%);
+      }
+
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes sidebar-copy-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mute {
+      color: var(--mute);
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 21;
+      top: 12px;
+      left: 12px;
+      padding: 8px 12px;
+      transform: translateY(calc(-100% - 16px));
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    .empty-state {
+      color: var(--mute);
+    }
+
+    /* Scrollable content */
+    .layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      grid-column: 1;
+      grid-row: 1;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      padding: 16px 8px 16px 16px;
+    }
+
+    .sidebar-bg {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-right: 1px solid #fff;
+      background: var(--sidebar-bg);
+      pointer-events: none;
+    }
+
+    .sidebar-heading {
+      position: relative;
+      display: table;
+      isolation: isolate;
+      margin: 0 0 8px 8px;
+      color: #fff;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+    }
+
+    .sidebar-heading::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: #e93378;
+      content: "";
+      transform-origin: left center;
+    }
+
+    main {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      margin: 0;
+      padding: 16px 20px;
+    }
+
+    body[data-view="home"] main {
+      padding: 16px 0;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .floating-nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: Helvetica, Arial, sans-serif;
+      letter-spacing: -0.05em;
+      padding: 8px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      isolation: isolate;
+    }
+
+    .sidebar-copy {
+      max-width: 250px;
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    .nav-highlight {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-radius: 0;
+      background: var(--fg);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        width 0.24s ease,
+        height 0.24s ease,
+        transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.12s ease;
+    }
+
+    .floating-nav button {
+      position: relative;
+      z-index: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: var(--line);
+      color: var(--fg);
+      font-family: inherit;
+      letter-spacing: inherit;
+      white-space: nowrap;
+    }
+
+    .floating-nav button[aria-current="page"] {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .floating-nav button.is-highlighted {
+      background: transparent;
+      color: var(--bg);
+    }
+
+    section[hidden] {
+      display: none;
+    }
+
+    main>section {
+      position: relative;
+      z-index: 1;
+    }
+
+    main>section:not(#home) {
+      position: relative;
+      min-height: 100%;
+      text-align: center;
+    }
+
+    /* Project list */
+    ul.list {
+      margin: 28px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul.list li {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    ul.list .d,
+    ul.list .t {
+      color: var(--mute);
+    }
+
+    /* Project carousel */
+    #home {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 100%;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #home[hidden] {
+      display: none;
+    }
+
+    .view-title {
+      position: absolute;
+      z-index: 0;
+      right: clamp(12px, 3vw, 48px);
+      bottom: clamp(20px, 2vh, 30px);
+      width: max-content;
+      max-width: 90%;
+      margin: 0;
+      padding: 0;
+      color: var(--mute);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: clamp(60px, 11vw, 176px);
+      font-weight: 600;
+      line-height: 0.78;
+      letter-spacing: -0.08em;
+      text-align: right;
+      white-space: pre-line;
+      pointer-events: none;
+    }
+
+    .view-title-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .view-title-char {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .view-title-char-inner {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.26s ease-out,
+        transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--char-delay, 0ms);
+      will-change: transform, opacity;
+    }
+
+    .view-title.is-visible .view-title-char-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .view-title.is-leaving .view-title-char-inner {
+      opacity: 0;
+      transform: translateY(-32px);
+      transition:
+        opacity 0.28s ease-in,
+        transform 0.36s cubic-bezier(0.45, 0, 1, 1);
+      transition-delay: var(--char-delay, 0ms);
+    }
+
+    .cursor-trail-layer {
+      position: fixed;
+      z-index: 2147483647;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    main>section:not(#home)>h1 {
+      animation: title-rise-in 0.45s ease both;
+    }
+
+    .carousel-counter {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin: 0 0 15px;
+      padding: 0;
+      border: 1px solid #e93378;
+      color: #e93378;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: clamp(22px, 2.6vw, 34px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .carousel-counter-window {
+      height: 1em;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .carousel-counter-track {
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(0, calc(-1 * var(--counter-index, 0) * 1em), 0);
+      will-change: transform;
+    }
+
+    .carousel-counter-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 1em;
+      line-height: 1;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .carousel-stage::before,
+    .carousel-stage::after {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      bottom: 0;
+      width: clamp(84px, 13.5vw, 185px);
+      background: rgba(0, 0, 0, 0.001);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      pointer-events: none;
+      content: "";
+    }
+
+    .carousel-stage::before {
+      left: 0;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+    }
+
+    .carousel-stage::after {
+      right: 0;
+      -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+      mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+    }
+
+    .grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.7vw, 24px);
+      width: 100%;
+      margin: 0;
+      padding: 40px 0 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      perspective: 1400px;
+      scroll-snap-type: none;
+      scrollbar-width: none;
+      overflow-anchor: none;
+    }
+
+    .grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .project-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      flex: 0 0 min(54vw, 680px, calc(100% - 32px));
+      width: auto;
+      margin: 0;
+      padding-block: 4px;
+      min-width: 0;
+      z-index: var(--carousel-depth, 1);
+      transform:
+        rotateY(var(--carousel-rotation, 0deg)) scale(var(--carousel-scale, 1));
+      backface-visibility: hidden;
+      scroll-snap-align: center;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .project-card.is-active,
+    .project-card:focus-within {
+      z-index: 1000;
+      transform:
+        rotateY(var(--carousel-rotation, 0deg)) scale(calc(var(--carousel-scale, 1) * 1.08));
+    }
+
+    .project-card.is-leaving {
+      z-index: var(--carousel-depth, 1);
+    }
+
+    .project-card.is-leaving .project-details {
+      clip-path: inset(100% 0 0 0);
+      transform: none;
+      visibility: visible;
+      pointer-events: none;
+      transition:
+        clip-path 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .project-card.is-leaving .project-info {
+      opacity: 0;
+      transform: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .project-card.is-resetting .project-details {
+      clip-path: inset(100% 0 0 0);
+      transform: none;
+      visibility: hidden;
+      pointer-events: none;
+      transition: none;
+    }
+
+    .project-card.is-resetting .project-info {
+      opacity: 0;
+      transform: none;
+      transition: none;
+    }
+
+    .project-details {
+      position: absolute;
+      z-index: 3;
+      inset: auto -2px 2px;
+      min-width: 0;
+      max-height: 70%;
+      overflow: hidden;
+      clip-path: inset(100% 0 0 0);
+      background: #e93378;
+      color: #fff;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s linear 0.35s;
+    }
+
+    .project-card.is-active .project-details,
+    .project-card:focus-within .project-details {
+      clip-path: inset(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s;
+    }
+
+    .project-info {
+      display: flex;
+      min-width: 0;
+      max-height: 100%;
+      flex-direction: column;
+      gap: 16px;
+      overflow: auto;
+      padding: clamp(14px, 2vw, 24px);
+      opacity: 0;
+      transition:
+        opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .project-card.is-active .project-info,
+    .project-card:focus-within .project-info {
+      opacity: 1;
+      transition:
+        opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .project-details h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.1vw, 28px);
+      line-height: 1.25;
+    }
+
+    .project-description {
+      margin: 0;
+    }
+
+    .project-metrics,
+    .project-software {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-metrics li {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+    }
+
+    .project-software {
+      align-self: flex-end;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .project-software img {
+      display: block;
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .project-metrics:empty,
+    .project-software:empty {
+      display: none;
+    }
+
+    .tile {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      display: block;
+      width: 100%;
+      background: var(--line);
+    }
+
+    .tile img,
+    .tile video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.3s ease;
+    }
+
+    .tile::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.22);
+      content: "";
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .grid:has(.project-card.is-active) .project-card:not(.is-active) .tile img,
+    .grid:has(.project-card.is-active) .project-card:not(.is-active) .tile video,
+    .grid:has(.project-card:focus-within) .project-card:not(:focus-within) .tile img,
+    .grid:has(.project-card:focus-within) .project-card:not(:focus-within) .tile video {
+      filter: grayscale(1) blur(2px);
+    }
+
+    .grid:has(.project-card.is-active) .project-card.is-active .tile img,
+    .grid:has(.project-card.is-active) .project-card.is-active .tile video,
+    .grid:has(.project-card:focus-within) .project-card:focus-within .tile img,
+    .grid:has(.project-card:focus-within) .project-card:focus-within .tile video {
+      filter: none;
+      transition: none;
+    }
+
+    .tile-outline {
+      position: absolute;
+      z-index: 4;
+      inset: -2px;
+      width: calc(100% + 4px);
+      height: calc(100% + 4px);
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .tile-outline path {
+      fill: none;
+      stroke: #e93378;
+      stroke-width: 4;
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      vector-effect: non-scaling-stroke;
+      transition: stroke-dashoffset 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .project-card.is-active .tile-outline path,
+    .project-card:focus-within .tile-outline path {
+      stroke-dashoffset: 0;
+    }
+
+    .project-card.is-leaving .tile-outline {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .project-card.is-leaving .tile-outline path {
+      stroke-dashoffset: 0;
+      transition: none;
+    }
+
+    .project-card.is-resetting .tile-outline {
+      opacity: 0;
+      transition: none;
+    }
+
+    .project-card.is-resetting .tile-outline path {
+      stroke-dashoffset: 200;
+      transition: none;
+    }
+
+    .project-dialog {
+      position: fixed;
+      inset: 0;
+      width: min(1200px, calc(100vw - 48px));
+      max-width: calc(100vw - 24px);
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-dialog::backdrop {
+      background: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0);
+      transition:
+        background-color 0.25s ease,
+        backdrop-filter 0.25s ease;
+    }
+
+    .project-dialog.is-expanded::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .project-dialog-shell {
+      padding: clamp(20px, 3vw, 40px);
+    }
+
+    .project-dialog-back {
+      margin-bottom: 24px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      color: var(--fg);
+    }
+
+    .project-dialog-back:hover {
+      border-color: #e93378;
+      color: #e93378;
+    }
+
+    .project-dialog.is-portrait {
+      width: fit-content;
+      max-width: min(860px, calc(100vw - 48px));
+    }
+
+    .project-dialog-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+      align-items: start;
+      gap: clamp(20px, 3vw, 40px);
+    }
+
+    .project-dialog.is-portrait .project-dialog-layout {
+      grid-template-columns: auto minmax(260px, 320px);
+    }
+
+    .project-dialog-media {
+      min-width: 0;
+      background: #000;
+    }
+
+    .project-dialog.is-portrait .project-dialog-media {
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .project-dialog-media video,
+    .project-dialog-media img {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      aspect-ratio: var(--media-aspect, 16 / 9);
+      object-fit: contain;
+    }
+
+    .project-dialog.is-portrait .project-dialog-media video,
+    .project-dialog.is-portrait .project-dialog-media img {
+      width: auto;
+      max-width: 100%;
+      height: min(74vh, calc(100dvh - 160px));
+      max-height: calc(100dvh - 160px);
+    }
+
+    .project-dialog-details {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .project-dialog-details h2 {
+      margin: 0;
+      font-size: clamp(22px, 2.6vw, 32px);
+      line-height: 1.2;
+    }
+
+    .project-dialog-summary,
+    .project-dialog-additional p,
+    .project-dialog-section p {
+      margin: 0;
+    }
+
+    .project-dialog-additional {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-dialog-additional:empty {
+      display: none;
+    }
+
+    .project-dialog-section {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-dialog-section h3 {
+      margin: 0 0 12px;
+      color: var(--mute);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .project-dialog-section ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-dialog-software li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-dialog-software img {
+      display: block;
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    #other-works:not([hidden]) {
+      display: flex;
+      min-height: calc(100vh - 32px);
+      min-height: calc(100dvh - 32px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Footer controls */
+    footer {
+      margin-top: 64px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    /* Mobile layout */
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+
+      .sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        justify-content: flex-start;
+        padding: 16px;
+      }
+
+      .sidebar-bg {
+        border-right: 0;
+        border-bottom: 1px solid #fff;
+      }
+
+      main {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .carousel-stage::before,
+      .carousel-stage::after {
+        width: clamp(36px, 10vw, 64px);
+      }
+
+      .grid {
+        gap: 12px;
+        padding: 32px 0 16px;
+      }
+
+      .project-card {
+        flex-basis: min(84vw, calc(100% - 32px));
+      }
+
+      .project-info {
+        padding: 12px;
+      }
+
+      .view-title {
+        right: 16px;
+        bottom: clamp(16px, 2vh, 28px);
+        font-size: clamp(52px, 15vw, 96px);
+      }
+
+      .project-details h2 {
+        font-size: 16px;
+      }
+
+      .project-dialog,
+      .project-dialog.is-portrait {
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+      }
+
+      .project-dialog-shell {
+        padding: 18px;
+      }
+
+      .project-dialog-layout,
+      .project-dialog.is-portrait .project-dialog-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .project-dialog.is-portrait .project-dialog-media {
+        justify-self: center;
+      }
+
+      .project-dialog-media video,
+      .project-dialog-media img {
+        max-height: 40vh;
+      }
+
+      .project-dialog.is-portrait .project-dialog-media video,
+      .project-dialog.is-portrait .project-dialog-media img {
+        height: auto;
+        max-height: 58vh;
+      }
+
+      .project-dialog-back {
+        margin-bottom: 16px;
+      }
+
+      .project-software {
+        margin-top: 12px;
+      }
+
+      main {
+        padding: 16px 20px 120px;
+      }
+
+      body[data-view="home"] main {
+        padding: 16px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .floating-nav {
+        gap: 6px;
+        max-width: calc(100vw - 24px);
+      }
+
+      .floating-nav button {
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+
+      .intro-screen {
+        display: none;
+        animation: none;
+      }
+
+      .intro-active main,
+      .intro-active .project-card,
+      .intro-active .sidebar-bg,
+      .intro-active .sidebar-heading,
+      .intro-active .sidebar-copy,
+      .intro-active .floating-nav {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+
+      .view-title,
+      .view-title.is-visible {
+        transform: none;
+      }
+
+      main>section:not(#home)>h1 {
+        animation: none;
+      }
+
+      .intro-active .sidebar-heading::before {
+        transform: none;
+        animation: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce),
+    (pointer: coarse) {
+      .cursor-trail-layer {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main>
-<nav aria-label="Menu">
-  <button data-view="home">(H) Home</button>
-  <button data-view="about">(A) About</button>
-  <button data-view="blog">(B) Blog</button>
-</nav>
+  <a class="skip-link" href="#home">Skip to content</a>
 
-<section id="home">
-  <h1>Hi, I’m Isaiah</h1>
-  <p>I’m a student and creative coder. [One line on what you study and where.]</p>
-  <p>I love [your thing, e.g. game design] and making things that move.</p>
-  <p>Currently [what you’re building or where you work]. Previously [past project or club].</p>
-  <p class="mute">For project inquiries: [you at domain dot com]</p>
-  <p>Links… <a href="#">GitHub</a>, <a href="#">LinkedIn</a>, <a href="#">Are.na</a>, <a href="#">Twitter</a></p>
-
-  <p style="margin-top:40px">Scroll through selected work. More below:</p>
-  <ul class="list">
-    <li><span class="d">11 2026</span><a href="#">Project one</a><span class="t">Game</span></li>
-    <li><span class="d">09 2026</span><a href="#">Project two</a><span class="t">Design &amp; Dev</span></li>
-    <li><span class="d">06 2026</span><a href="#">Project three</a><span class="t">Video</span></li>
-    <li><span class="d">03 2026</span><a href="#">Project four</a><span class="t">Typeface</span></li>
-  </ul>
-  <p class="mute">And the list goes on… remind me to add more.</p>
-
-  <div class="grid">
-    <a class="tile" href="#">Project one</a>
-    <a class="tile" href="#">Project two</a>
-    <a class="tile" href="#">Project three</a>
-    <a class="tile" href="#">Project four</a>
-    <a class="tile" href="#">Project five</a>
-    <a class="tile" href="#">Project six</a>
+  <div class="intro-screen" aria-hidden="true">
+    <span>hi, i'm isaiah nafarrete</span>
   </div>
-</section>
 
-<section id="about" hidden>
-  <h1>About</h1>
-  <p>[A short paragraph about you: where you’re from, what you study, what you’re into.]</p>
-  <p>[Another paragraph: how you work, what you want to make next.]</p>
-</section>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Introduction and navigation">
+      <div class="sidebar-bg" aria-hidden="true"></div>
+      <p class="sidebar-heading">hi, i'm isaiah nafarrete</p>
+      <nav class="floating-nav" aria-label="Menu">
+        <span class="nav-highlight" aria-hidden="true"></span>
+        <p class="sidebar-copy">I'm a motion designer and video editor studying Cognitive Science at UC San Diego.</p>
+        <p class="sidebar-copy">I'm passionate about creating engaging visual content and telling stories through
+          motion.</p>
+        <p class="sidebar-copy">Feel free to explore my work and learn more about me using the navigation below.</p>
+        <button data-view="home">Home</button>
+        <button data-view="other-works">Other works</button>
+        <button data-view="about">About</button>
+        <button data-view="blog">Blog</button>
+        <button data-view="experience">Experience</button>
+      </nav>
+    </aside>
 
-<section id="blog" hidden>
-  <h1>Blog</h1>
-  <ul class="list">
-    <li><span class="d">11 2026</span><a href="#">First post title</a><span class="t">Essay</span></li>
-    <li><span class="d">10 2026</span><a href="#">Second post title</a><span class="t">Notes</span></li>
-  </ul>
-</section>
+    <main>
+      <h1 class="view-title" id="view-title" aria-live="polite"></h1>
 
-<footer class="tools">
-  <button id="color">(J) Color</button>
-  <button id="mode">(K) Dark mode</button>
-</footer>
-</main>
+      <!-- Home page -->
+      <section id="home">
+        <div class="carousel-counter" aria-hidden="true">
+          <div class="carousel-counter-window">
+            <div class="carousel-counter-track"></div>
+          </div>
+        </div>
+        <div class="carousel-stage">
+          <div class="grid"></div>
+        </div>
+        <template id="project-card-template">
+          <article class="project-card">
+            <div class="project-details">
+              <div class="project-info">
+                <h2></h2>
+                <p class="project-description"></p>
+                <ul class="project-metrics"></ul>
+                <ul class="project-software" aria-label="Software used"></ul>
+              </div>
+            </div>
+            <a class="tile" href="#" aria-label="">
+              <svg class="tile-outline" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M50 100 H0 V0 H50" pathLength="1"></path>
+                <path d="M50 100 H100 V0 H50" pathLength="1"></path>
+              </svg>
+            </a>
+          </article>
+        </template>
+      </section>
 
-<script>
-(function(){
-  var root=document.documentElement;
-  var views=["home","about","blog"];
-  var accents=["#2f5bff","#ff4d2e","#14a35a","#c026d3","#e6a100"];
-  var ai=0;
+      <!-- About page -->
+      <section id="about" hidden>
+        <h1>About</h1>
+        <p>
+          I'm a motion designer and video editor studying Cognitive Science at UC San Diego.
+          I'm passionate about creating engaging visual content and telling stories through motion.
+        </p>
+      </section>
 
-  function show(v){
-    if(views.indexOf(v)<0)v="home";
-    views.forEach(function(n){document.getElementById(n).hidden=(n!==v)});
-    document.querySelectorAll("nav button").forEach(function(b){
-      if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
-    });
-    if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);
-    window.scrollTo(0,0);
-  }
-  function cycleColor(){ai=(ai+1)%accents.length;root.style.setProperty("--acc",accents[ai])}
-  function toggleMode(){
-    var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
-    root.dataset.theme=dark?"light":"dark";
-  }
+      <!-- Blog page -->
+      <section id="blog" hidden>
+        <h1>Writing</h1>
+        <p class="empty-state">No posts yet.</p>
+      </section>
 
-  document.querySelectorAll("nav button").forEach(function(b){
-    b.addEventListener("click",function(){show(b.dataset.view)});
-  });
-  document.getElementById("color").addEventListener("click",cycleColor);
-  document.getElementById("mode").addEventListener("click",toggleMode);
+      <!-- Resume and experience page -->
+      <section id="experience" hidden>
+        <h1>Education &amp; Selected Work</h1>
+        <ul class="list">
+          <li>
+            <span class="d">Current</span>
+            <span>UC San Diego</span>
+            <span class="t">Cognitive Science</span>
+          </li>
+          <li>
+            <span class="d">2026</span>
+            <span>ASCE</span>
+            <span class="t">UCSD Sun God Festival video work</span>
+          </li>
+        </ul>
+      </section>
 
-  document.addEventListener("keydown",function(e){
-    if(e.metaKey||e.ctrlKey||e.altKey)return;
-    var k=e.key.toLowerCase();
-    if(k==="h")show("home");
-    else if(k==="a")show("about");
-    else if(k==="b")show("blog");
-    else if(k==="j")cycleColor();
-    else if(k==="k")toggleMode();
-  });
-  window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
-  show(location.hash.slice(1));
-})();
-</script>
+      <!-- Other works page -->
+      <section id="other-works" hidden>
+        <p class="empty-state">More work will be added here.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="project-dialog-shell">
+      <button class="project-dialog-back" type="button" autofocus>
+        &larr; back to selected works
+      </button>
+      <div class="project-dialog-layout">
+        <div class="project-dialog-media"></div>
+        <div class="project-dialog-details">
+          <h2 id="project-dialog-title"></h2>
+          <p class="project-dialog-summary"></p>
+          <div class="project-dialog-additional"></div>
+          <section class="project-dialog-section project-dialog-date" hidden>
+            <h3>Date</h3>
+            <p></p>
+          </section>
+          <section class="project-dialog-section project-dialog-metrics" hidden>
+            <h3>Metrics</h3>
+            <ul></ul>
+          </section>
+          <section class="project-dialog-section project-dialog-software" hidden>
+            <h3>Software</h3>
+            <ul></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <canvas class="cursor-trail-layer" aria-hidden="true"></canvas>
+
+  <script>
+    (function () {
+      var afterEffectsSoftware = { name: "After Effects", icon: "assets/AE.png" };
+      // Add one project here; media, date, details, metrics, and software are optional.
+      var works = [
+        {
+          title: "DO IT",
+          description: "Personal project",
+          date: "November 2026",
+          media: { type: "video", src: "assets/DO IT.mp4" },
+          details: "Personal project",
+          metrics: [],
+          software: [afterEffectsSoftware]
+        },
+        {
+          title: "BREAKUP",
+          description: "Personal project",
+          date: "",
+          media: { type: "video", src: "assets/BREAKUP.mp4" },
+          details: "Personal project",
+          metrics: [],
+          software: [afterEffectsSoftware]
+        },
+        {
+          title: "blade bird",
+          description: "Personal project",
+          date: "",
+          media: { type: "video", src: "assets/blade bird.mp4" },
+          details: "Personal project",
+          metrics: [],
+          software: [afterEffectsSoftware]
+        },
+        {
+          title: "don't be dumb",
+          description: "Personal project",
+          date: "",
+          media: { type: "video", src: "assets/don't be dumb.mp4" },
+          details: "Personal project",
+          metrics: [],
+          software: [afterEffectsSoftware]
+        },
+        {
+          title: "UCSD Sun God Festival Takeover Teaser",
+          description: "ASCE, 2026.",
+          date: "2026",
+          media: { type: "video", src: "assets/UCSD ASCE Sun God Takeover Teaser.mp4" },
+          details: [],
+          metrics: [],
+          software: [afterEffectsSoftware]
+        },
+        {
+          title: "UCSD Sun God Festival Changeover Slides",
+          description: "ASCE, 2026",
+          date: "2026",
+          media: { type: "video", src: "assets/UCSD ASCE Stage Slides Portfolio.mp4" },
+          details: [],
+          metrics: [],
+          software: [afterEffectsSoftware]
+        },
+        {
+          title: "OTA Create-a-thon Teaser",
+          description: "",
+          date: "2026",
+          media: { type: "video", src: "assets/OTA Createathon 2026.mp4", aspectRatio: "9 / 16" },
+          details: [],
+          metrics: [],
+          software: [afterEffectsSoftware]
+        }
+      ];
+      var projectGrid = document.querySelector(".grid");
+      var carouselCounterTrack = document.querySelector(".carousel-counter-track");
+      var projectTemplate = document.querySelector("#project-card-template");
+      var projectDialog = document.querySelector("#project-dialog");
+      var projectDialogBack = projectDialog.querySelector(".project-dialog-back");
+      var projectDialogMedia = projectDialog.querySelector(".project-dialog-media");
+      var projectDialogTitle = projectDialog.querySelector("#project-dialog-title");
+      var projectDialogSummary = projectDialog.querySelector(".project-dialog-summary");
+      var projectDialogAdditional = projectDialog.querySelector(".project-dialog-additional");
+      var projectDialogDate = projectDialog.querySelector(".project-dialog-date");
+      var projectDialogMetrics = projectDialog.querySelector(".project-dialog-metrics");
+      var projectDialogSoftware = projectDialog.querySelector(".project-dialog-software");
+      var projectDialogTrigger = null;
+      var projectDialogAnimation = null;
+      var projectDialogClosing = false;
+
+      function normalizeList(value) {
+        if (Array.isArray(value)) return value;
+        return value ? [value] : [];
+      }
+
+      if (carouselCounterTrack && works.length) {
+        var counterLabels = [works.length];
+        for (var counterNumber = 1; counterNumber <= works.length; counterNumber++) {
+          counterLabels.push(counterNumber);
+        }
+        counterLabels.push(1);
+        counterLabels.forEach(function (counterValue) {
+          var counterItem = document.createElement("span");
+          counterItem.className = "carousel-counter-item";
+          counterItem.textContent = String(counterValue).padStart(2, "0");
+          carouselCounterTrack.appendChild(counterItem);
+        });
+      }
+
+      function createProjectCard(work) {
+        var card = projectTemplate.content.firstElementChild.cloneNode(true);
+        var detailsBox = card.querySelector(".project-details");
+        var tile = card.querySelector(".tile");
+        var metrics = card.querySelector(".project-metrics");
+        var softwareIcons = card.querySelector(".project-software");
+        var cardVideo = null;
+        var cardSource = null;
+
+        card.querySelector("h2").textContent = work.title;
+        card.querySelector(".project-description").textContent = work.description;
+        if (work.media) {
+          tile.href = "#project-dialog";
+          tile.setAttribute("aria-haspopup", "dialog");
+          tile.setAttribute("aria-label", "View " + work.title + " details");
+          tile.addEventListener("click", function (event) {
+            event.preventDefault();
+            openProjectDialog(work, tile);
+          });
+          detailsBox.style.cursor = "pointer";
+          detailsBox.addEventListener("click", function (event) {
+            if (event.target.closest("a, button")) return;
+            openProjectDialog(work, tile);
+          });
+        } else if (work.href && work.href !== "#") {
+          tile.href = work.href;
+          tile.target = "_blank";
+          tile.rel = "noopener noreferrer";
+          tile.setAttribute("aria-label", "Open " + work.title + " in a new tab");
+          detailsBox.style.cursor = "pointer";
+          detailsBox.addEventListener("click", function (event) {
+            if (event.target.closest("a, button")) return;
+            tile.click();
+          });
+        } else {
+          tile.removeAttribute("href");
+          tile.setAttribute("aria-label", work.title);
+        }
+
+        normalizeList(work.metrics).forEach(function (metric) {
+          var item = document.createElement("li");
+          item.textContent = metric;
+          metrics.appendChild(item);
+        });
+
+        normalizeList(work.software).forEach(function (software) {
+          var item = document.createElement("li");
+          var icon = document.createElement("img");
+
+          icon.src = software.icon;
+          icon.alt = software.name;
+          icon.title = software.name;
+          item.appendChild(icon);
+          softwareIcons.appendChild(item);
+        });
+
+        if (work.media) {
+          if (work.media.type === "video") {
+            cardVideo = document.createElement("video");
+            cardSource = document.createElement("source");
+
+            cardVideo.autoplay = false;
+            cardVideo.muted = true;
+            cardVideo.loop = true;
+            cardVideo.playsInline = true;
+            cardVideo.preload = "none";
+            cardVideo.setAttribute("aria-hidden", "true");
+            cardSource.dataset.src = work.media.src;
+            cardSource.type = "video/mp4";
+            cardVideo.appendChild(cardSource);
+            tile.appendChild(cardVideo);
+          } else if (work.media.type === "image") {
+            var image = document.createElement("img");
+
+            image.src = work.media.src;
+            image.alt = "";
+            image.setAttribute("aria-hidden", "true");
+            tile.appendChild(image);
+          } else {
+            throw new Error("Unsupported project media type: " + work.media.type);
+          }
+        }
+
+        return {
+          element: card,
+          video: cardVideo,
+          source: cardSource,
+          loaded: false,
+          width: 0,
+          center: 0
+        };
+      }
+
+      var carouselCards = [];
+      var carouselFragment = document.createDocumentFragment();
+      for (var copyIndex = 0; copyIndex < 3; copyIndex++) {
+        works.forEach(function (work) {
+          var item = createProjectCard(work);
+          carouselCards.push(item);
+          carouselFragment.appendChild(item.element);
+        });
+      }
+      projectGrid.appendChild(carouselFragment);
+
+      var intro = document.querySelector(".intro-screen");
+      var views = ["home", "about", "blog", "experience", "other-works"];
+      var navigation = document.querySelector(".floating-nav");
+      var highlight = navigation.querySelector(".nav-highlight");
+      var mainElement = document.querySelector("main");
+      var activeProjectCard = null;
+      var pointerPosition = null;
+      var projectLeaveTimers = new WeakMap();
+      var carouselScrollEndTimer;
+      var carouselSnapAnimationFrame = null;
+      var carouselSnapState = null;
+      var carouselMetrics = null;
+      var carouselInitialized = false;
+      var carouselUpdatePending = false;
+      var currentView;
+      var sidebarCopies = document.querySelectorAll(".sidebar-copy");
+      var lastSidebarCopy = sidebarCopies[sidebarCopies.length - 1];
+      var viewTitle = document.querySelector("#view-title");
+      var viewTitleTexts = {
+        home: "selected works",
+        about: "about",
+        blog: "blog",
+        experience: "education & experience",
+        "other-works": "other works"
+      };
+      var viewTitleTransitionTimer = null;
+      var viewTitleCharStaggerMs = 24;
+      var viewTitleCharLeaveMotionMs = 360;
+      var viewTitleChars = [];
+      var viewTitleMeasurePending = false;
+      var viewTitlePointer = null;
+      var viewTitlePointerBlocked = false;
+      var viewTitleAnimationFrame = null;
+      var viewTitleLastFrameTime = null;
+      var reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var introFinished = reducedMotionPreference.matches;
+      var buttonHoverAudioContext = null;
+      var buttonHoverAudioWarningLogged = false;
+      var cursorTrailLayer = document.querySelector(".cursor-trail-layer");
+      var cursorTrailContext = cursorTrailLayer.getContext("2d");
+      var cursorTrailPoints = [];
+      var lastCursorTrailPosition = null;
+      var cursorTrailFrame = null;
+      var cursorTrailLength = 150;
+      var cursorTrailFadeDuration = 850;
+
+      function resizeCursorTrailLayer() {
+        var pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        cursorTrailLayer.width = Math.round(window.innerWidth * pixelRatio);
+        cursorTrailLayer.height = Math.round(window.innerHeight * pixelRatio);
+        cursorTrailContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        if (cursorTrailPoints.length > 1) {
+          scheduleCursorTrailDraw();
+        }
+      }
+
+      function trimCursorTrail() {
+        var remainingDistance = cursorTrailLength;
+
+        for (var index = cursorTrailPoints.length - 1; index > 0; index--) {
+          var newerPoint = cursorTrailPoints[index];
+          var olderPoint = cursorTrailPoints[index - 1];
+          var segmentLength = Math.hypot(
+            newerPoint.x - olderPoint.x,
+            newerPoint.y - olderPoint.y
+          );
+
+          if (segmentLength >= remainingDistance) {
+            var ratio = remainingDistance / segmentLength;
+            cursorTrailPoints.splice(0, index, {
+              x: newerPoint.x + (olderPoint.x - newerPoint.x) * ratio,
+              y: newerPoint.y + (olderPoint.y - newerPoint.y) * ratio,
+              time: newerPoint.time + (olderPoint.time - newerPoint.time) * ratio
+            });
+            return;
+          }
+
+          remainingDistance -= segmentLength;
+        }
+      }
+
+      function drawCursorTrail(timestamp) {
+        cursorTrailFrame = null;
+        cursorTrailContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        if (cursorTrailPoints.length < 2) return;
+
+        if (!lastCursorTrailPosition) return;
+        var idleTime = timestamp - lastCursorTrailPosition.time;
+        if (idleTime >= cursorTrailFadeDuration) {
+          cursorTrailPoints = [];
+          lastCursorTrailPosition = null;
+          return;
+        }
+
+        var firstPoint = cursorTrailPoints[0];
+        var lastPoint = cursorTrailPoints[cursorTrailPoints.length - 1];
+        var fadeProgress = Math.min(1, idleTime / cursorTrailFadeDuration);
+        var idleFade = 1 - fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
+        var trailGradient = cursorTrailContext.createLinearGradient(
+          firstPoint.x,
+          firstPoint.y,
+          lastPoint.x,
+          lastPoint.y
+        );
+        trailGradient.addColorStop(0, "rgba(233, 51, 120, 0)");
+        trailGradient.addColorStop(0.35, "rgba(233, 51, 120, " + (0.25 * idleFade) + ")");
+        trailGradient.addColorStop(0.75, "rgba(233, 51, 120, " + (0.6 * idleFade) + ")");
+        trailGradient.addColorStop(1, "rgba(233, 51, 120, " + (0.9 * idleFade) + ")");
+
+        cursorTrailContext.beginPath();
+        cursorTrailContext.moveTo(firstPoint.x, firstPoint.y);
+        for (var index = 1; index < cursorTrailPoints.length; index++) {
+          var previousPoint = cursorTrailPoints[Math.max(0, index - 2)];
+          var startPoint = cursorTrailPoints[index - 1];
+          var endPoint = cursorTrailPoints[index];
+          var nextPoint = cursorTrailPoints[
+            Math.min(cursorTrailPoints.length - 1, index + 1)
+          ];
+          cursorTrailContext.bezierCurveTo(
+            startPoint.x + (endPoint.x - previousPoint.x) / 6,
+            startPoint.y + (endPoint.y - previousPoint.y) / 6,
+            endPoint.x - (nextPoint.x - startPoint.x) / 6,
+            endPoint.y - (nextPoint.y - startPoint.y) / 6,
+            endPoint.x,
+            endPoint.y
+          );
+        }
+        cursorTrailContext.strokeStyle = trailGradient;
+        cursorTrailContext.lineWidth = 2.5;
+        cursorTrailContext.lineCap = "round";
+        cursorTrailContext.lineJoin = "round";
+        cursorTrailContext.stroke();
+        cursorTrailFrame = window.requestAnimationFrame(drawCursorTrail);
+      }
+
+      function scheduleCursorTrailDraw() {
+        if (cursorTrailFrame === null) {
+          cursorTrailFrame = window.requestAnimationFrame(drawCursorTrail);
+        }
+      }
+
+      resizeCursorTrailLayer();
+      window.addEventListener("resize", resizeCursorTrailLayer);
+
+      function addCursorTrail(event) {
+        if (event.pointerType !== "mouse" || reducedMotionPreference.matches) return;
+
+        var now = performance.now();
+        if (!lastCursorTrailPosition) {
+          lastCursorTrailPosition = { x: event.clientX, y: event.clientY, time: now };
+          cursorTrailPoints.push({ x: event.clientX, y: event.clientY, time: now });
+          return;
+        }
+
+        var deltaX = event.clientX - lastCursorTrailPosition.x;
+        var deltaY = event.clientY - lastCursorTrailPosition.y;
+        if (Math.hypot(deltaX, deltaY) < 1.5) return;
+
+        if (now - lastCursorTrailPosition.time > cursorTrailFadeDuration) {
+          cursorTrailPoints = [];
+          lastCursorTrailPosition = { x: event.clientX, y: event.clientY, time: now };
+          cursorTrailPoints.push({ x: event.clientX, y: event.clientY, time: now });
+          return;
+        }
+
+        cursorTrailPoints.push({ x: event.clientX, y: event.clientY, time: now });
+        trimCursorTrail();
+        lastCursorTrailPosition = { x: event.clientX, y: event.clientY, time: now };
+        scheduleCursorTrailDraw();
+      }
+
+      function playButtonHoverSound(button) {
+        var AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextConstructor) {
+          if (!buttonHoverAudioWarningLogged) {
+            console.warn("Web Audio is unavailable; button hover sounds are disabled.");
+            buttonHoverAudioWarningLogged = true;
+          }
+          return;
+        }
+
+        if (!buttonHoverAudioContext) {
+          buttonHoverAudioContext = new AudioContextConstructor();
+        }
+
+        var context = buttonHoverAudioContext;
+        function playTone() {
+          var now = context.currentTime;
+          var oscillator = context.createOscillator();
+          var gain = context.createGain();
+
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(720, now);
+          oscillator.frequency.exponentialRampToValueAtTime(520, now + 0.045);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.02, now + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+          oscillator.connect(gain);
+          gain.connect(context.destination);
+          oscillator.addEventListener("ended", function () {
+            oscillator.disconnect();
+            gain.disconnect();
+          });
+          oscillator.start(now);
+          oscillator.stop(now + 0.065);
+        }
+
+        if (context.state === "running") {
+          playTone();
+          return;
+        }
+
+        context.resume().then(function () {
+          if (button.matches(":hover")) {
+            playTone();
+          }
+        }).catch(function (error) {
+          if (!buttonHoverAudioWarningLogged) {
+            console.warn("Unable to start button hover audio.", error);
+            buttonHoverAudioWarningLogged = true;
+          }
+        });
+      }
+
+      function setViewTitleText(text) {
+        viewTitle.textContent = "";
+        viewTitle.setAttribute("aria-label", text);
+        viewTitleChars = [];
+        var charIndex = 0;
+
+        String(text || "").split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            viewTitle.appendChild(document.createTextNode(part));
+            return;
+          }
+
+          var wordSpan = document.createElement("span");
+          wordSpan.className = "view-title-word";
+          wordSpan.setAttribute("aria-hidden", "true");
+
+          Array.prototype.forEach.call(part, function (character) {
+            var charSpan = document.createElement("span");
+            var charInner = document.createElement("span");
+            charSpan.className = "view-title-char";
+            charInner.className = "view-title-char-inner";
+            charInner.textContent = character;
+            if (!reducedMotionPreference.matches) {
+              charInner.style.setProperty(
+                "--char-delay",
+                (charIndex * viewTitleCharStaggerMs) + "ms"
+              );
+            }
+            charIndex++;
+            charSpan.appendChild(charInner);
+            wordSpan.appendChild(charSpan);
+            viewTitleChars.push({
+              element: charSpan,
+              x: 0,
+              y: 0,
+              targetX: 0,
+              targetY: 0,
+              baseX: 0,
+              baseY: 0,
+              width: 0,
+              height: 0
+            });
+          });
+
+          viewTitle.appendChild(wordSpan);
+        });
+        viewTitleMeasurePending = true;
+      }
+
+      function measureViewTitleChars() {
+        if (!viewTitleChars.length) return;
+        for (var i = 0; i < viewTitleChars.length; i++) {
+          var entry = viewTitleChars[i];
+          var rect = entry.element.getBoundingClientRect();
+          entry.width = rect.width;
+          entry.height = rect.height;
+          entry.baseX = rect.left + rect.width / 2 - entry.x;
+          entry.baseY = rect.top + rect.height / 2 - entry.y;
+        }
+        viewTitleMeasurePending = false;
+      }
+
+      function showViewTitleLetters() {
+        void viewTitle.offsetWidth;
+        viewTitle.classList.add("is-visible");
+        measureViewTitleChars();
+        scheduleViewTitleCharAnimation();
+      }
+
+      function updateViewTitleCharTargets() {
+        if (!viewTitleChars.length) return;
+
+        var active =
+          viewTitlePointer &&
+          !viewTitlePointerBlocked &&
+          introFinished &&
+          viewTitle.classList.contains("is-visible") &&
+          !projectDialog.open &&
+          !reducedMotionPreference.matches;
+
+        if (!active) {
+          for (var i = 0; i < viewTitleChars.length; i++) {
+            viewTitleChars[i].targetX = 0;
+            viewTitleChars[i].targetY = 0;
+          }
+          return;
+        }
+
+        if (viewTitleMeasurePending) {
+          measureViewTitleChars();
+        }
+
+        var px = viewTitlePointer.x;
+        var py = viewTitlePointer.y;
+        var vx = viewTitlePointer.vx || 0;
+        var vy = viewTitlePointer.vy || 0;
+
+        for (var i = 0; i < viewTitleChars.length; i++) {
+          var entry = viewTitleChars[i];
+          if (!entry.width || !entry.height) {
+            entry.targetX = 0;
+            entry.targetY = 0;
+            continue;
+          }
+
+          var dx = entry.baseX - px;
+          var dy = entry.baseY - py;
+          var rx = Math.max(entry.width * 1.15, 42);
+          var ry = Math.max(entry.height * 0.85, 42);
+          var normalizedDistance = Math.hypot(dx / rx, dy / ry);
+
+          if (normalizedDistance >= 1) {
+            entry.targetX = 0;
+            entry.targetY = 0;
+            continue;
+          }
+
+          var weight = 1 - normalizedDistance;
+          var maxOffset = Math.min(22, Math.max(8, entry.height * 0.16));
+          var len = Math.hypot(dx, dy);
+          var repelX = len > 0.001 ? dx / len : 0;
+          var repelY = len > 0.001 ? dy / len : 0;
+          var pushX = repelX * maxOffset * (0.4 + 0.6 * weight) + vx * 0.85 * weight;
+          var pushY = repelY * maxOffset * (0.4 + 0.6 * weight) + vy * 0.85 * weight;
+
+          entry.targetX = Math.max(-maxOffset, Math.min(maxOffset, pushX));
+          entry.targetY = Math.max(-maxOffset, Math.min(maxOffset, pushY));
+        }
+      }
+
+      function stepViewTitleChars(timestamp) {
+        viewTitleAnimationFrame = null;
+        if (!viewTitleChars.length) {
+          viewTitleLastFrameTime = null;
+          return;
+        }
+
+        var dt = viewTitleLastFrameTime !== null
+          ? Math.min(0.05, Math.max(0.001, (timestamp - viewTitleLastFrameTime) / 1000))
+          : 1 / 60;
+        viewTitleLastFrameTime = timestamp;
+
+        updateViewTitleCharTargets();
+        if (viewTitlePointer) {
+          viewTitlePointer.vx *= Math.exp(-9 * dt);
+          viewTitlePointer.vy *= Math.exp(-9 * dt);
+        }
+
+        var activeLerp = 1 - Math.exp(-18 * dt);
+        var returnLerp = 1 - Math.exp(-2.8 * dt);
+        var anyMoving = false;
+
+        viewTitleChars.forEach(function (entry) {
+          var isReturning = entry.targetX === 0 && entry.targetY === 0;
+          var lerp = isReturning ? returnLerp : activeLerp;
+          entry.x += (entry.targetX - entry.x) * lerp;
+          entry.y += (entry.targetY - entry.y) * lerp;
+
+          if (isReturning && Math.abs(entry.x) < 0.05 && Math.abs(entry.y) < 0.05) {
+            if (entry.x !== 0 || entry.y !== 0) {
+              entry.x = 0;
+              entry.y = 0;
+              entry.element.style.transform = "";
+            }
+          } else {
+            anyMoving = true;
+            entry.element.style.transform =
+              "translate3d(" + entry.x.toFixed(2) + "px, " + entry.y.toFixed(2) + "px, 0)";
+          }
+        });
+
+        if (anyMoving) {
+          viewTitleAnimationFrame = window.requestAnimationFrame(stepViewTitleChars);
+        } else {
+          viewTitleLastFrameTime = null;
+        }
+      }
+
+      function scheduleViewTitleCharAnimation() {
+        if (viewTitleAnimationFrame === null && viewTitleChars.length) {
+          viewTitleAnimationFrame = window.requestAnimationFrame(stepViewTitleChars);
+        }
+      }
+
+      function revealCurrentViewTitle() {
+        if (!currentView) return;
+        window.clearTimeout(viewTitleTransitionTimer);
+        viewTitleTransitionTimer = null;
+        viewTitle.classList.remove("is-visible");
+        setViewTitleText(viewTitleTexts[currentView]);
+        showViewTitleLetters();
+      }
+
+      function transitionViewTitle(view, animate) {
+        window.clearTimeout(viewTitleTransitionTimer);
+        viewTitleTransitionTimer = null;
+
+        if (!introFinished) {
+          viewTitle.classList.remove("is-visible");
+          setViewTitleText(viewTitleTexts[view]);
+          return;
+        }
+
+        if (!animate || reducedMotionPreference.matches) {
+          viewTitle.classList.remove("is-visible");
+          setViewTitleText(viewTitleTexts[view]);
+          showViewTitleLetters();
+          return;
+        }
+
+        var hadVisibleTitle = viewTitle.classList.contains("is-visible") && viewTitleChars.length;
+        if (!hadVisibleTitle) {
+          viewTitle.classList.remove("is-visible");
+          setViewTitleText(viewTitleTexts[view]);
+          showViewTitleLetters();
+          return;
+        }
+
+        var lastCharDelay = (viewTitleChars.length - 1) * viewTitleCharStaggerMs;
+        var leavingClone = viewTitle.cloneNode(true);
+        leavingClone.removeAttribute("id");
+        leavingClone.removeAttribute("aria-live");
+        leavingClone.removeAttribute("aria-label");
+        leavingClone.setAttribute("aria-hidden", "true");
+        viewTitle.parentNode.insertBefore(leavingClone, viewTitle);
+        void leavingClone.offsetWidth;
+        leavingClone.classList.remove("is-visible");
+        leavingClone.classList.add("is-leaving");
+
+        window.setTimeout(function () {
+          if (leavingClone.parentNode) {
+            leavingClone.parentNode.removeChild(leavingClone);
+          }
+        }, lastCharDelay + viewTitleCharLeaveMotionMs + 40);
+
+        viewTitle.classList.remove("is-visible");
+        setViewTitleText(viewTitleTexts[view]);
+
+        var enterDelay = lastCharDelay + 140;
+        viewTitleTransitionTimer = window.setTimeout(function () {
+          viewTitleTransitionTimer = null;
+          if (currentView === view) {
+            showViewTitleLetters();
+          }
+        }, enterDelay);
+      }
+
+      function applyDialogMediaAspect(width, height) {
+        if (!width || !height) return;
+        projectDialogMedia.style.setProperty("--media-aspect", width + " / " + height);
+        projectDialog.classList.toggle("is-portrait", height > width);
+      }
+
+      function isPortraitRatio(ratioText) {
+        if (!ratioText) return false;
+        var parts = String(ratioText).split("/");
+        if (parts.length !== 2) return false;
+        var width = parseFloat(parts[0]);
+        var height = parseFloat(parts[1]);
+        return width > 0 && height > 0 && height > width;
+      }
+
+      function openProjectDialog(work, trigger) {
+        if (!work.media || projectDialog.open) return;
+
+        projectDialogTrigger = trigger;
+        projectDialogClosing = false;
+        projectDialogTitle.textContent = work.title;
+        projectDialogSummary.textContent = work.description || "";
+        projectDialogSummary.hidden = !work.description;
+        projectDialogAdditional.textContent = "";
+        projectDialogMedia.textContent = "";
+        projectDialogMedia.style.removeProperty("--media-aspect");
+        if (work.media.aspectRatio) {
+          projectDialogMedia.style.setProperty("--media-aspect", work.media.aspectRatio);
+        }
+        projectDialog.classList.toggle("is-portrait", isPortraitRatio(work.media.aspectRatio));
+
+        var detailsList = normalizeList(work.details);
+        detailsList.forEach(function (detail) {
+          var paragraph = document.createElement("p");
+          paragraph.textContent = detail;
+          projectDialogAdditional.appendChild(paragraph);
+        });
+
+        var dateValue = work.date ? String(work.date).trim() : "";
+        projectDialogDate.querySelector("p").textContent = dateValue;
+        projectDialogDate.hidden = !dateValue;
+
+        var metricsList = projectDialogMetrics.querySelector("ul");
+        metricsList.textContent = "";
+        var metricsItems = normalizeList(work.metrics);
+        metricsItems.forEach(function (metric) {
+          var item = document.createElement("li");
+          item.textContent = metric;
+          metricsList.appendChild(item);
+        });
+        projectDialogMetrics.hidden = !metricsItems.length;
+
+        var softwareList = projectDialogSoftware.querySelector("ul");
+        softwareList.textContent = "";
+        var softwareItems = normalizeList(work.software);
+        softwareItems.forEach(function (software) {
+          var item = document.createElement("li");
+          if (software.icon) {
+            var icon = document.createElement("img");
+            icon.src = software.icon;
+            icon.alt = "";
+            icon.setAttribute("aria-hidden", "true");
+            item.appendChild(icon);
+          }
+          var name = document.createElement("span");
+          name.textContent = software.name;
+          item.appendChild(name);
+          softwareList.appendChild(item);
+        });
+        projectDialogSoftware.hidden = !softwareItems.length;
+
+        if (work.media.type === "video") {
+          var video = document.createElement("video");
+          var source = document.createElement("source");
+          video.controls = true;
+          video.autoplay = true;
+          video.muted = false;
+          video.playsInline = true;
+          video.preload = "metadata";
+          video.addEventListener("loadedmetadata", function () {
+            if (video.parentNode === projectDialogMedia) {
+              applyDialogMediaAspect(video.videoWidth, video.videoHeight);
+            }
+          });
+          source.src = work.media.src;
+          source.type = "video/mp4";
+          video.appendChild(source);
+          projectDialogMedia.appendChild(video);
+        } else if (work.media.type === "image") {
+          var image = document.createElement("img");
+          image.src = work.media.src;
+          image.alt = work.title;
+          image.addEventListener("load", function () {
+            if (image.parentNode === projectDialogMedia) {
+              applyDialogMediaAspect(image.naturalWidth, image.naturalHeight);
+            }
+          });
+          projectDialogMedia.appendChild(image);
+        } else {
+          throw new Error("Unsupported project media type: " + work.media.type);
+        }
+
+        pauseAllCarouselVideos();
+        projectDialog.classList.remove("is-expanded");
+        projectDialog.showModal();
+        projectDialog.style.transformOrigin = "top left";
+
+        if (reducedMotionPreference.matches) {
+          projectDialog.classList.add("is-expanded");
+          return;
+        }
+
+        var start = trigger.getBoundingClientRect();
+        var end = projectDialog.getBoundingClientRect();
+        var mainRect = mainElement.getBoundingClientRect();
+        var clipTop = start.height > 0
+          ? Math.max(0, Math.min(99, ((mainRect.top - start.top) / start.height) * 100))
+          : 0;
+        var clipRight = start.width > 0
+          ? Math.max(0, Math.min(99, ((start.right - mainRect.right) / start.width) * 100))
+          : 0;
+        var clipBottom = start.height > 0
+          ? Math.max(0, Math.min(99, ((start.bottom - mainRect.bottom) / start.height) * 100))
+          : 0;
+        var clipLeft = start.width > 0
+          ? Math.max(0, Math.min(99, ((mainRect.left - start.left) / start.width) * 100))
+          : 0;
+        var startClip =
+          "inset(" +
+          clipTop.toFixed(2) + "% " +
+          clipRight.toFixed(2) + "% " +
+          clipBottom.toFixed(2) + "% " +
+          clipLeft.toFixed(2) + "%)";
+
+        projectDialogAnimation = projectDialog.animate(
+          [
+            {
+              transform:
+                "translate(" + (start.left - end.left) + "px, " +
+                (start.top - end.top) + "px) scale(" +
+                (start.width / end.width) + ", " + (start.height / end.height) + ")",
+              clipPath: startClip
+            },
+            {
+              transform: "translate(0, 0) scale(1, 1)",
+              clipPath: "inset(0% 0% 0% 0%)"
+            }
+          ],
+          { duration: 420, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)", fill: "forwards" }
+        );
+        projectDialogAnimation.onfinish = function () {
+          if (projectDialog.open && !projectDialogClosing) {
+            projectDialog.classList.add("is-expanded");
+          }
+        };
+      }
+
+      function finishClosingProjectDialog() {
+        if (projectDialog.open) projectDialog.close();
+        if (projectDialogAnimation) {
+          projectDialogAnimation.cancel();
+          projectDialogAnimation = null;
+        }
+        projectDialog.classList.remove("is-expanded");
+        projectDialog.classList.remove("is-portrait");
+        projectDialogMedia.style.removeProperty("--media-aspect");
+        projectDialogMedia.textContent = "";
+        updateCarouselCards();
+        if (projectDialogTrigger) projectDialogTrigger.focus({ preventScroll: true });
+        projectDialogTrigger = null;
+        projectDialogClosing = false;
+      }
+
+      function closeProjectDialog() {
+        if (!projectDialog.open || projectDialogClosing) return;
+        projectDialogClosing = true;
+        projectDialog.classList.remove("is-expanded");
+
+        var reducedMotion = reducedMotionPreference.matches;
+        if (!reducedMotion && projectDialogAnimation) {
+          projectDialogAnimation.onfinish = finishClosingProjectDialog;
+          projectDialogAnimation.reverse();
+        } else {
+          finishClosingProjectDialog();
+        }
+      }
+
+      projectDialogBack.addEventListener("click", closeProjectDialog);
+      projectDialog.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeProjectDialog();
+        }
+      });
+      projectDialog.addEventListener("cancel", function (event) {
+        event.preventDefault();
+        closeProjectDialog();
+      });
+      projectDialog.addEventListener("click", function (event) {
+        if (event.target === projectDialog) closeProjectDialog();
+      });
+
+      function measureCarouselMetrics() {
+        var count = works.length;
+        var clientWidth = projectGrid.clientWidth;
+        if (!count || carouselCards.length < count * 2 || !clientWidth) {
+          carouselMetrics = null;
+          return null;
+        }
+
+        for (var i = 0; i < carouselCards.length; i++) {
+          var item = carouselCards[i];
+          var width = item.element.offsetWidth;
+          item.width = width;
+          item.center = item.element.offsetLeft + width / 2;
+        }
+
+        var loopWidth = carouselCards[count].center - carouselCards[0].center;
+        if (loopWidth <= 0) {
+          carouselMetrics = null;
+          return null;
+        }
+
+        carouselMetrics = {
+          clientWidth: clientWidth,
+          count: count,
+          anchorCenter: carouselCards[count].center,
+          loopWidth: loopWidth
+        };
+        return carouselMetrics;
+      }
+
+      function getCarouselMetrics() {
+        return carouselMetrics || measureCarouselMetrics();
+      }
+
+      function ensureCarouselCentered() {
+        if (carouselInitialized) return;
+        var metrics = getCarouselMetrics();
+        if (!metrics) return;
+
+        projectGrid.scrollLeft = metrics.anchorCenter - metrics.clientWidth / 2;
+        carouselInitialized = true;
+      }
+
+      function normalizeCarouselLoop() {
+        var metrics = getCarouselMetrics();
+        if (!metrics) return 0;
+
+        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+        var minCenter = metrics.anchorCenter - metrics.loopWidth * 0.5;
+        var maxCenter = metrics.anchorCenter + metrics.loopWidth * 0.5;
+        var shift = 0;
+
+        while (center + shift < minCenter) {
+          shift += metrics.loopWidth;
+        }
+        while (center + shift >= maxCenter) {
+          shift -= metrics.loopWidth;
+        }
+
+        if (shift !== 0) {
+          projectGrid.scrollLeft += shift;
+          if (carouselSnapState) {
+            carouselSnapState.startScrollLeft += shift;
+          }
+        }
+        return shift;
+      }
+
+      function pauseAllCarouselVideos() {
+        for (var i = 0; i < carouselCards.length; i++) {
+          var video = carouselCards[i].video;
+          if (video && !video.paused) {
+            video.pause();
+          }
+        }
+      }
+
+      function syncCarouselVideos(entries) {
+        var canPlay = currentView === "home" && !projectDialog.open && !document.hidden;
+        entries.sort(function (a, b) {
+          return a.absOffset - b.absOffset;
+        });
+
+        for (var i = 0; i < entries.length; i++) {
+          var entry = entries[i];
+          var item = entry.item;
+          var video = item.video;
+          if (!video) continue;
+
+          var dist = entry.absOffset;
+          if (dist <= 1.85) {
+            if (!item.loaded && item.source && item.source.dataset.src) {
+              video.preload = dist < 0.7 ? "auto" : "metadata";
+              item.source.src = item.source.dataset.src;
+              item.loaded = true;
+              video.load();
+            } else if (dist < 0.7 && video.preload !== "auto") {
+              video.preload = "auto";
+            }
+          }
+
+          if (canPlay && dist <= 1.55) {
+            if (video.paused) {
+              var playPromise = video.play();
+              if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(function () {});
+              }
+            }
+          } else if (!video.paused && dist > 1.65) {
+            video.pause();
+          }
+        }
+      }
+
+      function updateCarouselCards() {
+        ensureCarouselCentered();
+        normalizeCarouselLoop();
+
+        var metrics = getCarouselMetrics();
+        if (!metrics) return;
+
+        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+        var count = metrics.count;
+        var rawIndex = 0;
+        var videoEntries = [];
+
+        for (var index = 0; index < carouselCards.length; index++) {
+          var item = carouselCards[index];
+          var card = item.element;
+          var cardWidth = item.width;
+          var cardCenter = item.center;
+          var offset = cardWidth ? (cardCenter - center) / cardWidth : 0;
+          var absOffset = Math.abs(offset);
+          var distance = Math.min(absOffset, 1.4);
+          var scale = 1 - distance * 0.18;
+          var rotation = Math.max(-36, Math.min(36, -offset * 28));
+          var depth = Math.max(1, Math.round(100 - absOffset * 20));
+
+          card.style.setProperty("--carousel-scale", scale.toFixed(3));
+          card.style.setProperty("--carousel-rotation", rotation.toFixed(2) + "deg");
+          card.style.setProperty("--carousel-depth", String(depth));
+
+          if (item.video) {
+            videoEntries.push({ item: item, absOffset: absOffset });
+          }
+
+          if (index < carouselCards.length - 1) {
+            var nextCenter = carouselCards[index + 1].center;
+            if (center >= cardCenter && center <= nextCenter && nextCenter > cardCenter) {
+              rawIndex = index + (center - cardCenter) / (nextCenter - cardCenter);
+            }
+          }
+        }
+
+        if (carouselCounterTrack && count) {
+          var wrappedIndex = ((rawIndex % count) + count) % count;
+          carouselCounterTrack.style.setProperty(
+            "--counter-index",
+            (wrappedIndex + 1).toFixed(4)
+          );
+        }
+
+        syncCarouselVideos(videoEntries);
+      }
+
+      function scheduleCarouselUpdate() {
+        if (carouselUpdatePending) return;
+        carouselUpdatePending = true;
+        window.requestAnimationFrame(function () {
+          carouselUpdatePending = false;
+          updateCarouselCards();
+        });
+      }
+
+      function centeredProjectCard() {
+        var metrics = getCarouselMetrics();
+        if (!metrics) return null;
+
+        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+        var closestCard = null;
+        var closestDistance = Infinity;
+
+        for (var i = 0; i < carouselCards.length; i++) {
+          var item = carouselCards[i];
+          var distance = Math.abs(item.center - center);
+          if (distance < closestDistance) {
+            closestCard = item;
+            closestDistance = distance;
+          }
+        }
+
+        return closestCard;
+      }
+
+      function cancelCarouselSnap() {
+        if (carouselSnapAnimationFrame !== null) {
+          window.cancelAnimationFrame(carouselSnapAnimationFrame);
+          carouselSnapAnimationFrame = null;
+        }
+        carouselSnapState = null;
+      }
+
+      function scrollCarouselTo(targetScrollLeft) {
+        cancelCarouselSnap();
+        if (reducedMotionPreference.matches) {
+          projectGrid.scrollLeft = targetScrollLeft;
+          return;
+        }
+
+        carouselSnapState = {
+          startScrollLeft: projectGrid.scrollLeft,
+          distance: targetScrollLeft - projectGrid.scrollLeft,
+          startTime: null
+        };
+
+        function animateScroll(timestamp) {
+          if (!carouselSnapState) return;
+          if (carouselSnapState.startTime === null) {
+            carouselSnapState.startTime = timestamp;
+          }
+          var progress = Math.min((timestamp - carouselSnapState.startTime) / 160, 1);
+          var easedProgress = 1 - Math.pow(1 - progress, 3);
+          projectGrid.scrollLeft =
+            carouselSnapState.startScrollLeft + carouselSnapState.distance * easedProgress;
+
+          if (progress < 1) {
+            carouselSnapAnimationFrame = window.requestAnimationFrame(animateScroll);
+          } else {
+            carouselSnapAnimationFrame = null;
+            carouselSnapState = null;
+            normalizeCarouselLoop();
+          }
+        }
+
+        carouselSnapAnimationFrame = window.requestAnimationFrame(animateScroll);
+      }
+
+      function finishCarouselScroll() {
+        normalizeCarouselLoop();
+        var item = centeredProjectCard();
+        var metrics = getCarouselMetrics();
+        if (!item || !metrics) return;
+
+        if (pointerPosition) {
+          var target = document.elementFromPoint(pointerPosition.x, pointerPosition.y);
+          if (target && projectGrid.contains(target)) {
+            setActiveProjectCard(item.element);
+          }
+        }
+
+        var targetScrollLeft = item.center - metrics.clientWidth / 2;
+        if (Math.abs(projectGrid.scrollLeft - targetScrollLeft) < 2) return;
+
+        scrollCarouselTo(targetScrollLeft);
+      }
+
+      function handleCarouselScroll() {
+        scheduleCarouselUpdate();
+        window.clearTimeout(carouselScrollEndTimer);
+        carouselScrollEndTimer = window.setTimeout(finishCarouselScroll, 140);
+      }
+
+      projectGrid.addEventListener("scroll", handleCarouselScroll, { passive: true });
+      projectGrid.addEventListener("pointerdown", cancelCarouselSnap);
+      projectGrid.addEventListener(
+        "wheel",
+        function (event) {
+          var delta = Math.abs(event.deltaY) > Math.abs(event.deltaX)
+            ? event.deltaY
+            : event.deltaX;
+          if (delta) {
+            pointerPosition = { x: event.clientX, y: event.clientY };
+            event.preventDefault();
+            cancelCarouselSnap();
+            var metrics = getCarouselMetrics();
+            var firstWidth = carouselCards.length ? carouselCards[0].width : 0;
+            var stride = firstWidth +
+              parseFloat(window.getComputedStyle(projectGrid).columnGap);
+            var maxScrollDelta = (metrics ? stride : 300) * 0.54;
+            var scrollDelta = Math.max(
+              -maxScrollDelta,
+              Math.min(maxScrollDelta, delta * 4)
+            );
+            projectGrid.scrollLeft += scrollDelta;
+            normalizeCarouselLoop();
+          }
+        },
+        { passive: false }
+      );
+      window.addEventListener("resize", function () {
+        carouselMetrics = null;
+        viewTitleMeasurePending = true;
+        scheduleCarouselUpdate();
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          pauseAllCarouselVideos();
+        } else if (currentView === "home" && !projectDialog.open) {
+          updateCarouselCards();
+        }
+      });
+
+      function setActiveProjectCard(card) {
+        if (card && !projectGrid.contains(card)) {
+          card = null;
+        }
+        if (activeProjectCard === card) return;
+
+        if (activeProjectCard) {
+          var previousCard = activeProjectCard;
+          previousCard.classList.remove("is-active");
+          previousCard.classList.add("is-leaving");
+          projectLeaveTimers.set(
+            previousCard,
+            window.setTimeout(function () {
+              previousCard.classList.remove("is-leaving");
+              previousCard.classList.add("is-resetting");
+              projectLeaveTimers.delete(previousCard);
+              window.requestAnimationFrame(function () {
+                window.requestAnimationFrame(function () {
+                  previousCard.classList.remove("is-resetting");
+                });
+              });
+            }, 250)
+          );
+        }
+        activeProjectCard = card;
+        if (activeProjectCard) {
+          var leaveTimer = projectLeaveTimers.get(activeProjectCard);
+          if (leaveTimer) {
+            window.clearTimeout(leaveTimer);
+            projectLeaveTimers.delete(activeProjectCard);
+          }
+          activeProjectCard.classList.remove("is-leaving");
+          activeProjectCard.classList.remove("is-resetting");
+          activeProjectCard.classList.add("is-active");
+        }
+      }
+
+      function updateActiveProjectCard() {
+        if (!pointerPosition) return;
+
+        var target = document.elementFromPoint(pointerPosition.x, pointerPosition.y);
+        var card = target && target.closest(".project-card");
+        setActiveProjectCard(card);
+      }
+
+      function updatePointerPosition(event, force) {
+        if (event.pointerType === "touch") return;
+        if (
+          !force &&
+          pointerPosition &&
+          pointerPosition.x === event.clientX &&
+          pointerPosition.y === event.clientY
+        ) {
+          return;
+        }
+
+        pointerPosition = { x: event.clientX, y: event.clientY };
+        var hit = document.elementFromPoint(event.clientX, event.clientY);
+        viewTitlePointerBlocked = Boolean(
+          hit && hit.closest(".project-card, button, a, dialog[open], .sidebar")
+        );
+        if (viewTitlePointer) {
+          var stepX = event.clientX - viewTitlePointer.x;
+          var stepY = event.clientY - viewTitlePointer.y;
+          viewTitlePointer.x = event.clientX;
+          viewTitlePointer.y = event.clientY;
+          viewTitlePointer.vx = Math.max(-28, Math.min(28, stepX));
+          viewTitlePointer.vy = Math.max(-28, Math.min(28, stepY));
+        } else {
+          viewTitlePointer = { x: event.clientX, y: event.clientY, vx: 0, vy: 0 };
+        }
+        scheduleViewTitleCharAnimation();
+        updateActiveProjectCard();
+      }
+
+      document.addEventListener("pointermove", updatePointerPosition);
+      document.addEventListener("pointermove", addCursorTrail, { passive: true });
+      document.addEventListener("pointerover", updatePointerPosition);
+      document.addEventListener("pointerover", function (event) {
+        if (event.pointerType === "touch") return;
+        var button = event.target.closest("button");
+        var previousButton = event.relatedTarget && event.relatedTarget.closest
+          ? event.relatedTarget.closest("button")
+          : null;
+        if (button && button !== previousButton) {
+          playButtonHoverSound(button);
+        }
+      });
+      document.addEventListener("pointerdown", function (event) {
+        updatePointerPosition(event, true);
+      });
+      document.addEventListener("pointerout", function (event) {
+        if (
+          event.relatedTarget === null &&
+          (event.clientX < 0 ||
+            event.clientY < 0 ||
+            event.clientX >= window.innerWidth ||
+            event.clientY >= window.innerHeight)
+        ) {
+          pointerPosition = null;
+          viewTitlePointer = null;
+          scheduleViewTitleCharAnimation();
+          setActiveProjectCard(null);
+        }
+      });
+
+      window.addEventListener("blur", function () {
+        pointerPosition = null;
+        viewTitlePointer = null;
+        scheduleViewTitleCharAnimation();
+        setActiveProjectCard(null);
+      });
+
+      if (reducedMotionPreference.matches) {
+        introFinished = true;
+        document.documentElement.classList.remove("intro-active");
+        intro.remove();
+      } else {
+        intro.addEventListener("animationend", function (event) {
+          if (event.target === intro && event.animationName === "intro-screen-exit") {
+            intro.remove();
+          }
+        });
+
+        lastSidebarCopy.addEventListener("animationend", function (event) {
+          if (
+            event.target === lastSidebarCopy &&
+            event.animationName === "sidebar-copy-reveal"
+          ) {
+            document.documentElement.classList.remove("intro-active");
+            introFinished = true;
+            revealCurrentViewTitle();
+          }
+        });
+      }
+
+      function moveHighlight(button) {
+        if (!button) return;
+
+        navigation.querySelectorAll("button").forEach(function (navButton) {
+          navButton.classList.remove("is-highlighted");
+        });
+        button.classList.add("is-highlighted");
+
+        var navRect = navigation.getBoundingClientRect();
+        var buttonRect = button.getBoundingClientRect();
+
+        highlight.style.width = buttonRect.width + "px";
+        highlight.style.height = buttonRect.height + "px";
+        highlight.style.transform =
+          "translate3d(" +
+          (buttonRect.left - navRect.left) +
+          "px, " +
+          (buttonRect.top - navRect.top) +
+          "px, 0)";
+        highlight.style.opacity = "1";
+      }
+
+      function activeButton() {
+        return navigation.querySelector('button[aria-current="page"]') ||
+          navigation.querySelector("button");
+      }
+
+      // Show a page and update navigation and the URL hash.
+      function show(view) {
+        if (views.indexOf(view) < 0) {
+          view = "home";
+        }
+        var previousView = currentView;
+        var viewChanged = previousView !== view;
+        if (view !== "home") {
+          setActiveProjectCard(null);
+        }
+
+        currentView = view;
+        if (viewChanged) {
+          transitionViewTitle(view, Boolean(previousView));
+        }
+        document.body.dataset.view = view;
+
+        views.forEach(function (name) {
+          document.getElementById(name).hidden = name !== view;
+        });
+
+        document.querySelectorAll("button[data-view]").forEach(function (button) {
+          if (button.dataset.view === view) {
+            button.setAttribute("aria-current", "page");
+          } else {
+            button.removeAttribute("aria-current");
+          }
+        });
+
+        moveHighlight(activeButton());
+
+        if (location.hash !== "#" + view) {
+          history.replaceState(null, "", "#" + view);
+        }
+
+        if (view === "home") {
+          carouselMetrics = null;
+          ensureCarouselCentered();
+          updateCarouselCards();
+        } else {
+          pauseAllCarouselVideos();
+        }
+
+        mainElement.scrollTop = 0;
+      }
+
+      navigation.addEventListener("pointerover", function (event) {
+        var button = event.target.closest("button");
+        if (button && navigation.contains(button)) {
+          moveHighlight(button);
+        }
+      });
+
+      navigation.addEventListener("pointerleave", function () {
+        moveHighlight(activeButton());
+      });
+
+      navigation.addEventListener("focusin", function (event) {
+        var button = event.target.closest("button");
+        if (button) {
+          moveHighlight(button);
+        }
+      });
+
+      navigation.addEventListener("focusout", function (event) {
+        if (!navigation.contains(event.relatedTarget)) {
+          moveHighlight(activeButton());
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        moveHighlight(activeButton());
+      });
+
+      // Connect navigation buttons to their pages.
+      document.querySelectorAll("button[data-view]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          show(button.dataset.view);
+        });
+      });
+
+      window.addEventListener("hashchange", function () {
+        show(location.hash.slice(1));
+      });
+
+      show(location.hash.slice(1));
+    })();
+  </script>
 </body>
+
 </html>
