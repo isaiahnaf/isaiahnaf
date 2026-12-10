@@ -8,8 +8,7 @@
     content="Portfolio of Isaiah Nafarrette, a motion designer and video editor studying Cognitive Science at UC San Diego.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="isaiah nafarrete">
-  <meta property="og:description"
-    content="Motion design and video work by Isaiah Nafarrette, a Cognitive Science student at UC San Diego.">
+  <meta property="og:description" content="motion design and video work">
   <title>isaiah nafarrete</title>
 
   <style>
@@ -2335,7 +2334,7 @@
             if (video.paused) {
               var playPromise = video.play();
               if (playPromise && typeof playPromise.catch === "function") {
-                playPromise.catch(function () {});
+                playPromise.catch(function () { });
               }
             }
           } else if (!video.paused && dist > 1.65) {
