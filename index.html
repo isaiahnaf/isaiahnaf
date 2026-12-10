@@ -2068,7 +2068,7 @@
           oscillator.frequency.setValueAtTime(720, now);
           oscillator.frequency.exponentialRampToValueAtTime(520, now + 0.045);
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.02, now + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.005);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
           oscillator.connect(gain);
           gain.connect(context.destination);
@@ -2920,6 +2920,9 @@
           activeProjectCard.classList.remove("is-leaving");
           activeProjectCard.classList.remove("is-resetting");
           activeProjectCard.classList.add("is-active");
+          if (!projectDialog.open) {
+            playButtonHoverSound(activeProjectCard);
+          }
         }
       }
 
