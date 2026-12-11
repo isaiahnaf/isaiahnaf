@@ -744,6 +744,8 @@
       scroll-snap-type: none;
       scrollbar-width: none;
       overflow-anchor: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 clamp(24px, 7vw, 110px), #000 calc(100% - clamp(24px, 7vw, 110px)), transparent 100%);
       mask-image: linear-gradient(to right, transparent 0%, #000 clamp(24px, 7vw, 110px), #000 calc(100% - clamp(24px, 7vw, 110px)), transparent 100%);
     }
@@ -770,539 +772,557 @@
     }
 
     .project-card.is-active,
-    .project-card:focus-within {
-      z-index: 1000;
-      transform:
-        rotateY(var(--carousel-rotation, 0deg)) scale(calc(var(--carousel-scale, 1) * 1.08));
-    }
-
-    .project-card.is-leaving {
-      z-index: var(--carousel-depth, 1);
-    }
-
-    .project-card.is-leaving .project-details {
-      clip-path: inset(100% 0 0 0);
-      transform: none;
-      visibility: visible;
-      pointer-events: none;
-      transition:
-        clip-path 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .project-card.is-leaving .project-info {
-      opacity: 0;
-      transform: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .project-card.is-resetting .project-details {
-      clip-path: inset(100% 0 0 0);
-      transform: none;
-      visibility: hidden;
-      pointer-events: none;
-      transition: none;
-    }
-
-    .project-card.is-resetting .project-info {
-      opacity: 0;
-      transform: none;
-      transition: none;
-    }
-
-    .project-details {
-      position: absolute;
-      z-index: 3;
-      inset: auto -2px 2px;
-      min-width: 0;
-      max-height: 70%;
-      overflow: hidden;
-      clip-path: inset(100% 0 0 0);
-      background: #e93378;
-      color: #fff;
-      visibility: hidden;
-      pointer-events: none;
-      transition:
-        clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-        visibility 0s linear 0.35s;
-    }
-
-    .project-card.is-active .project-details,
-    .project-card:focus-within .project-details {
-      clip-path: inset(0);
-      visibility: visible;
-      pointer-events: auto;
-      transition:
-        clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-        visibility 0s;
-    }
-
-    .project-info {
-      display: flex;
-      min-width: 0;
-      max-height: 100%;
-      flex-direction: column;
-      gap: 16px;
-      overflow: auto;
-      padding: clamp(14px, 2vw, 24px);
-      opacity: 0;
-      transition:
-        opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .project-card.is-active .project-info,
-    .project-card:focus-within .project-info {
-      opacity: 1;
-      transition:
-        opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .project-details h2 {
-      margin: 0;
-      font-size: clamp(20px, 2.1vw, 28px);
-      line-height: 1.25;
-    }
-
-    .project-description {
-      margin: 0;
-    }
-
-    .project-metrics,
-    .project-software {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .project-metrics li {
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 12px;
-    }
-
-    .project-software {
-      align-self: flex-end;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .project-software img {
-      display: block;
-      width: 32px;
-      height: 32px;
-      object-fit: contain;
-    }
-
-    .project-metrics:empty,
-    .project-software:empty {
-      display: none;
-    }
-
-    .tile {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      display: block;
-      width: 100%;
-      background: var(--line);
-    }
-
-    .tile img,
-    .tile video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: blur(var(--carousel-blur, 0px));
-      transition: filter 0.3s ease;
-    }
-
-    .tile::after {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.22);
-      content: "";
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .grid:has(.project-card.is-active) .project-card:not(.is-active) .tile img,
-    .grid:has(.project-card.is-active) .project-card:not(.is-active) .tile video,
-    .grid:has(.project-card:focus-within) .project-card:not(:focus-within) .tile img,
-    .grid:has(.project-card:focus-within) .project-card:not(:focus-within) .tile video {
-      filter: grayscale(1) blur(calc(var(--carousel-blur, 0px) + 2px));
-    }
-
-    .grid:has(.project-card.is-active) .project-card.is-active .tile img,
-    .grid:has(.project-card.is-active) .project-card.is-active .tile video,
-    .grid:has(.project-card:focus-within) .project-card:focus-within .tile img,
-    .grid:has(.project-card:focus-within) .project-card:focus-within .tile video {
-      filter: none;
-      transition: none;
-    }
-
-    .tile-outline {
-      position: absolute;
-      z-index: 4;
-      inset: -2px;
-      width: calc(100% + 4px);
-      height: calc(100% + 4px);
-      overflow: visible;
-      pointer-events: none;
-    }
-
-    .tile-outline path {
-      fill: none;
-      stroke: #e93378;
-      stroke-width: 4;
-      stroke-dasharray: 200;
-      stroke-dashoffset: 200;
-      vector-effect: non-scaling-stroke;
-      transition: stroke-dashoffset 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .project-card.is-active .tile-outline path,
-    .project-card:focus-within .tile-outline path {
-      stroke-dashoffset: 0;
-    }
-
-    .project-card.is-leaving .tile-outline {
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .project-card.is-leaving .tile-outline path {
-      stroke-dashoffset: 0;
-      transition: none;
-    }
-
-    .project-card.is-resetting .tile-outline {
-      opacity: 0;
-      transition: none;
-    }
-
-    .project-card.is-resetting .tile-outline path {
-      stroke-dashoffset: 200;
-      transition: none;
-    }
-
-    .project-dialog {
-      position: fixed;
-      inset: 0;
-      width: min(1200px, calc(100vw - 48px));
-      max-width: calc(100vw - 24px);
-      max-height: calc(100dvh - 32px);
-      margin: auto;
-      padding: 0;
-      overflow: auto;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--fg);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
-    }
-
-    .project-dialog::backdrop {
-      background: rgba(0, 0, 0, 0);
-      backdrop-filter: blur(0);
-      transition:
-        background-color 0.25s ease,
-        backdrop-filter 0.25s ease;
-    }
-
-    .project-dialog.is-expanded::backdrop {
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(10px);
-    }
-
-    .project-dialog-shell {
-      padding: clamp(20px, 3vw, 40px);
-    }
-
-    .project-dialog-back {
-      margin-bottom: 24px;
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-      color: var(--fg);
-    }
-
-    .project-dialog-back:hover {
-      border-color: #e93378;
-      color: #e93378;
-    }
-
-    .project-dialog.is-portrait {
-      width: fit-content;
-      max-width: min(860px, calc(100vw - 48px));
-    }
-
-    .project-dialog-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
-      align-items: start;
-      gap: clamp(20px, 3vw, 40px);
-    }
-
-    .project-dialog.is-portrait .project-dialog-layout {
-      grid-template-columns: auto minmax(260px, 320px);
-    }
-
-    .project-dialog-media {
-      min-width: 0;
-      background: #000;
-    }
-
-    .project-dialog.is-portrait .project-dialog-media {
-      width: fit-content;
-      max-width: 100%;
-    }
-
-    .project-dialog-media video,
-    .project-dialog-media img {
-      display: block;
-      width: 100%;
-      max-height: 65vh;
-      aspect-ratio: var(--media-aspect, 16 / 9);
-      object-fit: contain;
-    }
-
-    .project-dialog.is-portrait .project-dialog-media video,
-    .project-dialog.is-portrait .project-dialog-media img {
-      width: auto;
-      max-width: 100%;
-      height: min(74vh, calc(100dvh - 160px));
-      max-height: calc(100dvh - 160px);
-    }
-
-    .project-dialog-details {
-      display: flex;
-      min-width: 0;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .project-dialog-details h2 {
-      margin: 0;
-      font-size: clamp(22px, 2.6vw, 32px);
-      line-height: 1.2;
-    }
-
-    .project-dialog-summary,
-    .project-dialog-additional p,
-    .project-dialog-section p {
-      margin: 0;
-    }
-
-    .project-dialog-additional {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .project-dialog-additional:empty {
-      display: none;
-    }
-
-    .project-dialog-section {
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    .project-dialog-section h3 {
-      margin: 0 0 12px;
-      color: var(--mute);
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .project-dialog-section ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .project-dialog-software li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .project-dialog-software img {
-      display: block;
-      width: 36px;
-      height: 36px;
-      object-fit: contain;
-    }
-
-    /* Footer controls */
-    footer {
-      margin-top: 64px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-    }
-
-    /* Mobile layout */
-    @media (max-width: 760px) {
-      .layout {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr);
+    .project-card:has(:focus-visible) {
+        z-index: 1000;
+        transform:
+          rotateY(var(--carousel-rotation, 0deg)) scale(calc(var(--carousel-scale, 1) * 1.08));
       }
 
-      .sidebar {
-        grid-column: 1;
-        grid-row: 1;
-        justify-content: flex-start;
-        padding: 16px;
+      .project-card.is-leaving {
+        z-index: var(--carousel-depth, 1);
       }
 
-      .sidebar-bg {
-        border-right: 0;
-        border-bottom: 1px solid #fff;
-      }
-
-      main {
-        grid-column: 1;
-        grid-row: 2;
-      }
-
-      .grid {
-        gap: 12px;
-        padding: 32px 0 16px;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-      }
-
-      .project-card {
-        flex-basis: min(84vw, calc(100% - 32px));
-      }
-
-      .project-info {
-        padding: 12px;
-      }
-
-      .view-title {
-        right: 16px;
-        bottom: clamp(16px, 2vh, 28px);
-        font-size: clamp(52px, 15vw, 96px);
-      }
-
-      body[data-view="home"] .view-title {
-        max-width: none;
-        white-space: nowrap;
-        font-size: clamp(28px, 11.5vw, 68px);
-      }
-
-      .project-details h2 {
-        font-size: 16px;
-      }
-
-      .project-dialog,
-      .project-dialog.is-portrait {
-        width: calc(100vw - 24px);
-        max-height: calc(100dvh - 24px);
-      }
-
-      .project-dialog-shell {
-        padding: 18px;
-      }
-
-      .project-dialog-layout,
-      .project-dialog.is-portrait .project-dialog-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .project-dialog.is-portrait .project-dialog-media {
-        justify-self: center;
-      }
-
-      .project-dialog-media video,
-      .project-dialog-media img {
-        max-height: 40vh;
-      }
-
-      .project-dialog.is-portrait .project-dialog-media video,
-      .project-dialog.is-portrait .project-dialog-media img {
-        height: auto;
-        max-height: 58vh;
-      }
-
-      .project-dialog-back {
-        margin-bottom: 16px;
-      }
-
-      .project-software {
-        margin-top: 12px;
-      }
-
-      main {
-        padding: 16px 20px 120px;
-      }
-
-      body:not([data-view="home"]) main {
-        padding: 0;
-      }
-
-      body[data-view="home"] main {
-        padding: 16px 0;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .floating-nav {
-        gap: 6px;
-        max-width: calc(100vw - 24px);
-      }
-
-      .floating-nav button {
-        font-size: 11px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-      }
-
-      .intro-screen {
-        display: none;
-        animation: none;
-      }
-
-      .intro-active main,
-      .intro-active .project-card,
-      .intro-active .sidebar-bg,
-      .intro-active .sidebar-heading,
-      .intro-active .sidebar-copy,
-      .intro-active .floating-nav {
-        opacity: 1;
+      .project-card.is-leaving .project-details {
+        clip-path: inset(100% 0 0 0);
         transform: none;
-        animation: none;
+        visibility: visible;
+        pointer-events: none;
+        transition:
+          clip-path 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
-      .view-title,
-      .view-title.is-visible {
+      .project-card.is-leaving .project-info {
+        opacity: 0;
         transform: none;
+        transition: opacity 0.2s ease;
       }
 
-      .intro-active .sidebar-heading::before {
+      .project-card.is-resetting .project-details {
+        clip-path: inset(100% 0 0 0);
         transform: none;
-        animation: none;
+        visibility: hidden;
+        pointer-events: none;
+        transition: none;
       }
-    }
 
-    @media (prefers-reduced-motion: reduce),
-    (pointer: coarse) {
-      .cursor-trail-layer {
-        display: none;
+      .project-card.is-resetting .project-info {
+        opacity: 0;
+        transform: none;
+        transition: none;
       }
-    }
+
+      .project-details {
+        position: absolute;
+        z-index: 3;
+        inset: auto -2px 2px;
+        min-width: 0;
+        max-height: 70%;
+        overflow: hidden;
+        clip-path: inset(100% 0 0 0);
+        background: #e93378;
+        color: #fff;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+          visibility 0s linear 0.35s;
+      }
+
+      .project-card.is-active .project-details,
+      .project-card:has(:focus-visible) .project-details {
+          clip-path: inset(0);
+          visibility: visible;
+          pointer-events: auto;
+          transition:
+            clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+            visibility 0s;
+        }
+
+        .project-info {
+          display: flex;
+          min-width: 0;
+          max-height: 100%;
+          flex-direction: column;
+          gap: 16px;
+          overflow: auto;
+          padding: clamp(14px, 2vw, 24px);
+          opacity: 0;
+          transition:
+            opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .project-card.is-active .project-info,
+        .project-card:has(:focus-visible) .project-info {
+            opacity: 1;
+            transition:
+              opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+          }
+
+          .project-details h2 {
+            margin: 0;
+            font-size: clamp(20px, 2.1vw, 28px);
+            line-height: 1.25;
+          }
+
+          .project-description {
+            margin: 0;
+          }
+
+          .project-metrics,
+          .project-software {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+          }
+
+          .project-metrics li {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 12px;
+          }
+
+          .project-software {
+            align-self: flex-end;
+            gap: 10px;
+            margin-top: auto;
+          }
+
+          .project-software img {
+            display: block;
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+          }
+
+          .project-metrics:empty,
+          .project-software:empty {
+            display: none;
+          }
+
+          .tile {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            display: block;
+            width: 100%;
+            background: var(--line);
+          }
+
+          .tile img,
+          .tile video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(var(--carousel-blur, 0px));
+            transition: filter 0.3s ease;
+          }
+
+          .tile::after {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.22);
+            content: "";
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+          }
+
+          .grid:has(.project-card.is-active) .project-card:not(.is-active) .tile img,
+          .grid:has(.project-card.is-active) .project-card:not(.is-active) .tile video,
+          .grid:has(.project-card:has(:focus-visible)) .project-card:not(:has(:focus-visible)) .tile img,
+          .grid:has(.project-card:has(:focus-visible)) .project-card:not(:has(:focus-visible)) .tile video {
+              filter: grayscale(1) blur(calc(var(--carousel-blur, 0px) + 2px));
+            }
+
+            .grid:has(.project-card.is-active) .project-card.is-active .tile img,
+            .grid:has(.project-card.is-active) .project-card.is-active .tile video,
+            .grid:has(.project-card:has(:focus-visible)) .project-card:has(:focus-visible) .tile img,
+            .grid:has(.project-card:has(:focus-visible)) .project-card:has(:focus-visible) .tile video {
+                filter: none;
+                transition: none;
+              }
+
+              .tile-outline {
+                position: absolute;
+                z-index: 4;
+                inset: -2px;
+                width: calc(100% + 4px);
+                height: calc(100% + 4px);
+                overflow: visible;
+                pointer-events: none;
+              }
+
+              .tile-outline path {
+                fill: none;
+                stroke: #e93378;
+                stroke-width: 4;
+                stroke-dasharray: 200;
+                stroke-dashoffset: 200;
+                vector-effect: non-scaling-stroke;
+                transition: stroke-dashoffset 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+              }
+
+              .project-card.is-active .tile-outline path,
+              .project-card:has(:focus-visible) .tile-outline path {
+                  stroke-dashoffset: 0;
+                }
+
+                .project-card.is-leaving .tile-outline {
+                  opacity: 0;
+                  transition: opacity 0.25s ease;
+                }
+
+                .project-card.is-leaving .tile-outline path {
+                  stroke-dashoffset: 0;
+                  transition: none;
+                }
+
+                .project-card.is-resetting .tile-outline {
+                  opacity: 0;
+                  transition: none;
+                }
+
+                .project-card.is-resetting .tile-outline path {
+                  stroke-dashoffset: 200;
+                  transition: none;
+                }
+
+                .project-dialog {
+                  position: fixed;
+                  inset: 0;
+                  width: min(1200px, calc(100vw - 48px));
+                  max-width: calc(100vw - 24px);
+                  max-height: calc(100dvh - 32px);
+                  margin: auto;
+                  padding: 0;
+                  overflow: auto;
+                  border: 1px solid var(--line);
+                  background: var(--bg);
+                  color: var(--fg);
+                  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+                }
+
+                .project-dialog::backdrop {
+                  background: rgba(0, 0, 0, 0);
+                  backdrop-filter: blur(0);
+                  transition:
+                    background-color 0.25s ease,
+                    backdrop-filter 0.25s ease;
+                }
+
+                .project-dialog.is-expanded::backdrop {
+                  background: rgba(0, 0, 0, 0.72);
+                  backdrop-filter: blur(10px);
+                }
+
+                .project-dialog-shell {
+                  padding: clamp(20px, 3vw, 40px);
+                }
+
+                .project-dialog-back {
+                  margin-bottom: 24px;
+                  padding: 8px 12px;
+                  border: 1px solid var(--line);
+                  color: var(--fg);
+                }
+
+                .project-dialog-back:hover {
+                  border-color: #e93378;
+                  color: #e93378;
+                }
+
+                .project-dialog.is-portrait {
+                  width: fit-content;
+                  max-width: min(860px, calc(100vw - 48px));
+                }
+
+                .project-dialog-layout {
+                  display: grid;
+                  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+                  align-items: start;
+                  gap: clamp(20px, 3vw, 40px);
+                }
+
+                .project-dialog.is-portrait .project-dialog-layout {
+                  grid-template-columns: auto minmax(260px, 320px);
+                }
+
+                .project-dialog-media {
+                  position: relative;
+                  min-width: 0;
+                  background: #000;
+                }
+
+                .project-dialog-status {
+                  position: absolute;
+                  inset: 0;
+                  display: grid;
+                  place-items: center;
+                  padding: 16px;
+                  color: rgba(255, 255, 255, 0.72);
+                  font-size: 12px;
+                  text-align: center;
+                  pointer-events: none;
+                }
+
+                .project-dialog-status[hidden] {
+                  display: none;
+                }
+
+                .project-dialog.is-portrait .project-dialog-media {
+                  width: fit-content;
+                  max-width: 100%;
+                }
+
+                .project-dialog-media video,
+                .project-dialog-media img {
+                  display: block;
+                  width: 100%;
+                  max-height: 65vh;
+                  aspect-ratio: var(--media-aspect, 16 / 9);
+                  object-fit: contain;
+                }
+
+                .project-dialog.is-portrait .project-dialog-media video,
+                .project-dialog.is-portrait .project-dialog-media img {
+                  width: auto;
+                  max-width: 100%;
+                  height: min(74vh, calc(100dvh - 160px));
+                  max-height: calc(100dvh - 160px);
+                }
+
+                .project-dialog-details {
+                  display: flex;
+                  min-width: 0;
+                  flex-direction: column;
+                  gap: 20px;
+                }
+
+                .project-dialog-details h2 {
+                  margin: 0;
+                  font-size: clamp(22px, 2.6vw, 32px);
+                  line-height: 1.2;
+                }
+
+                .project-dialog-summary,
+                .project-dialog-additional p,
+                .project-dialog-section p {
+                  margin: 0;
+                }
+
+                .project-dialog-additional {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                }
+
+                .project-dialog-additional:empty {
+                  display: none;
+                }
+
+                .project-dialog-section {
+                  padding-top: 16px;
+                  border-top: 1px solid var(--line);
+                }
+
+                .project-dialog-section h3 {
+                  margin: 0 0 12px;
+                  color: var(--mute);
+                  font-size: 12px;
+                  font-weight: 400;
+                  letter-spacing: 0.06em;
+                  text-transform: uppercase;
+                }
+
+                .project-dialog-section ul {
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 10px 16px;
+                  margin: 0;
+                  padding: 0;
+                  list-style: none;
+                }
+
+                .project-dialog-software li {
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                }
+
+                .project-dialog-software img {
+                  display: block;
+                  width: 36px;
+                  height: 36px;
+                  object-fit: contain;
+                }
+
+                /* Footer controls */
+                footer {
+                  margin-top: 64px;
+                  padding-top: 16px;
+                  border-top: 1px solid var(--line);
+                  font-size: 12px;
+                }
+
+                /* Mobile layout */
+                @media (max-width: 760px) {
+                  .layout {
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-template-rows: auto minmax(0, 1fr);
+                  }
+
+                  .sidebar {
+                    grid-column: 1;
+                    grid-row: 1;
+                    justify-content: flex-start;
+                    padding: 16px;
+                  }
+
+                  .sidebar-bg {
+                    border-right: 0;
+                    border-bottom: 1px solid #fff;
+                  }
+
+                  main {
+                    grid-column: 1;
+                    grid-row: 2;
+                  }
+
+                  .grid {
+                    gap: 12px;
+                    padding: 32px 0 16px;
+                    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+                    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+                  }
+
+                  .project-card {
+                    flex-basis: min(84vw, calc(100% - 32px));
+                  }
+
+                  .project-info {
+                    padding: 12px;
+                  }
+
+                  .view-title {
+                    right: 16px;
+                    bottom: clamp(16px, 2vh, 28px);
+                    font-size: clamp(52px, 15vw, 96px);
+                  }
+
+                  body[data-view="home"] .view-title {
+                    max-width: none;
+                    white-space: nowrap;
+                    font-size: clamp(28px, 11.5vw, 68px);
+                  }
+
+                  .project-details h2 {
+                    font-size: 16px;
+                  }
+
+                  .project-dialog,
+                  .project-dialog.is-portrait {
+                    width: calc(100vw - 24px);
+                    max-height: calc(100dvh - 24px);
+                  }
+
+                  .project-dialog-shell {
+                    padding: 18px;
+                  }
+
+                  .project-dialog-layout,
+                  .project-dialog.is-portrait .project-dialog-layout {
+                    grid-template-columns: minmax(0, 1fr);
+                  }
+
+                  .project-dialog.is-portrait .project-dialog-media {
+                    justify-self: center;
+                  }
+
+                  .project-dialog-media video,
+                  .project-dialog-media img {
+                    max-height: 40vh;
+                  }
+
+                  .project-dialog.is-portrait .project-dialog-media video,
+                  .project-dialog.is-portrait .project-dialog-media img {
+                    height: min(58vh, calc(100dvh - 180px));
+                    max-height: 58vh;
+                  }
+
+                  .project-dialog-back {
+                    min-height: 40px;
+                    margin-bottom: 16px;
+                  }
+
+                  .project-software {
+                    margin-top: 12px;
+                  }
+
+                  main {
+                    padding: 16px 20px 120px;
+                  }
+
+                  body:not([data-view="home"]) main {
+                    padding: 0;
+                  }
+
+                  body[data-view="home"] main {
+                    padding: 16px 0;
+                  }
+                }
+
+                @media (max-width: 520px) {
+                  .floating-nav {
+                    gap: 6px;
+                    max-width: calc(100vw - 24px);
+                  }
+
+                  .floating-nav button {
+                    font-size: 11px;
+                  }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                  * {
+                    transition: none !important;
+                  }
+
+                  .intro-screen {
+                    display: none;
+                    animation: none;
+                  }
+
+                  .intro-active main,
+                  .intro-active .project-card,
+                  .intro-active .sidebar-bg,
+                  .intro-active .sidebar-heading,
+                  .intro-active .sidebar-copy,
+                  .intro-active .floating-nav {
+                    opacity: 1;
+                    transform: none;
+                    animation: none;
+                  }
+
+                  .view-title,
+                  .view-title.is-visible {
+                    transform: none;
+                  }
+
+                  .intro-active .sidebar-heading::before {
+                    transform: none;
+                    animation: none;
+                  }
+                }
+
+                @media (prefers-reduced-motion: reduce),
+                (pointer: coarse) {
+                  .cursor-trail-layer {
+                    display: none;
+                  }
+                }
   </style>
 </head>
 
@@ -2476,14 +2496,23 @@
         });
         projectDialogSoftware.hidden = !softwareItems.length;
 
+        if (isMobileViewport()) {
+          releaseAllCarouselVideos();
+        } else {
+          pauseAllCarouselVideos();
+        }
+
         if (work.media.type === "video") {
           var video = document.createElement("video");
-          var source = document.createElement("source");
+          var status = document.createElement("div");
+          status.className = "project-dialog-status";
+          status.textContent = "loading video...";
+
           video.controls = true;
           video.autoplay = true;
           video.muted = false;
           video.playsInline = true;
-          video.preload = "metadata";
+          video.preload = "auto";
           video.setAttribute("playsinline", "");
           video.setAttribute("webkit-playsinline", "");
           video.addEventListener("loadedmetadata", function () {
@@ -2491,10 +2520,34 @@
               applyDialogMediaAspect(video.videoWidth, video.videoHeight);
             }
           });
-          source.src = work.media.src;
-          source.type = "video/mp4";
-          video.appendChild(source);
+          function hideDialogStatus() {
+            status.hidden = true;
+          }
+          video.addEventListener("loadeddata", hideDialogStatus);
+          video.addEventListener("canplay", hideDialogStatus);
+          video.addEventListener("playing", hideDialogStatus);
+          video.addEventListener("error", function () {
+            status.textContent = "unable to load video";
+            status.hidden = false;
+          });
+
+          video.src = work.media.src;
           projectDialogMedia.appendChild(video);
+          projectDialogMedia.appendChild(status);
+          video.load();
+
+          var dialogPlayPromise = video.play();
+          if (dialogPlayPromise && typeof dialogPlayPromise.catch === "function") {
+            dialogPlayPromise.catch(function (error) {
+              if (error && error.name === "NotAllowedError" && !video.muted) {
+                video.muted = true;
+                var mutedPlayPromise = video.play();
+                if (mutedPlayPromise && typeof mutedPlayPromise.catch === "function") {
+                  mutedPlayPromise.catch(function () { });
+                }
+              }
+            });
+          }
         } else if (work.media.type === "image") {
           var image = document.createElement("img");
           image.src = work.media.src;
@@ -2509,748 +2562,780 @@
           throw new Error("Unsupported project media type: " + work.media.type);
         }
 
-        pauseAllCarouselVideos();
         projectDialog.classList.remove("is-expanded");
         projectDialog.showModal();
         projectDialog.style.transformOrigin = "top left";
 
-        if (reducedMotionPreference.matches) {
+        if (reducedMotionPreference.matches || typeof projectDialog.animate !== "function") {
           projectDialog.classList.add("is-expanded");
           return;
         }
 
-        var start = trigger.getBoundingClientRect();
-        var end = projectDialog.getBoundingClientRect();
-        var mainRect = mainElement.getBoundingClientRect();
-        var clipTop = start.height > 0
-          ? Math.max(0, Math.min(99, ((mainRect.top - start.top) / start.height) * 100))
-          : 0;
-        var clipRight = start.width > 0
-          ? Math.max(0, Math.min(99, ((start.right - mainRect.right) / start.width) * 100))
-          : 0;
-        var clipBottom = start.height > 0
-          ? Math.max(0, Math.min(99, ((start.bottom - mainRect.bottom) / start.height) * 100))
-          : 0;
-        var clipLeft = start.width > 0
-          ? Math.max(0, Math.min(99, ((mainRect.left - start.left) / start.width) * 100))
-          : 0;
-        var startClip =
-          "inset(" +
-          clipTop.toFixed(2) + "% " +
-          clipRight.toFixed(2) + "% " +
-          clipBottom.toFixed(2) + "% " +
-          clipLeft.toFixed(2) + "%)";
-
-        projectDialogAnimation = projectDialog.animate(
-          [
-            {
-              transform:
-                "translate(" + (start.left - end.left) + "px, " +
-                (start.top - end.top) + "px) scale(" +
-                (start.width / end.width) + ", " + (start.height / end.height) + ")",
-              clipPath: startClip
-            },
-            {
-              transform: "translate(0, 0) scale(1, 1)",
-              clipPath: "inset(0% 0% 0% 0%)"
-            }
-          ],
-          { duration: 420, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)", fill: "forwards" }
-        );
-        projectDialogAnimation.onfinish = function () {
-          if (projectDialog.open && !projectDialogClosing) {
+          var start = trigger.getBoundingClientRect();
+          var end = projectDialog.getBoundingClientRect();
+          if (!end.width || !end.height) {
             projectDialog.classList.add("is-expanded");
+            return;
           }
-        };
-      }
+          var mainRect = mainElement.getBoundingClientRect();
+          var clipTop = start.height > 0
+            ? Math.max(0, Math.min(99, ((mainRect.top - start.top) / start.height) * 100))
+            : 0;
+          var clipRight = start.width > 0
+            ? Math.max(0, Math.min(99, ((start.right - mainRect.right) / start.width) * 100))
+            : 0;
+          var clipBottom = start.height > 0
+            ? Math.max(0, Math.min(99, ((start.bottom - mainRect.bottom) / start.height) * 100))
+            : 0;
+          var clipLeft = start.width > 0
+            ? Math.max(0, Math.min(99, ((mainRect.left - start.left) / start.width) * 100))
+            : 0;
+          var startClip =
+            "inset(" +
+            clipTop.toFixed(2) + "% " +
+            clipRight.toFixed(2) + "% " +
+            clipBottom.toFixed(2) + "% " +
+            clipLeft.toFixed(2) + "%)";
 
-      function finishClosingProjectDialog() {
-        if (projectDialog.open) projectDialog.close();
-        if (projectDialogAnimation) {
-          projectDialogAnimation.cancel();
-          projectDialogAnimation = null;
+          projectDialogAnimation = projectDialog.animate(
+            [
+              {
+                transform:
+                  "translate(" + (start.left - end.left) + "px, " +
+                  (start.top - end.top) + "px) scale(" +
+                  (start.width / end.width) + ", " + (start.height / end.height) + ")",
+                clipPath: startClip
+              },
+              {
+                transform: "translate(0, 0) scale(1, 1)",
+                clipPath: "inset(0% 0% 0% 0%)"
+              }
+            ],
+            { duration: 420, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)", fill: "forwards" }
+          );
+          projectDialogAnimation.onfinish = function () {
+            if (projectDialog.open && !projectDialogClosing) {
+              projectDialog.classList.add("is-expanded");
+            }
+          };
         }
-        projectDialog.classList.remove("is-expanded");
-        projectDialog.classList.remove("is-portrait");
-        projectDialogMedia.style.removeProperty("--media-aspect");
-        projectDialogMedia.textContent = "";
-        updateCarouselCards();
-        if (projectDialogTrigger) projectDialogTrigger.focus({ preventScroll: true });
-        projectDialogTrigger = null;
-        projectDialogClosing = false;
-      }
 
-      function closeProjectDialog() {
-        if (!projectDialog.open || projectDialogClosing) return;
-        projectDialogClosing = true;
-        projectDialog.classList.remove("is-expanded");
-
-        var reducedMotion = reducedMotionPreference.matches;
-        if (!reducedMotion && projectDialogAnimation) {
-          projectDialogAnimation.onfinish = finishClosingProjectDialog;
-          projectDialogAnimation.reverse();
-        } else {
-          finishClosingProjectDialog();
+        function finishClosingProjectDialog() {
+          var dialogVideo = projectDialogMedia.querySelector("video");
+          if (dialogVideo) {
+            dialogVideo.pause();
+            dialogVideo.removeAttribute("src");
+            dialogVideo.load();
+          }
+          if (projectDialog.open) projectDialog.close();
+          if (projectDialogAnimation) {
+            projectDialogAnimation.cancel();
+            projectDialogAnimation = null;
+          }
+          projectDialog.classList.remove("is-expanded");
+          projectDialog.classList.remove("is-portrait");
+          projectDialogMedia.style.removeProperty("--media-aspect");
+          projectDialogMedia.textContent = "";
+          updateCarouselCards();
+          if (projectDialogTrigger && pointerPosition) {
+            projectDialogTrigger.focus({ preventScroll: true });
+          }
+          projectDialogTrigger = null;
+          projectDialogClosing = false;
         }
-      }
 
-      projectDialogBack.addEventListener("click", closeProjectDialog);
-      projectDialog.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
+        function closeProjectDialog() {
+          if (!projectDialog.open || projectDialogClosing) return;
+          projectDialogClosing = true;
+          projectDialog.classList.remove("is-expanded");
+          var dialogVideo = projectDialogMedia.querySelector("video");
+          if (dialogVideo && !dialogVideo.paused) {
+            dialogVideo.pause();
+          }
+
+          var reducedMotion = reducedMotionPreference.matches;
+          if (!reducedMotion && projectDialogAnimation) {
+            projectDialogAnimation.onfinish = finishClosingProjectDialog;
+            projectDialogAnimation.reverse();
+          } else {
+            finishClosingProjectDialog();
+          }
+        }
+
+        projectDialogBack.addEventListener("click", closeProjectDialog);
+        projectDialog.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeProjectDialog();
+          }
+        });
+        projectDialog.addEventListener("cancel", function (event) {
           event.preventDefault();
           closeProjectDialog();
-        }
-      });
-      projectDialog.addEventListener("cancel", function (event) {
-        event.preventDefault();
-        closeProjectDialog();
-      });
-      projectDialog.addEventListener("click", function (event) {
-        if (event.target === projectDialog) closeProjectDialog();
-      });
-
-      function measureCarouselMetrics() {
-        var count = works.length;
-        var clientWidth = projectGrid.clientWidth;
-        if (!count || carouselCards.length < count * 2 || !clientWidth) {
-          carouselMetrics = null;
-          return null;
-        }
-
-        for (var i = 0; i < carouselCards.length; i++) {
-          var item = carouselCards[i];
-          var width = item.element.offsetWidth;
-          item.width = width;
-          item.center = item.element.offsetLeft + width / 2;
-        }
-
-        var loopWidth = carouselCards[count].center - carouselCards[0].center;
-        if (loopWidth <= 0) {
-          carouselMetrics = null;
-          return null;
-        }
-
-        carouselMetrics = {
-          clientWidth: clientWidth,
-          count: count,
-          anchorCenter: carouselCards[count].center,
-          loopWidth: loopWidth
-        };
-        return carouselMetrics;
-      }
-
-      function getCarouselMetrics() {
-        return carouselMetrics || measureCarouselMetrics();
-      }
-
-      function ensureCarouselCentered() {
-        if (carouselInitialized) return;
-        var metrics = getCarouselMetrics();
-        if (!metrics) return;
-
-        projectGrid.scrollLeft = metrics.anchorCenter - metrics.clientWidth / 2;
-        carouselInitialized = true;
-      }
-
-      function normalizeCarouselLoop() {
-        var metrics = getCarouselMetrics();
-        if (!metrics) return 0;
-
-        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
-        var minCenter = metrics.anchorCenter - metrics.loopWidth * 0.5;
-        var maxCenter = metrics.anchorCenter + metrics.loopWidth * 0.5;
-        var shift = 0;
-
-        while (center + shift < minCenter) {
-          shift += metrics.loopWidth;
-        }
-        while (center + shift >= maxCenter) {
-          shift -= metrics.loopWidth;
-        }
-
-        if (shift !== 0) {
-          projectGrid.scrollLeft += shift;
-          if (carouselSnapState) {
-            carouselSnapState.startScrollLeft += shift;
-          }
-        }
-        return shift;
-      }
-
-      function pauseAllCarouselVideos() {
-        for (var i = 0; i < carouselCards.length; i++) {
-          var video = carouselCards[i].video;
-          if (video && !video.paused) {
-            video.pause();
-          }
-        }
-      }
-
-      function isMobileViewport() {
-        return window.innerWidth <= 760;
-      }
-
-      function getPlayableCarouselOffset() {
-        return isMobileViewport() ? 0.75 : 1.55;
-      }
-
-      function canPlayCarouselVideos() {
-        return cardsRevealed && currentView === "home" && !projectDialog.open && !document.hidden;
-      }
-
-      function playCarouselVideo(video) {
-        var playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(function () { });
-        }
-      }
-
-      function resumeVisibleCarouselVideos() {
-        if (!canPlayCarouselVideos()) return;
-        var playThreshold = getPlayableCarouselOffset();
-        for (var i = 0; i < carouselCards.length; i++) {
-          var item = carouselCards[i];
-          var video = item.video;
-          if (!video || item.absOffset > playThreshold) continue;
-          if (!item.loaded && item.videoSrc) {
-            video.autoplay = true;
-            video.preload = "auto";
-            video.src = item.videoSrc;
-            item.loaded = true;
-            video.load();
-          }
-          if (video.paused) {
-            playCarouselVideo(video);
-          }
-        }
-      }
-
-      function syncCarouselVideos(entries) {
-        var canPlay = canPlayCarouselVideos();
-        var mobile = isMobileViewport();
-        var playThreshold = mobile ? 0.75 : 1.55;
-        var loadThreshold = mobile ? 1.25 : 1.85;
-        var unloadThreshold = mobile ? 2.2 : 3.2;
-        var pauseThreshold = mobile ? 0.95 : 1.65;
-
-        entries.sort(function (a, b) {
-          return a.absOffset - b.absOffset;
+        });
+        projectDialog.addEventListener("click", function (event) {
+          if (event.target === projectDialog) closeProjectDialog();
         });
 
-        for (var i = 0; i < entries.length; i++) {
-          var entry = entries[i];
-          var item = entry.item;
-          var video = item.video;
-          if (!video) continue;
+        function measureCarouselMetrics() {
+          var count = works.length;
+          var clientWidth = projectGrid.clientWidth;
+          if (!count || carouselCards.length < count * 2 || !clientWidth) {
+            carouselMetrics = null;
+            return null;
+          }
 
-          var dist = entry.absOffset;
-          item.absOffset = dist;
+          for (var i = 0; i < carouselCards.length; i++) {
+            var item = carouselCards[i];
+            var width = item.element.offsetWidth;
+            item.width = width;
+            item.center = item.element.offsetLeft + width / 2;
+          }
 
-          if (dist > unloadThreshold) {
+          var loopWidth = carouselCards[count].center - carouselCards[0].center;
+          if (loopWidth <= 0) {
+            carouselMetrics = null;
+            return null;
+          }
+
+          carouselMetrics = {
+            clientWidth: clientWidth,
+            count: count,
+            anchorCenter: carouselCards[count].center,
+            loopWidth: loopWidth
+          };
+          return carouselMetrics;
+        }
+
+        function getCarouselMetrics() {
+          return carouselMetrics || measureCarouselMetrics();
+        }
+
+        function ensureCarouselCentered() {
+          if (carouselInitialized) return;
+          var metrics = getCarouselMetrics();
+          if (!metrics) return;
+
+          projectGrid.scrollLeft = metrics.anchorCenter - metrics.clientWidth / 2;
+          carouselInitialized = true;
+        }
+
+        function normalizeCarouselLoop() {
+          var metrics = getCarouselMetrics();
+          if (!metrics) return 0;
+
+          var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+          var minCenter = metrics.anchorCenter - metrics.loopWidth * 0.5;
+          var maxCenter = metrics.anchorCenter + metrics.loopWidth * 0.5;
+          var shift = 0;
+
+          while (center + shift < minCenter) {
+            shift += metrics.loopWidth;
+          }
+          while (center + shift >= maxCenter) {
+            shift -= metrics.loopWidth;
+          }
+
+          if (shift !== 0) {
+            projectGrid.scrollLeft += shift;
+            if (carouselSnapState) {
+              carouselSnapState.startScrollLeft += shift;
+            }
+          }
+          return shift;
+        }
+
+        function pauseAllCarouselVideos() {
+          for (var i = 0; i < carouselCards.length; i++) {
+            var video = carouselCards[i].video;
+            if (video && !video.paused) {
+              video.pause();
+            }
+          }
+        }
+
+        function releaseAllCarouselVideos() {
+          for (var i = 0; i < carouselCards.length; i++) {
+            var item = carouselCards[i];
+            var video = item.video;
+            if (!video) continue;
+            if (!video.paused) {
+              video.pause();
+            }
             if (item.loaded) {
-              if (!video.paused) {
-                video.pause();
-              }
               video.autoplay = false;
               video.removeAttribute("src");
               video.load();
               item.loaded = false;
             }
-            continue;
           }
+        }
 
-          if (dist <= loadThreshold) {
-            var desiredPreload = dist <= playThreshold ? "auto" : "metadata";
+        function isMobileViewport() {
+          return window.innerWidth <= 760;
+        }
+
+        function getPlayableCarouselOffset() {
+          return isMobileViewport() ? 0.75 : 1.55;
+        }
+
+        function canPlayCarouselVideos() {
+          return cardsRevealed && currentView === "home" && !projectDialog.open && !document.hidden;
+        }
+
+        function playCarouselVideo(video) {
+          var playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () { });
+          }
+        }
+
+        function resumeVisibleCarouselVideos() {
+          if (!canPlayCarouselVideos()) return;
+          var playThreshold = getPlayableCarouselOffset();
+          for (var i = 0; i < carouselCards.length; i++) {
+            var item = carouselCards[i];
+            var video = item.video;
+            if (!video || item.absOffset > playThreshold) continue;
             if (!item.loaded && item.videoSrc) {
-              video.autoplay = canPlay && dist <= playThreshold;
-              video.preload = desiredPreload;
+              video.autoplay = true;
+              video.preload = "auto";
               video.src = item.videoSrc;
               item.loaded = true;
               video.load();
-            } else if (desiredPreload === "auto" && video.preload !== "auto") {
-              video.preload = "auto";
             }
-          }
-
-          if (canPlay && dist <= playThreshold) {
-            video.autoplay = true;
             if (video.paused) {
               playCarouselVideo(video);
             }
-          } else if (!video.paused && (!canPlay || dist > pauseThreshold)) {
-            video.autoplay = false;
-            video.pause();
           }
         }
-      }
 
-      function updateCarouselCards() {
-        ensureCarouselCentered();
-        normalizeCarouselLoop();
+        function syncCarouselVideos(entries) {
+          var canPlay = canPlayCarouselVideos();
+          var mobile = isMobileViewport();
+          var playThreshold = mobile ? 0.75 : 1.55;
+          var loadThreshold = mobile ? 1.25 : 1.85;
+          var unloadThreshold = mobile ? 2.2 : 3.2;
+          var pauseThreshold = mobile ? 0.95 : 1.65;
 
-        var metrics = getCarouselMetrics();
-        if (!metrics) return;
+          entries.sort(function (a, b) {
+            return a.absOffset - b.absOffset;
+          });
 
-        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
-        var count = metrics.count;
-        var rawIndex = 0;
-        var videoEntries = [];
+          for (var i = 0; i < entries.length; i++) {
+            var entry = entries[i];
+            var item = entry.item;
+            var video = item.video;
+            if (!video) continue;
 
-        for (var index = 0; index < carouselCards.length; index++) {
-          var item = carouselCards[index];
-          var card = item.element;
-          var cardWidth = item.width;
-          var cardCenter = item.center;
-          var offset = cardWidth ? (cardCenter - center) / cardWidth : 0;
-          var absOffset = Math.abs(offset);
-          var distance = Math.min(absOffset, 1.4);
-          var scale = 1 - distance * 0.18;
-          var rotation = Math.max(-36, Math.min(36, -offset * 28));
-          var depth = Math.max(1, Math.round(100 - absOffset * 20));
-          var blurPx = absOffset <= 0.45 ? 0 : Math.min(7, (absOffset - 0.45) * 8);
+            var dist = entry.absOffset;
+            item.absOffset = dist;
 
-          card.style.setProperty("--carousel-scale", scale.toFixed(3));
-          card.style.setProperty("--carousel-rotation", rotation.toFixed(2) + "deg");
-          card.style.setProperty("--carousel-depth", String(depth));
-          card.style.setProperty("--carousel-blur", blurPx.toFixed(2) + "px");
+            if (dist > unloadThreshold) {
+              if (item.loaded) {
+                if (!video.paused) {
+                  video.pause();
+                }
+                video.autoplay = false;
+                video.removeAttribute("src");
+                video.load();
+                item.loaded = false;
+              }
+              continue;
+            }
 
-          if (item.video) {
-            videoEntries.push({ item: item, absOffset: absOffset });
-          }
+            if (dist <= loadThreshold) {
+              var desiredPreload = dist <= playThreshold ? "auto" : "metadata";
+              if (!item.loaded && item.videoSrc) {
+                video.autoplay = canPlay && dist <= playThreshold;
+                video.preload = desiredPreload;
+                video.src = item.videoSrc;
+                item.loaded = true;
+                video.load();
+              } else if (desiredPreload === "auto" && video.preload !== "auto") {
+                video.preload = "auto";
+              }
+            }
 
-          if (index < carouselCards.length - 1) {
-            var nextCenter = carouselCards[index + 1].center;
-            if (center >= cardCenter && center <= nextCenter && nextCenter > cardCenter) {
-              rawIndex = index + (center - cardCenter) / (nextCenter - cardCenter);
+            if (canPlay && dist <= playThreshold) {
+              video.autoplay = true;
+              if (video.paused) {
+                playCarouselVideo(video);
+              }
+            } else if (!video.paused && (!canPlay || dist > pauseThreshold)) {
+              video.autoplay = false;
+              video.pause();
             }
           }
         }
 
-        if (carouselCounterTrack && count) {
-          var wrappedIndex = ((rawIndex % count) + count) % count;
-          carouselCounterTrack.style.setProperty(
-            "--counter-index",
-            (wrappedIndex + 1).toFixed(4)
-          );
-        }
+        function updateCarouselCards() {
+          ensureCarouselCentered();
+          normalizeCarouselLoop();
 
-        syncCarouselVideos(videoEntries);
-      }
+          var metrics = getCarouselMetrics();
+          if (!metrics) return;
 
-      function scheduleCarouselUpdate() {
-        if (carouselUpdatePending) return;
-        carouselUpdatePending = true;
-        window.requestAnimationFrame(function () {
-          carouselUpdatePending = false;
-          updateCarouselCards();
-        });
-      }
+          var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+          var count = metrics.count;
+          var rawIndex = 0;
+          var videoEntries = [];
 
-      function centeredProjectCard() {
-        var metrics = getCarouselMetrics();
-        if (!metrics) return null;
+          for (var index = 0; index < carouselCards.length; index++) {
+            var item = carouselCards[index];
+            var card = item.element;
+            var cardWidth = item.width;
+            var cardCenter = item.center;
+            var offset = cardWidth ? (cardCenter - center) / cardWidth : 0;
+            var absOffset = Math.abs(offset);
+            var distance = Math.min(absOffset, 1.4);
+            var scale = 1 - distance * 0.18;
+            var rotation = Math.max(-36, Math.min(36, -offset * 28));
+            var depth = Math.max(1, Math.round(100 - absOffset * 20));
+            var blurPx = absOffset <= 0.45 ? 0 : Math.min(7, (absOffset - 0.45) * 8);
 
-        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
-        var closestCard = null;
-        var closestDistance = Infinity;
+            card.style.setProperty("--carousel-scale", scale.toFixed(3));
+            card.style.setProperty("--carousel-rotation", rotation.toFixed(2) + "deg");
+            card.style.setProperty("--carousel-depth", String(depth));
+            card.style.setProperty("--carousel-blur", blurPx.toFixed(2) + "px");
 
-        for (var i = 0; i < carouselCards.length; i++) {
-          var item = carouselCards[i];
-          var distance = Math.abs(item.center - center);
-          if (distance < closestDistance) {
-            closestCard = item;
-            closestDistance = distance;
+            if (item.video) {
+              videoEntries.push({ item: item, absOffset: absOffset });
+            }
+
+            if (index < carouselCards.length - 1) {
+              var nextCenter = carouselCards[index + 1].center;
+              if (center >= cardCenter && center <= nextCenter && nextCenter > cardCenter) {
+                rawIndex = index + (center - cardCenter) / (nextCenter - cardCenter);
+              }
+            }
           }
-        }
 
-        return closestCard;
-      }
-
-      function cancelCarouselSnap() {
-        if (carouselSnapAnimationFrame !== null) {
-          window.cancelAnimationFrame(carouselSnapAnimationFrame);
-          carouselSnapAnimationFrame = null;
-        }
-        carouselSnapState = null;
-      }
-
-      function scrollCarouselTo(targetScrollLeft) {
-        cancelCarouselSnap();
-        if (reducedMotionPreference.matches) {
-          projectGrid.scrollLeft = targetScrollLeft;
-          return;
-        }
-
-        carouselSnapState = {
-          startScrollLeft: projectGrid.scrollLeft,
-          distance: targetScrollLeft - projectGrid.scrollLeft,
-          startTime: null
-        };
-
-        function animateScroll(timestamp) {
-          if (!carouselSnapState) return;
-          if (carouselSnapState.startTime === null) {
-            carouselSnapState.startTime = timestamp;
+          if (carouselCounterTrack && count) {
+            var wrappedIndex = ((rawIndex % count) + count) % count;
+            carouselCounterTrack.style.setProperty(
+              "--counter-index",
+              (wrappedIndex + 1).toFixed(4)
+            );
           }
-          var progress = Math.min((timestamp - carouselSnapState.startTime) / 160, 1);
-          var easedProgress = 1 - Math.pow(1 - progress, 3);
-          projectGrid.scrollLeft =
-            carouselSnapState.startScrollLeft + carouselSnapState.distance * easedProgress;
 
-          if (progress < 1) {
-            carouselSnapAnimationFrame = window.requestAnimationFrame(animateScroll);
-          } else {
+          syncCarouselVideos(videoEntries);
+        }
+
+        function scheduleCarouselUpdate() {
+          if (carouselUpdatePending) return;
+          carouselUpdatePending = true;
+          window.requestAnimationFrame(function () {
+            carouselUpdatePending = false;
+            updateCarouselCards();
+          });
+        }
+
+        function centeredProjectCard() {
+          var metrics = getCarouselMetrics();
+          if (!metrics) return null;
+
+          var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+          var closestCard = null;
+          var closestDistance = Infinity;
+
+          for (var i = 0; i < carouselCards.length; i++) {
+            var item = carouselCards[i];
+            var distance = Math.abs(item.center - center);
+            if (distance < closestDistance) {
+              closestCard = item;
+              closestDistance = distance;
+            }
+          }
+
+          return closestCard;
+        }
+
+        function cancelCarouselSnap() {
+          if (carouselSnapAnimationFrame !== null) {
+            window.cancelAnimationFrame(carouselSnapAnimationFrame);
             carouselSnapAnimationFrame = null;
-            carouselSnapState = null;
-            normalizeCarouselLoop();
+          }
+          carouselSnapState = null;
+        }
+
+        function scrollCarouselTo(targetScrollLeft) {
+          cancelCarouselSnap();
+          if (reducedMotionPreference.matches) {
+            projectGrid.scrollLeft = targetScrollLeft;
+            return;
+          }
+
+          carouselSnapState = {
+            startScrollLeft: projectGrid.scrollLeft,
+            distance: targetScrollLeft - projectGrid.scrollLeft,
+            startTime: null
+          };
+
+          function animateScroll(timestamp) {
+            if (!carouselSnapState) return;
+            if (carouselSnapState.startTime === null) {
+              carouselSnapState.startTime = timestamp;
+            }
+            var progress = Math.min((timestamp - carouselSnapState.startTime) / 160, 1);
+            var easedProgress = 1 - Math.pow(1 - progress, 3);
+            projectGrid.scrollLeft =
+              carouselSnapState.startScrollLeft + carouselSnapState.distance * easedProgress;
+
+            if (progress < 1) {
+              carouselSnapAnimationFrame = window.requestAnimationFrame(animateScroll);
+            } else {
+              carouselSnapAnimationFrame = null;
+              carouselSnapState = null;
+              normalizeCarouselLoop();
+              updateCarouselCards();
+            }
+          }
+
+          carouselSnapAnimationFrame = window.requestAnimationFrame(animateScroll);
+        }
+
+        function finishCarouselScroll() {
+          normalizeCarouselLoop();
+          var item = centeredProjectCard();
+          var metrics = getCarouselMetrics();
+          if (!item || !metrics) return;
+
+          if (pointerPosition) {
+            var target = document.elementFromPoint(pointerPosition.x, pointerPosition.y);
+            if (target && projectGrid.contains(target)) {
+              setActiveProjectCard(item.element);
+            }
+          }
+
+          var targetScrollLeft = item.center - metrics.clientWidth / 2;
+          if (Math.abs(projectGrid.scrollLeft - targetScrollLeft) < 2) return;
+
+          scrollCarouselTo(targetScrollLeft);
+        }
+
+        function handleCarouselScroll() {
+          scheduleCarouselUpdate();
+          window.clearTimeout(carouselScrollEndTimer);
+          carouselScrollEndTimer = window.setTimeout(finishCarouselScroll, 140);
+        }
+
+        projectGrid.addEventListener("scroll", handleCarouselScroll, { passive: true });
+        projectGrid.addEventListener("pointerdown", cancelCarouselSnap);
+        projectGrid.addEventListener(
+          "wheel",
+          function (event) {
+            var delta = Math.abs(event.deltaY) > Math.abs(event.deltaX)
+              ? event.deltaY
+              : event.deltaX;
+            if (delta) {
+              pointerPosition = { x: event.clientX, y: event.clientY };
+              event.preventDefault();
+              cancelCarouselSnap();
+              var metrics = getCarouselMetrics();
+              var firstWidth = carouselCards.length ? carouselCards[0].width : 0;
+              var stride = firstWidth +
+                parseFloat(window.getComputedStyle(projectGrid).columnGap);
+              var maxScrollDelta = (metrics ? stride : 300) * 0.54;
+              var scrollDelta = Math.max(
+                -maxScrollDelta,
+                Math.min(maxScrollDelta, delta * 4)
+              );
+              projectGrid.scrollLeft += scrollDelta;
+              normalizeCarouselLoop();
+            }
+          },
+          { passive: false }
+        );
+        window.addEventListener("resize", function () {
+          carouselMetrics = null;
+          viewTitleMeasurePending = true;
+          scheduleCarouselUpdate();
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            pauseAllCarouselVideos();
+          } else if (currentView === "home" && !projectDialog.open) {
             updateCarouselCards();
           }
-        }
+        });
 
-        carouselSnapAnimationFrame = window.requestAnimationFrame(animateScroll);
-      }
-
-      function finishCarouselScroll() {
-        normalizeCarouselLoop();
-        var item = centeredProjectCard();
-        var metrics = getCarouselMetrics();
-        if (!item || !metrics) return;
-
-        if (pointerPosition) {
-          var target = document.elementFromPoint(pointerPosition.x, pointerPosition.y);
-          if (target && projectGrid.contains(target)) {
-            setActiveProjectCard(item.element);
+        function setActiveProjectCard(card) {
+          if (!introFinished || (card && !projectGrid.contains(card))) {
+            card = null;
           }
-        }
+          if (activeProjectCard === card) return;
 
-        var targetScrollLeft = item.center - metrics.clientWidth / 2;
-        if (Math.abs(projectGrid.scrollLeft - targetScrollLeft) < 2) return;
-
-        scrollCarouselTo(targetScrollLeft);
-      }
-
-      function handleCarouselScroll() {
-        scheduleCarouselUpdate();
-        window.clearTimeout(carouselScrollEndTimer);
-        carouselScrollEndTimer = window.setTimeout(finishCarouselScroll, 140);
-      }
-
-      projectGrid.addEventListener("scroll", handleCarouselScroll, { passive: true });
-      projectGrid.addEventListener("pointerdown", cancelCarouselSnap);
-      projectGrid.addEventListener(
-        "wheel",
-        function (event) {
-          var delta = Math.abs(event.deltaY) > Math.abs(event.deltaX)
-            ? event.deltaY
-            : event.deltaX;
-          if (delta) {
-            pointerPosition = { x: event.clientX, y: event.clientY };
-            event.preventDefault();
-            cancelCarouselSnap();
-            var metrics = getCarouselMetrics();
-            var firstWidth = carouselCards.length ? carouselCards[0].width : 0;
-            var stride = firstWidth +
-              parseFloat(window.getComputedStyle(projectGrid).columnGap);
-            var maxScrollDelta = (metrics ? stride : 300) * 0.54;
-            var scrollDelta = Math.max(
-              -maxScrollDelta,
-              Math.min(maxScrollDelta, delta * 4)
-            );
-            projectGrid.scrollLeft += scrollDelta;
-            normalizeCarouselLoop();
-          }
-        },
-        { passive: false }
-      );
-      window.addEventListener("resize", function () {
-        carouselMetrics = null;
-        viewTitleMeasurePending = true;
-        scheduleCarouselUpdate();
-      });
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-          pauseAllCarouselVideos();
-        } else if (currentView === "home" && !projectDialog.open) {
-          updateCarouselCards();
-        }
-      });
-
-      function setActiveProjectCard(card) {
-        if (!introFinished || (card && !projectGrid.contains(card))) {
-          card = null;
-        }
-        if (activeProjectCard === card) return;
-
-        if (activeProjectCard) {
-          var previousCard = activeProjectCard;
-          previousCard.classList.remove("is-active");
-          previousCard.classList.add("is-leaving");
-          projectLeaveTimers.set(
-            previousCard,
-            window.setTimeout(function () {
-              previousCard.classList.remove("is-leaving");
-              previousCard.classList.add("is-resetting");
-              projectLeaveTimers.delete(previousCard);
-              window.requestAnimationFrame(function () {
+          if (activeProjectCard) {
+            var previousCard = activeProjectCard;
+            previousCard.classList.remove("is-active");
+            previousCard.classList.add("is-leaving");
+            projectLeaveTimers.set(
+              previousCard,
+              window.setTimeout(function () {
+                previousCard.classList.remove("is-leaving");
+                previousCard.classList.add("is-resetting");
+                projectLeaveTimers.delete(previousCard);
                 window.requestAnimationFrame(function () {
-                  previousCard.classList.remove("is-resetting");
+                  window.requestAnimationFrame(function () {
+                    previousCard.classList.remove("is-resetting");
+                  });
                 });
-              });
-            }, 250)
+              }, 250)
+            );
+          }
+          activeProjectCard = card;
+          if (activeProjectCard) {
+            var leaveTimer = projectLeaveTimers.get(activeProjectCard);
+            if (leaveTimer) {
+              window.clearTimeout(leaveTimer);
+              projectLeaveTimers.delete(activeProjectCard);
+            }
+            activeProjectCard.classList.remove("is-leaving");
+            activeProjectCard.classList.remove("is-resetting");
+            activeProjectCard.classList.add("is-active");
+            if (!projectDialog.open) {
+              playButtonHoverSound(activeProjectCard);
+            }
+          }
+        }
+
+        function updateActiveProjectCard() {
+          if (!pointerPosition) return;
+
+          var target = document.elementFromPoint(pointerPosition.x, pointerPosition.y);
+          var card = target && target.closest(".project-card");
+          setActiveProjectCard(card);
+        }
+
+        function updatePointerPosition(event, force) {
+          if (event.pointerType === "touch") return;
+          if (
+            !force &&
+            pointerPosition &&
+            pointerPosition.x === event.clientX &&
+            pointerPosition.y === event.clientY
+          ) {
+            return;
+          }
+
+          pointerPosition = { x: event.clientX, y: event.clientY };
+          var hit = document.elementFromPoint(event.clientX, event.clientY);
+          viewTitlePointerBlocked = Boolean(
+            hit && hit.closest(".project-card, button, a, dialog[open], .sidebar")
           );
-        }
-        activeProjectCard = card;
-        if (activeProjectCard) {
-          var leaveTimer = projectLeaveTimers.get(activeProjectCard);
-          if (leaveTimer) {
-            window.clearTimeout(leaveTimer);
-            projectLeaveTimers.delete(activeProjectCard);
+          if (viewTitlePointer) {
+            var stepX = event.clientX - viewTitlePointer.x;
+            var stepY = event.clientY - viewTitlePointer.y;
+            viewTitlePointer.x = event.clientX;
+            viewTitlePointer.y = event.clientY;
+            viewTitlePointer.vx = Math.max(-28, Math.min(28, stepX));
+            viewTitlePointer.vy = Math.max(-28, Math.min(28, stepY));
+          } else {
+            viewTitlePointer = { x: event.clientX, y: event.clientY, vx: 0, vy: 0 };
           }
-          activeProjectCard.classList.remove("is-leaving");
-          activeProjectCard.classList.remove("is-resetting");
-          activeProjectCard.classList.add("is-active");
-          if (!projectDialog.open) {
-            playButtonHoverSound(activeProjectCard);
+          scheduleViewTitleCharAnimation();
+          updateActiveProjectCard();
+        }
+
+        document.addEventListener("pointermove", updatePointerPosition);
+        document.addEventListener("pointermove", addCursorTrail, { passive: true });
+        document.addEventListener("pointerover", updatePointerPosition);
+        document.addEventListener("pointerover", function (event) {
+          if (event.pointerType === "touch") return;
+          var button = event.target.closest("button");
+          var previousButton = event.relatedTarget && event.relatedTarget.closest
+            ? event.relatedTarget.closest("button")
+            : null;
+          if (button && button !== previousButton) {
+            playButtonHoverSound(button);
           }
-        }
-      }
+        });
+        document.addEventListener("touchstart", resumeVisibleCarouselVideos, { passive: true });
+        document.addEventListener("pointerdown", function (event) {
+          updatePointerPosition(event, true);
+          resumeVisibleCarouselVideos();
+        });
+        document.addEventListener("pointerout", function (event) {
+          if (
+            event.relatedTarget === null &&
+            (event.clientX < 0 ||
+              event.clientY < 0 ||
+              event.clientX >= window.innerWidth ||
+              event.clientY >= window.innerHeight)
+          ) {
+            pointerPosition = null;
+            viewTitlePointer = null;
+            scheduleViewTitleCharAnimation();
+            setActiveProjectCard(null);
+          }
+        });
 
-      function updateActiveProjectCard() {
-        if (!pointerPosition) return;
-
-        var target = document.elementFromPoint(pointerPosition.x, pointerPosition.y);
-        var card = target && target.closest(".project-card");
-        setActiveProjectCard(card);
-      }
-
-      function updatePointerPosition(event, force) {
-        if (event.pointerType === "touch") return;
-        if (
-          !force &&
-          pointerPosition &&
-          pointerPosition.x === event.clientX &&
-          pointerPosition.y === event.clientY
-        ) {
-          return;
-        }
-
-        pointerPosition = { x: event.clientX, y: event.clientY };
-        var hit = document.elementFromPoint(event.clientX, event.clientY);
-        viewTitlePointerBlocked = Boolean(
-          hit && hit.closest(".project-card, button, a, dialog[open], .sidebar")
-        );
-        if (viewTitlePointer) {
-          var stepX = event.clientX - viewTitlePointer.x;
-          var stepY = event.clientY - viewTitlePointer.y;
-          viewTitlePointer.x = event.clientX;
-          viewTitlePointer.y = event.clientY;
-          viewTitlePointer.vx = Math.max(-28, Math.min(28, stepX));
-          viewTitlePointer.vy = Math.max(-28, Math.min(28, stepY));
-        } else {
-          viewTitlePointer = { x: event.clientX, y: event.clientY, vx: 0, vy: 0 };
-        }
-        scheduleViewTitleCharAnimation();
-        updateActiveProjectCard();
-      }
-
-      document.addEventListener("pointermove", updatePointerPosition);
-      document.addEventListener("pointermove", addCursorTrail, { passive: true });
-      document.addEventListener("pointerover", updatePointerPosition);
-      document.addEventListener("pointerover", function (event) {
-        if (event.pointerType === "touch") return;
-        var button = event.target.closest("button");
-        var previousButton = event.relatedTarget && event.relatedTarget.closest
-          ? event.relatedTarget.closest("button")
-          : null;
-        if (button && button !== previousButton) {
-          playButtonHoverSound(button);
-        }
-      });
-      document.addEventListener("touchstart", resumeVisibleCarouselVideos, { passive: true });
-      document.addEventListener("pointerdown", function (event) {
-        updatePointerPosition(event, true);
-        resumeVisibleCarouselVideos();
-      });
-      document.addEventListener("pointerout", function (event) {
-        if (
-          event.relatedTarget === null &&
-          (event.clientX < 0 ||
-            event.clientY < 0 ||
-            event.clientX >= window.innerWidth ||
-            event.clientY >= window.innerHeight)
-        ) {
+        window.addEventListener("blur", function () {
           pointerPosition = null;
           viewTitlePointer = null;
           scheduleViewTitleCharAnimation();
           setActiveProjectCard(null);
-        }
-      });
-
-      window.addEventListener("blur", function () {
-        pointerPosition = null;
-        viewTitlePointer = null;
-        scheduleViewTitleCharAnimation();
-        setActiveProjectCard(null);
-      });
-
-      if (reducedMotionPreference.matches) {
-        introFinished = true;
-        cardsRevealed = true;
-        document.documentElement.classList.remove("intro-active");
-        intro.remove();
-      } else {
-        intro.addEventListener("animationend", function (event) {
-          if (event.target === intro && event.animationName === "intro-screen-exit") {
-            intro.remove();
-          }
         });
 
-        mainElement.addEventListener("animationstart", function (event) {
-          if (event.target === mainElement && event.animationName === "page-reveal") {
-            cardsRevealed = true;
-            if (currentView === "home") {
-              updateCarouselCards();
+        if (reducedMotionPreference.matches) {
+          introFinished = true;
+          cardsRevealed = true;
+          document.documentElement.classList.remove("intro-active");
+          intro.remove();
+        } else {
+          intro.addEventListener("animationend", function (event) {
+            if (event.target === intro && event.animationName === "intro-screen-exit") {
+              intro.remove();
             }
-          }
-        });
+          });
 
-        lastSidebarCopy.addEventListener("animationend", function (event) {
-          if (
-            event.target === lastSidebarCopy &&
-            event.animationName === "sidebar-copy-reveal"
-          ) {
-            document.documentElement.classList.remove("intro-active");
-            introFinished = true;
-            if (!cardsRevealed) {
+          mainElement.addEventListener("animationstart", function (event) {
+            if (event.target === mainElement && event.animationName === "page-reveal") {
               cardsRevealed = true;
               if (currentView === "home") {
                 updateCarouselCards();
               }
             }
-            revealCurrentViewTitle();
+          });
+
+          lastSidebarCopy.addEventListener("animationend", function (event) {
+            if (
+              event.target === lastSidebarCopy &&
+              event.animationName === "sidebar-copy-reveal"
+            ) {
+              document.documentElement.classList.remove("intro-active");
+              introFinished = true;
+              if (!cardsRevealed) {
+                cardsRevealed = true;
+                if (currentView === "home") {
+                  updateCarouselCards();
+                }
+              }
+              revealCurrentViewTitle();
+            }
+          });
+        }
+
+        function moveHighlight(button) {
+          if (!button) return;
+
+          navigation.querySelectorAll("button").forEach(function (navButton) {
+            navButton.classList.remove("is-highlighted");
+          });
+          button.classList.add("is-highlighted");
+
+          var navRect = navigation.getBoundingClientRect();
+          var buttonRect = button.getBoundingClientRect();
+
+          highlight.style.width = buttonRect.width + "px";
+          highlight.style.height = buttonRect.height + "px";
+          highlight.style.transform =
+            "translate3d(" +
+            (buttonRect.left - navRect.left) +
+            "px, " +
+            (buttonRect.top - navRect.top) +
+            "px, 0)";
+          highlight.style.opacity = "1";
+        }
+
+        function activeButton() {
+          return navigation.querySelector('button[aria-current="page"]') ||
+            navigation.querySelector("button");
+        }
+
+        // Show a page and update navigation and the URL hash.
+        function show(view) {
+          if (views.indexOf(view) < 0) {
+            view = "home";
           }
-        });
-      }
-
-      function moveHighlight(button) {
-        if (!button) return;
-
-        navigation.querySelectorAll("button").forEach(function (navButton) {
-          navButton.classList.remove("is-highlighted");
-        });
-        button.classList.add("is-highlighted");
-
-        var navRect = navigation.getBoundingClientRect();
-        var buttonRect = button.getBoundingClientRect();
-
-        highlight.style.width = buttonRect.width + "px";
-        highlight.style.height = buttonRect.height + "px";
-        highlight.style.transform =
-          "translate3d(" +
-          (buttonRect.left - navRect.left) +
-          "px, " +
-          (buttonRect.top - navRect.top) +
-          "px, 0)";
-        highlight.style.opacity = "1";
-      }
-
-      function activeButton() {
-        return navigation.querySelector('button[aria-current="page"]') ||
-          navigation.querySelector("button");
-      }
-
-      // Show a page and update navigation and the URL hash.
-      function show(view) {
-        if (views.indexOf(view) < 0) {
-          view = "home";
-        }
-        var previousView = currentView;
-        var viewChanged = previousView !== view;
-        if (view !== "home") {
-          setActiveProjectCard(null);
-        }
-
-        currentView = view;
-        document.body.dataset.view = view;
-        if (viewChanged) {
-          transitionViewTitle(view, Boolean(previousView));
-        }
-
-        views.forEach(function (name) {
-          document.getElementById(name).hidden = name !== view;
-        });
-
-        document.querySelectorAll("button[data-view]").forEach(function (button) {
-          if (button.dataset.view === view) {
-            button.setAttribute("aria-current", "page");
-          } else {
-            button.removeAttribute("aria-current");
+          var previousView = currentView;
+          var viewChanged = previousView !== view;
+          if (view !== "home") {
+            setActiveProjectCard(null);
           }
-        });
 
-        moveHighlight(activeButton());
+          currentView = view;
+          document.body.dataset.view = view;
+          if (viewChanged) {
+            transitionViewTitle(view, Boolean(previousView));
+          }
 
-        if (location.hash !== "#" + view) {
-          history.replaceState(null, "", "#" + view);
-        }
+          views.forEach(function (name) {
+            document.getElementById(name).hidden = name !== view;
+          });
 
-        if (view === "home") {
-          carouselMetrics = null;
-          ensureCarouselCentered();
-          updateCarouselCards();
-        } else {
-          pauseAllCarouselVideos();
-        }
+          document.querySelectorAll("button[data-view]").forEach(function (button) {
+            if (button.dataset.view === view) {
+              button.setAttribute("aria-current", "page");
+            } else {
+              button.removeAttribute("aria-current");
+            }
+          });
 
-        mainElement.scrollTop = 0;
-        var activeSection = document.getElementById(view);
-        if (activeSection) {
-          activeSection.scrollTop = 0;
-        }
-      }
-
-      navigation.addEventListener("pointerover", function (event) {
-        var button = event.target.closest("button");
-        if (button && navigation.contains(button)) {
-          moveHighlight(button);
-        }
-      });
-
-      navigation.addEventListener("pointerleave", function () {
-        moveHighlight(activeButton());
-      });
-
-      navigation.addEventListener("focusin", function (event) {
-        var button = event.target.closest("button");
-        if (button) {
-          moveHighlight(button);
-        }
-      });
-
-      navigation.addEventListener("focusout", function (event) {
-        if (!navigation.contains(event.relatedTarget)) {
           moveHighlight(activeButton());
+
+          if (location.hash !== "#" + view) {
+            history.replaceState(null, "", "#" + view);
+          }
+
+          if (view === "home") {
+            carouselMetrics = null;
+            ensureCarouselCentered();
+            updateCarouselCards();
+          } else {
+            pauseAllCarouselVideos();
+          }
+
+          mainElement.scrollTop = 0;
+          var activeSection = document.getElementById(view);
+          if (activeSection) {
+            activeSection.scrollTop = 0;
+          }
         }
-      });
 
-      window.addEventListener("resize", function () {
-        moveHighlight(activeButton());
-        updateViewTitleClearance();
-      });
-
-      // Connect navigation buttons to their pages.
-      document.querySelectorAll("button[data-view]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          show(button.dataset.view);
+        navigation.addEventListener("pointerover", function (event) {
+          var button = event.target.closest("button");
+          if (button && navigation.contains(button)) {
+            moveHighlight(button);
+          }
         });
-      });
 
-      window.addEventListener("hashchange", function () {
+        navigation.addEventListener("pointerleave", function () {
+          moveHighlight(activeButton());
+        });
+
+        navigation.addEventListener("focusin", function (event) {
+          var button = event.target.closest("button");
+          if (button) {
+            moveHighlight(button);
+          }
+        });
+
+        navigation.addEventListener("focusout", function (event) {
+          if (!navigation.contains(event.relatedTarget)) {
+            moveHighlight(activeButton());
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          moveHighlight(activeButton());
+          updateViewTitleClearance();
+        });
+
+        // Connect navigation buttons to their pages.
+        document.querySelectorAll("button[data-view]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            show(button.dataset.view);
+          });
+        });
+
+        window.addEventListener("hashchange", function () {
+          show(location.hash.slice(1));
+        });
+
         show(location.hash.slice(1));
-      });
-
-      show(location.hash.slice(1));
-    })();
+      }) ();
   </script>
 </body>
 
