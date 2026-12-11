@@ -1658,13 +1658,13 @@
   <script>
     (function () {
       var afterEffectsSoftware = { name: "After Effects", icon: "assets/AE.png" };
-      // Add one project here; media, date, details, metrics, and software are optional.
+      // Add one project here; media (plus optional previewSrc/poster), date, details, metrics, and software are optional.
       var works = [
         {
           title: "DO IT",
           description: "Personal project",
           date: "November 2026",
-          media: { type: "video", src: "assets/DO IT.mp4" },
+          media: { type: "video", src: "assets/DO IT.mp4", previewSrc: "assets/preview/DO IT.mp4" },
           details: "Personal project",
           metrics: [],
           software: [afterEffectsSoftware]
@@ -1673,7 +1673,7 @@
           title: "BREAKUP",
           description: "Personal project",
           date: "",
-          media: { type: "video", src: "assets/BREAKUP.mp4" },
+          media: { type: "video", src: "assets/BREAKUP.mp4", previewSrc: "assets/preview/BREAKUP.mp4" },
           details: "Personal project",
           metrics: [],
           software: [afterEffectsSoftware]
@@ -1682,7 +1682,7 @@
           title: "blade bird",
           description: "Personal project",
           date: "",
-          media: { type: "video", src: "assets/blade bird.mp4" },
+          media: { type: "video", src: "assets/blade bird.mp4", previewSrc: "assets/preview/blade bird.mp4" },
           details: "Personal project",
           metrics: [],
           software: [afterEffectsSoftware]
@@ -1691,7 +1691,7 @@
           title: "don't be dumb",
           description: "Personal project",
           date: "",
-          media: { type: "video", src: "assets/don't be dumb.mp4" },
+          media: { type: "video", src: "assets/don't be dumb.mp4", previewSrc: "assets/preview/don't be dumb.mp4" },
           details: "Personal project",
           metrics: [],
           software: [afterEffectsSoftware]
@@ -1700,7 +1700,11 @@
           title: "UCSD Sun God Festival Takeover Teaser",
           description: "ASCE, 2026.",
           date: "2026",
-          media: { type: "video", src: "assets/UCSD ASCE Sun God Takeover Teaser.mp4" },
+          media: {
+            type: "video",
+            src: "assets/UCSD ASCE Sun God Takeover Teaser.mp4",
+            previewSrc: "assets/preview/UCSD ASCE Sun God Takeover Teaser.mp4"
+          },
           details: [],
           metrics: [],
           software: [afterEffectsSoftware]
@@ -1709,7 +1713,11 @@
           title: "UCSD Sun God Festival Changeover Slides",
           description: "ASCE, 2026",
           date: "2026",
-          media: { type: "video", src: "assets/UCSD ASCE Stage Slides Portfolio.mp4" },
+          media: {
+            type: "video",
+            src: "assets/UCSD ASCE Stage Slides Portfolio.mp4",
+            previewSrc: "assets/preview/UCSD ASCE Stage Slides Portfolio.mp4"
+          },
           details: [],
           metrics: [],
           software: [afterEffectsSoftware]
@@ -1718,7 +1726,12 @@
           title: "OTA Create-a-thon Teaser",
           description: "",
           date: "2026",
-          media: { type: "video", src: "assets/OTA Createathon 2026.mp4", aspectRatio: "9 / 16" },
+          media: {
+            type: "video",
+            src: "assets/OTA Createathon 2026.mp4",
+            previewSrc: "assets/preview/OTA Createathon 2026.mp4",
+            aspectRatio: "9 / 16"
+          },
           details: [],
           metrics: [],
           software: [afterEffectsSoftware]
@@ -1822,9 +1835,18 @@
         });
 
         if (work.media) {
-          if (work.media.type === "video") {
+          var previewMedia = work.media.preview
+            ? work.media.preview
+            : (work.media.previewSrc
+              ? {
+                type: /\.(webp|gif|png|jpe?g|avif)(\?|#|$)/i.test(work.media.previewSrc) ? "image" : "video",
+                src: work.media.previewSrc
+              }
+              : work.media);
+
+          if (previewMedia.type === "video") {
             cardVideo = document.createElement("video");
-            cardVideoSrc = work.media.src;
+            cardVideoSrc = previewMedia.src;
 
             cardVideo.autoplay = false;
             cardVideo.defaultMuted = true;
@@ -1832,20 +1854,24 @@
             cardVideo.loop = true;
             cardVideo.playsInline = true;
             cardVideo.preload = "none";
+            if (work.media.poster) {
+              cardVideo.poster = work.media.poster;
+            }
             cardVideo.setAttribute("muted", "");
             cardVideo.setAttribute("playsinline", "");
             cardVideo.setAttribute("webkit-playsinline", "");
             cardVideo.setAttribute("aria-hidden", "true");
             tile.appendChild(cardVideo);
-          } else if (work.media.type === "image") {
+          } else if (previewMedia.type === "image") {
             var image = document.createElement("img");
 
-            image.src = work.media.src;
+            image.src = previewMedia.src;
+            image.decoding = "async";
             image.alt = "";
             image.setAttribute("aria-hidden", "true");
             tile.appendChild(image);
           } else {
-            throw new Error("Unsupported project media type: " + work.media.type);
+            throw new Error("Unsupported project media type: " + previewMedia.type);
           }
         }
 
