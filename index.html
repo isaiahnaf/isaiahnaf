@@ -1191,15 +1191,23 @@
                     grid-row: 2;
                   }
 
+                  #home {
+                    padding-bottom: 48px;
+                  }
+
+                  .carousel-counter {
+                    margin: 0 0 8px;
+                  }
+
                   .grid {
                     gap: 12px;
-                    padding: 32px 0 16px;
-                    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-                    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+                    padding: 12px 0;
+                    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+                    mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
                   }
 
                   .project-card {
-                    flex-basis: min(84vw, calc(100% - 32px));
+                    flex-basis: min(78vw, calc(100% - 32px));
                   }
 
                   .project-info {
@@ -1225,6 +1233,7 @@
                   .project-dialog,
                   .project-dialog.is-portrait {
                     width: calc(100vw - 24px);
+                    max-width: calc(100vw - 24px);
                     max-height: calc(100dvh - 24px);
                   }
 
@@ -1272,6 +1281,41 @@
                   body[data-view="home"] main {
                     padding: 16px 0;
                   }
+
+                  body.is-mobile-scroll-view .layout {
+                    display: block;
+                    height: 100%;
+                    overflow-y: auto;
+                    -webkit-overflow-scrolling: touch;
+                    overscroll-behavior: contain;
+                  }
+
+                  body.is-mobile-scroll-view main {
+                    height: auto;
+                    overflow: visible;
+                  }
+
+                  body.is-mobile-scroll-view main>section:not(#home):not([hidden]) {
+                    height: auto;
+                    min-height: 100%;
+                    overflow: visible;
+                    padding: 24px 20px calc(var(--view-title-clearance, 150px) + 56px);
+                    -webkit-mask-image: none;
+                    mask-image: none;
+                  }
+
+                  body.is-mobile-scroll-view .scroll-fade-blur {
+                    position: fixed;
+                    inset: auto 0 0 0;
+                    height: calc(var(--view-title-clearance, 150px) + 52px);
+                    background: linear-gradient(to bottom, transparent 0%, var(--bg) 58%, var(--bg) 100%);
+                    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
+                    mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
+                  }
+
+                  body.is-mobile-scroll-view .view-title {
+                    position: fixed;
+                  }
                 }
 
                 @media (max-width: 520px) {
@@ -1282,6 +1326,39 @@
 
                   .floating-nav button {
                     font-size: 11px;
+                  }
+                }
+
+                @media (max-width: 760px) and (max-height: 640px) {
+                  .sidebar {
+                    padding: 12px 14px;
+                  }
+
+                  .sidebar-heading {
+                    margin: 0 0 6px 4px;
+                  }
+
+                  .floating-nav {
+                    gap: 4px;
+                    padding: 4px;
+                  }
+
+                  .sidebar-copy {
+                    margin: 0 0 4px;
+                    font-size: 12px;
+                    line-height: 1.35;
+                  }
+
+                  #home {
+                    padding-bottom: 36px;
+                  }
+
+                  .grid {
+                    padding: 6px 0;
+                  }
+
+                  .project-card {
+                    flex-basis: min(68vw, calc(100% - 32px));
                   }
                 }
 
@@ -1934,6 +2011,7 @@
       var views = ["home", "about", "blog", "experience", "other-works"];
       var navigation = document.querySelector(".floating-nav");
       var highlight = navigation.querySelector(".nav-highlight");
+      var layoutElement = document.querySelector(".layout");
       var mainElement = document.querySelector("main");
       var activeProjectCard = null;
       var pointerPosition = null;
@@ -1944,6 +2022,8 @@
       var carouselMetrics = null;
       var carouselInitialized = false;
       var carouselUpdatePending = false;
+      var lastCenteredCardIndex = -1;
+      var pendingResizeRecenter = false;
       var currentView;
       var sidebarCopies = document.querySelectorAll(".sidebar-copy");
       var lastSidebarCopy = sidebarCopies[sidebarCopies.length - 1];
@@ -2221,10 +2301,32 @@
         }
         var mainRect = mainElement.getBoundingClientRect();
         var titleRect = viewTitle.getBoundingClientRect();
+        var bottomEdge = document.body.classList.contains("is-mobile-scroll-view")
+          ? window.innerHeight
+          : mainRect.bottom;
         if (mainRect.height > 0 && titleRect.height > 0) {
-          var clearance = Math.max(80, Math.round(mainRect.bottom - titleRect.top));
+          var clearance = Math.max(80, Math.round(bottomEdge - titleRect.top));
           mainElement.style.setProperty("--view-title-clearance", clearance + "px");
         }
+      }
+
+      function updateMobileScrollMode() {
+        var savedLayoutScroll = layoutElement ? layoutElement.scrollTop : 0;
+        var shouldScroll = false;
+        document.body.classList.remove("is-mobile-scroll-view");
+        if (isMobileViewport() && currentView && currentView !== "home") {
+          var activeSection = document.getElementById(currentView);
+          if (activeSection && activeSection.scrollHeight > activeSection.clientHeight + 2) {
+            shouldScroll = true;
+          }
+        }
+        if (shouldScroll) {
+          document.body.classList.add("is-mobile-scroll-view");
+          if (layoutElement && savedLayoutScroll > 0) {
+            layoutElement.scrollTop = savedLayoutScroll;
+          }
+        }
+        updateViewTitleClearance();
       }
 
       function measureViewTitleChars() {
@@ -2458,6 +2560,7 @@
 
         var detailsList = normalizeList(work.details);
         detailsList.forEach(function (detail) {
+          if (detail === work.description) return;
           var paragraph = document.createElement("p");
           paragraph.textContent = detail;
           projectDialogAdditional.appendChild(paragraph);
@@ -2845,7 +2948,7 @@
             }
 
             if (dist <= loadThreshold) {
-              var desiredPreload = dist <= playThreshold ? "auto" : "metadata";
+              var desiredPreload = "auto";
               if (!item.loaded && item.videoSrc) {
                 video.autoplay = canPlay && dist <= playThreshold;
                 video.preload = desiredPreload;
@@ -2871,10 +2974,22 @@
 
         function updateCarouselCards() {
           ensureCarouselCentered();
-          normalizeCarouselLoop();
 
           var metrics = getCarouselMetrics();
           if (!metrics) return;
+
+          if (
+            pendingResizeRecenter &&
+            lastCenteredCardIndex >= 0 &&
+            lastCenteredCardIndex < carouselCards.length
+          ) {
+            pendingResizeRecenter = false;
+            cancelCarouselSnap();
+            projectGrid.scrollLeft =
+              carouselCards[lastCenteredCardIndex].center - metrics.clientWidth / 2;
+          }
+
+          normalizeCarouselLoop();
 
           var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
           var count = metrics.count;
@@ -2918,6 +3033,11 @@
               (wrappedIndex + 1).toFixed(4)
             );
           }
+
+          lastCenteredCardIndex = Math.max(
+            0,
+            Math.min(carouselCards.length - 1, Math.round(rawIndex))
+          );
 
           syncCarouselVideos(videoEntries);
         }
@@ -3048,6 +3168,9 @@
           { passive: false }
         );
         window.addEventListener("resize", function () {
+          if (carouselInitialized) {
+            pendingResizeRecenter = true;
+          }
           carouselMetrics = null;
           viewTitleMeasurePending = true;
           scheduleCarouselUpdate();
@@ -3287,11 +3410,15 @@
             pauseAllCarouselVideos();
           }
 
+          if (layoutElement) {
+            layoutElement.scrollTop = 0;
+          }
           mainElement.scrollTop = 0;
           var activeSection = document.getElementById(view);
           if (activeSection) {
             activeSection.scrollTop = 0;
           }
+          updateMobileScrollMode();
         }
 
         navigation.addEventListener("pointerover", function (event) {
@@ -3320,7 +3447,7 @@
 
         window.addEventListener("resize", function () {
           moveHighlight(activeButton());
-          updateViewTitleClearance();
+          updateMobileScrollMode();
         });
 
         // Connect navigation buttons to their pages.
