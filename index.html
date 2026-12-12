@@ -843,7 +843,7 @@
           min-width: 0;
           max-height: 100%;
           flex-direction: column;
-          gap: 16px;
+          gap: 4px;
           overflow: auto;
           padding: clamp(14px, 2vw, 24px);
           opacity: 0;
@@ -860,12 +860,17 @@
 
           .project-details h2 {
             margin: 0;
-            font-size: clamp(20px, 2.1vw, 28px);
-            line-height: 1.25;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: clamp(26px, 3vw, 40px);
+            font-weight: 600;
+            line-height: 1.04;
+            letter-spacing: -0.04em;
           }
 
           .project-description {
             margin: 0;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 13px;
           }
 
           .project-metrics,
@@ -878,6 +883,10 @@
             list-style: none;
           }
 
+          .project-metrics {
+            margin-top: 10px;
+          }
+
           .project-metrics li {
             color: rgba(255, 255, 255, 0.85);
             font-size: 12px;
@@ -887,6 +896,7 @@
             align-self: flex-end;
             gap: 10px;
             margin-top: auto;
+            padding-top: 8px;
           }
 
           .project-software img {
@@ -923,11 +933,16 @@
             position: absolute;
             z-index: 1;
             inset: 0;
-            background: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.34);
             content: "";
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s ease;
+          }
+
+          .project-card.is-active .tile::after,
+          .project-card:has(:focus-visible) .tile::after {
+            opacity: 1;
           }
 
           .grid:has(.project-card.is-active) .project-card:not(.is-active) .tile img,
@@ -1210,8 +1225,13 @@
                     flex-basis: min(78vw, calc(100% - 32px));
                   }
 
+                  .project-details {
+                    max-height: 76%;
+                  }
+
                   .project-info {
                     padding: 12px;
+                    gap: 3px;
                   }
 
                   .view-title {
@@ -1227,7 +1247,12 @@
                   }
 
                   .project-details h2 {
-                    font-size: 16px;
+                    font-size: clamp(20px, 5.5vw, 28px);
+                    line-height: 1.06;
+                  }
+
+                  .project-description {
+                    font-size: 12px;
                   }
 
                   .project-dialog,
@@ -1267,7 +1292,13 @@
                   }
 
                   .project-software {
-                    margin-top: 12px;
+                    margin-top: 8px;
+                    padding-top: 0;
+                  }
+
+                  .project-software img {
+                    width: 24px;
+                    height: 24px;
                   }
 
                   main {
@@ -1308,7 +1339,20 @@
                     position: fixed;
                     inset: auto 0 0 0;
                     height: calc(var(--view-title-clearance, 150px) + 52px);
-                    background: linear-gradient(to bottom, transparent 0%, var(--bg) 58%, var(--bg) 100%);
+                    backdrop-filter: none;
+                    -webkit-backdrop-filter: none;
+                    -webkit-mask-image: none;
+                    mask-image: none;
+                    background: linear-gradient(to bottom, transparent 0%, var(--bg) 52%, var(--bg) 100%);
+                  }
+
+                  body.is-mobile-scroll-view .scroll-fade-blur::before {
+                    position: absolute;
+                    inset: 0;
+                    content: "";
+                    pointer-events: none;
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
                     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
                     mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
                   }
@@ -1423,7 +1467,6 @@
         <button data-view="home">Home</button>
         <button data-view="other-works">Other works</button>
         <button data-view="about">About</button>
-        <button data-view="blog">Blog</button>
         <button data-view="experience">Experience</button>
       </nav>
     </aside>
@@ -1469,11 +1512,6 @@
           I'm passionate about creating engaging visual content and telling stories through motion.
           I will add more stuff here soon. :P
         </p>
-      </section>
-
-      <!-- Blog page -->
-      <section id="blog" hidden>
-        <p class="empty-state">No posts yet.</p>
       </section>
 
       <!-- Resume and experience page -->
@@ -2008,7 +2046,7 @@
       projectGrid.appendChild(carouselFragment);
 
       var intro = document.querySelector(".intro-screen");
-      var views = ["home", "about", "blog", "experience", "other-works"];
+      var views = ["home", "about", "experience", "other-works"];
       var navigation = document.querySelector(".floating-nav");
       var highlight = navigation.querySelector(".nav-highlight");
       var layoutElement = document.querySelector(".layout");
@@ -2031,7 +2069,6 @@
       var viewTitleTexts = {
         home: "selected works",
         about: "about",
-        blog: "blog",
         experience: "education & experience",
         "other-works": "other works"
       };
