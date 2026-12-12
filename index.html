@@ -746,8 +746,8 @@
       overflow-anchor: none;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 clamp(24px, 7vw, 110px), #000 calc(100% - clamp(24px, 7vw, 110px)), transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 clamp(24px, 7vw, 110px), #000 calc(100% - clamp(24px, 7vw, 110px)), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 clamp(16px, 3.5vw, 56px), #000 calc(100% - clamp(16px, 3.5vw, 56px)), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 clamp(16px, 3.5vw, 56px), #000 calc(100% - clamp(16px, 3.5vw, 56px)), transparent 100%);
     }
 
     .grid::-webkit-scrollbar {
@@ -3044,7 +3044,9 @@
             var scale = 1 - distance * 0.18;
             var rotation = Math.max(-36, Math.min(36, -offset * 28));
             var depth = Math.max(1, Math.round(100 - absOffset * 20));
-            var blurPx = absOffset <= 0.45 ? 0 : Math.min(7, (absOffset - 0.45) * 8);
+            var maxSideBlur = isMobileViewport() ? 7 : 3;
+            var blurSlope = isMobileViewport() ? 8 : 3.5;
+            var blurPx = absOffset <= 0.45 ? 0 : Math.min(maxSideBlur, (absOffset - 0.45) * blurSlope);
 
             card.style.setProperty("--carousel-scale", scale.toFixed(3));
             card.style.setProperty("--carousel-rotation", rotation.toFixed(2) + "deg");
