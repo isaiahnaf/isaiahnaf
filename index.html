@@ -2797,7 +2797,9 @@
 
           video.controls = true;
           video.autoplay = true;
+          video.defaultMuted = false;
           video.muted = false;
+          video.volume = 1;
           video.playsInline = true;
           video.preload = "auto";
           video.setAttribute("playsinline", "");
@@ -2814,13 +2816,67 @@
           video.addEventListener("canplay", hideDialogStatus);
           video.addEventListener("playing", hideDialogStatus);
           var usingPreviewFallback = false;
+          var fallbackAudio = null;
+          function attachFallbackAudio() {
+            if (fallbackAudio || !work.media.src) return;
+            fallbackAudio = document.createElement("audio");
+            fallbackAudio.preload = "auto";
+            fallbackAudio.loop = true;
+            fallbackAudio.hidden = true;
+            fallbackAudio.muted = video.muted;
+            fallbackAudio.volume = video.volume;
+            fallbackAudio.src = work.media.src;
+            fallbackAudio.addEventListener("error", function () {
+              if (fallbackAudio && fallbackAudio.parentNode) {
+                fallbackAudio.parentNode.removeChild(fallbackAudio);
+              }
+              fallbackAudio = null;
+            });
+            function syncAudioTime() {
+              if (!fallbackAudio) return;
+              if (Math.abs((fallbackAudio.currentTime || 0) - (video.currentTime || 0)) > 0.25) {
+                try {
+                  fallbackAudio.currentTime = video.currentTime || 0;
+                } catch (e) { }
+              }
+            }
+            function playFallbackAudio() {
+              if (!fallbackAudio || video.paused) return;
+              syncAudioTime();
+              fallbackAudio.muted = video.muted;
+              fallbackAudio.volume = video.volume;
+              var audioPromise = fallbackAudio.play();
+              if (audioPromise && typeof audioPromise.catch === "function") {
+                audioPromise.catch(function () { });
+              }
+            }
+            video.addEventListener("play", playFallbackAudio);
+            video.addEventListener("playing", playFallbackAudio);
+            video.addEventListener("pause", function () {
+              if (fallbackAudio && !fallbackAudio.paused) {
+                fallbackAudio.pause();
+              }
+            });
+            video.addEventListener("waiting", function () {
+              if (fallbackAudio && !fallbackAudio.paused) {
+                fallbackAudio.pause();
+              }
+            });
+            video.addEventListener("seeked", syncAudioTime);
+            video.addEventListener("volumechange", function () {
+              if (!fallbackAudio) return;
+              fallbackAudio.muted = video.muted;
+              fallbackAudio.volume = video.volume;
+            });
+            projectDialogMedia.appendChild(fallbackAudio);
+          }
           video.addEventListener("error", function () {
             if (!usingPreviewFallback && work.media.previewSrc && work.media.previewSrc !== work.media.src) {
               usingPreviewFallback = true;
               video.loop = true;
-              video.muted = true;
+              video.muted = false;
+              attachFallbackAudio();
               video.src = work.media.previewSrc;
-              video.load();
               var fallbackPlayPromise = video.play();
               if (fallbackPlayPromise && typeof fallbackPlayPromise.catch === "function") {
                 fallbackPlayPromise.catch(function () { });
@@ -2834,19 +2890,10 @@
           video.src = work.media.src;
           projectDialogMedia.appendChild(video);
           projectDialogMedia.appendChild(status);
-          video.load();
 
           var dialogPlayPromise = video.play();
           if (dialogPlayPromise && typeof dialogPlayPromise.catch === "function") {
-            dialogPlayPromise.catch(function (error) {
-              if (error && error.name === "NotAllowedError" && !video.muted) {
-                video.muted = true;
-                var mutedPlayPromise = video.play();
-                if (mutedPlayPromise && typeof mutedPlayPromise.catch === "function") {
-                  mutedPlayPromise.catch(function () { });
-                }
-              }
-            });
+            dialogPlayPromise.catch(function () { });
           }
         } else if (work.media.type === "image") {
           var image = document.createElement("img");
@@ -2921,12 +2968,11 @@
       }
 
       function finishClosingProjectDialog() {
-        var dialogVideo = projectDialogMedia.querySelector("video");
-        if (dialogVideo) {
-          dialogVideo.pause();
-          dialogVideo.removeAttribute("src");
-          dialogVideo.load();
-        }
+        projectDialogMedia.querySelectorAll("video, audio").forEach(function (mediaElement) {
+          mediaElement.pause();
+          mediaElement.removeAttribute("src");
+          mediaElement.load();
+        });
         if (projectDialog.open) projectDialog.close();
         if (projectDialogAnimation) {
           projectDialogAnimation.cancel();
