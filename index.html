@@ -508,13 +508,16 @@
     }
 
     @media (min-width: 761px) {
-      body[data-view="experience"] main>section#experience:not([hidden]) {
+
+      body[data-view="experience"] main>section#experience:not([hidden]),
+      body[data-view="about"] main>section#about:not([hidden]) {
         --view-fade-top: calc(var(--view-title-clearance, 150px) + 112px);
         --view-fade-bottom: calc(var(--view-title-clearance, 150px) + 32px);
         padding-bottom: calc(var(--view-title-clearance, 150px) + 120px);
       }
 
-      body[data-view="experience"] .scroll-fade-blur {
+      body[data-view="experience"] .scroll-fade-blur,
+      body[data-view="about"] .scroll-fade-blur {
         height: calc(var(--view-title-clearance, 150px) + 112px);
         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 80px, #000 100%);
         mask-image: linear-gradient(to bottom, transparent 0%, #000 80px, #000 100%);
@@ -527,11 +530,75 @@
       }
     }
 
-    #about p,
     main>section:not(#home)>.empty-state {
       max-width: 58ch;
       margin: auto 0;
       text-align: center;
+    }
+
+    /* About */
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+      align-items: center;
+      gap: clamp(28px, 4vw, 56px);
+      width: 100%;
+      max-width: 840px;
+      margin: auto;
+      text-align: left;
+    }
+
+    .about-copy {
+      max-width: 58ch;
+      font-family: Helvetica, Arial, sans-serif;
+      letter-spacing: -0.02em;
+      text-align: left;
+    }
+
+    .about-copy p {
+      margin: 0 0 18px;
+      font-size: 16px;
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-media {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-photo {
+      margin: 0;
+    }
+
+    .about-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .about-photo-placeholder {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      padding: 16px;
+      border: 1px dashed var(--line);
+      color: var(--mute);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .about-photo figcaption {
+      margin-top: 6px;
+      color: var(--mute);
+      font-size: 12px;
     }
 
     /* Resume */
@@ -1367,6 +1434,11 @@
         font-size: 15px;
       }
 
+      .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+
       body.is-mobile-scroll-view .layout {
         display: block;
         height: 100%;
@@ -1538,11 +1610,32 @@
 
       <!-- About page -->
       <section id="about" hidden>
-        <p>
-          I'm a motion designer and video editor studying Cognitive Science at UC San Diego.
-          I'm passionate about creating engaging visual content and telling stories through motion.
-          I will add more stuff here soon. :P
-        </p>
+        <div class="about-layout">
+          <div class="about-copy">
+            <!-- Write paragraphs separated by a blank line (or wrap each in <p>...</p>) -->
+            I'm a third-year student at <b>UC San Diego</b> studying Cognitive Science with a specialization in Design
+            and
+            Interaction.
+
+            I started my creative journey doing <a href="https://www.instagram.com/tudasai" target="_blank"
+              rel="noopener noreferrer">anime edits</a> in 2019.
+
+            I actually owe it to my brother: he showed me some edits on Instagram and
+            from there,
+            I fell in love with digital media.
+
+            I discovered software like Adobe After Effects and Cinema 4D, fell into deeper rabbitholes regarding
+            plugins, scripts
+            and extensions, and the rest is history.
+          </div>
+
+          <aside class="about-media" aria-label="About photos">
+            <!-- Replace a placeholder div with <img src="assets/your-photo.jpg" alt="..."> -->
+            <figure class="about-photo">
+              <img src="assets/ABOUT_IMG1.jpg" alt="me">
+            </figure>
+          </aside>
+        </div>
       </section>
 
       <!-- Resume and experience page -->
@@ -3687,6 +3780,24 @@
           moveHighlight(activeButton());
           updateMobileScrollMode();
         });
+      }
+
+      var aboutCopy = document.querySelector(".about-copy");
+      if (aboutCopy && !aboutCopy.querySelector("p, h1, h2, h3, ul, ol, blockquote, div")) {
+        var aboutBlocks = aboutCopy.innerHTML
+          .replace(/<!--[\s\S]*?-->/g, "")
+          .trim()
+          .split(/\r?\n\s*\r?\n+/);
+        if (aboutBlocks.length) {
+          aboutCopy.innerHTML = "";
+          aboutBlocks.forEach(function (block) {
+            var trimmed = block.trim();
+            if (!trimmed) return;
+            var paragraph = document.createElement("p");
+            paragraph.innerHTML = trimmed;
+            aboutCopy.appendChild(paragraph);
+          });
+        }
       }
 
       show(location.hash.slice(1));
