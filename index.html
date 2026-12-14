@@ -740,19 +740,32 @@
     }
 
     /* Other works spinning carousel & gallery */
+    .other-works-carousels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(18px, 2.5vw, 36px);
+      width: 100%;
+      max-width: 1240px;
+      margin: auto;
+    }
+
+    .other-works-carousels[hidden],
+    .other-works-carousel-wrap[hidden],
+    .other-works-gallery[hidden],
+    .other-works-gallery-view[hidden],
+    .other-works-gallery-grid[hidden] {
+      display: none;
+    }
+
     .other-works-carousel-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 14px;
       width: 100%;
-      margin: auto;
-    }
-
-    .other-works-carousel-wrap[hidden],
-    .other-works-gallery[hidden] {
-      display: none;
+      min-width: 0;
     }
 
     .other-works-carousel-title {
@@ -771,30 +784,62 @@
       display: grid;
       place-items: center;
       width: 100%;
-      max-width: 680px;
-      height: clamp(250px, 44vh, 380px);
+      max-width: 460px;
+      height: clamp(220px, 34vh, 300px);
       perspective: 1100px;
       cursor: pointer;
     }
 
     .other-works-ring {
-      --ring-radius: clamp(165px, 20vw, 225px);
+      --ring-radius: clamp(104px, 9.8vw, 140px);
+      --ring-card-size: clamp(92px, 8.2vw, 120px);
+      --ring-card-max-w: clamp(135px, 12vw, 175px);
       position: relative;
-      width: clamp(112px, 12.5vw, 150px);
-      aspect-ratio: 9 / 16;
+      width: 0;
+      height: 0;
       transform-style: preserve-3d;
       transform: rotateY(var(--ring-angle, 0deg));
       pointer-events: none;
     }
 
+    @media (max-width: 1180px) {
+      .other-works-carousels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 36px;
+      }
+
+      .other-works-ring {
+        --ring-radius: clamp(120px, 14vw, 165px);
+        --ring-card-size: clamp(102px, 11.5vw, 134px);
+        --ring-card-max-w: clamp(150px, 17vw, 195px);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .other-works-carousels {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 44px;
+      }
+
+      .other-works-ring {
+        --ring-radius: clamp(140px, 22vw, 190px);
+        --ring-card-size: clamp(114px, 17vw, 150px);
+        --ring-card-max-w: clamp(165px, 26vw, 220px);
+      }
+    }
+
     .other-works-ring-card {
       position: absolute;
-      inset: 0;
+      left: 50%;
+      top: 50%;
+      width: min(calc(var(--ring-card-size) * var(--card-width-scale, 0.75)), var(--ring-card-max-w));
+      height: auto;
+      aspect-ratio: var(--card-aspect, 9 / 16);
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--line);
       backface-visibility: visible;
-      transform: rotateY(var(--card-angle, 0deg)) translateZ(var(--ring-radius));
+      transform: translate(-50%, -50%) rotateY(var(--card-angle, 0deg)) translateZ(var(--ring-radius));
       transition: border-color 0.25s ease;
     }
 
@@ -817,11 +862,14 @@
       opacity: 1;
     }
 
-    .other-works-ring-card video {
+    .other-works-ring-card video,
+    .other-works-ring-card img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: blur(var(--card-blur, 0px));
+      transform: scale(var(--card-blur-scale, 1));
     }
 
     .other-works-hint {
@@ -871,6 +919,24 @@
       text-transform: uppercase;
     }
 
+    .other-works-gallery-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .other-works-section-title {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--mute);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
     .other-works-gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -891,7 +957,7 @@
       position: relative;
       display: block;
       width: 100%;
-      aspect-ratio: 9 / 16;
+      aspect-ratio: var(--thumb-aspect, 9 / 16);
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--line);
@@ -919,11 +985,27 @@
       opacity: 1;
     }
 
-    .other-works-thumb video {
+    .other-works-thumb video,
+    .other-works-thumb img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .other-works-thumb-count {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      background: rgba(12, 12, 12, 0.78);
+      color: var(--fg);
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      pointer-events: none;
     }
 
     .other-works-card-title {
@@ -1651,6 +1733,151 @@
       object-fit: contain;
     }
 
+    /* Floating sub-gallery dialog */
+    .series-dialog {
+      position: fixed;
+      inset: 0;
+      width: min(980px, calc(100vw - 48px));
+      max-width: calc(100vw - 24px);
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .series-dialog.is-expanded {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .series-dialog::backdrop {
+      background: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0);
+      transition:
+        background-color 0.25s ease,
+        backdrop-filter 0.25s ease;
+    }
+
+    .series-dialog.is-expanded::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .series-dialog-shell {
+      padding: clamp(20px, 3vw, 36px);
+    }
+
+    .series-dialog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 24px;
+    }
+
+    .series-dialog-back {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      color: var(--fg);
+    }
+
+    .series-dialog-back:hover {
+      border-color: #e93378;
+      color: #e93378;
+    }
+
+    .series-dialog-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    #series-dialog-title {
+      margin: 0;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .series-dialog-meta {
+      color: var(--mute);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .series-dialog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .series-dialog-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      color: var(--fg);
+    }
+
+    .series-dialog-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--series-aspect, 4 / 5);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--line);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .series-dialog-media::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: rgba(233, 51, 120, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .series-dialog-card:hover .series-dialog-media,
+    .series-dialog-card:focus-visible .series-dialog-media {
+      border-color: #e93378;
+      transform: translateY(-2px);
+    }
+
+    .series-dialog-card:hover .series-dialog-media::after,
+    .series-dialog-card:focus-visible .series-dialog-media::after {
+      opacity: 1;
+    }
+
+    .series-dialog-media video,
+    .series-dialog-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .series-dialog-card:hover .other-works-card-title,
+    .series-dialog-card:focus-visible .other-works-card-title {
+      color: #e93378;
+    }
+
     /* Footer controls */
     footer {
       margin-top: 64px;
@@ -1937,6 +2164,21 @@
         height: 24px;
       }
 
+      .series-dialog {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+      }
+
+      .series-dialog-shell {
+        padding: 18px;
+      }
+
+      .series-dialog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
       main {
         padding: 16px 20px 120px;
       }
@@ -1974,6 +2216,10 @@
         gap: 24px;
       }
 
+      .other-works-carousels {
+        gap: 36px;
+      }
+
       .other-works-carousel-wrap {
         gap: 12px;
       }
@@ -1983,12 +2229,31 @@
       }
 
       .other-works-carousel-trigger {
-        height: clamp(210px, 40dvh, 300px);
+        height: clamp(210px, 38dvh, 290px);
       }
 
       .other-works-ring {
         --ring-radius: clamp(108px, 30vw, 145px);
-        width: clamp(86px, 24vw, 114px);
+        --ring-card-size: clamp(98px, 26vw, 128px);
+        --ring-card-max-w: clamp(148px, 40vw, 190px);
+      }
+
+      .other-works-gallery-sections {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+
+      .other-works-section-title {
+        margin: 0 0 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+        color: var(--mute);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
 
       .other-works-gallery-grid {
@@ -2439,19 +2704,13 @@
 
       <!-- Other works page -->
       <section id="other-works" hidden>
-        <div class="other-works-carousel-wrap">
-          <h2 class="other-works-carousel-title">Ben Lawyer</h2>
-          <button class="other-works-carousel-trigger" type="button" aria-label="Expand Ben Lawyer video gallery">
-            <div class="other-works-ring" aria-hidden="true"></div>
-          </button>
-          <p class="other-works-hint">click to expand gallery</p>
-        </div>
+        <div class="other-works-carousels"></div>
         <div class="other-works-gallery" hidden>
           <div class="other-works-gallery-header">
             <button class="other-works-gallery-back" type="button">&larr; back to other works</button>
-            <span class="other-works-gallery-meta">Ben Lawyer &bull; 2026</span>
+            <span class="other-works-gallery-meta"></span>
           </div>
-          <div class="other-works-gallery-grid"></div>
+          <div class="other-works-gallery-grids"></div>
         </div>
       </section>
 
@@ -2529,6 +2788,19 @@
           </section>
         </div>
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="series-dialog" id="series-dialog" aria-labelledby="series-dialog-title">
+    <div class="series-dialog-shell">
+      <div class="series-dialog-header">
+        <button class="series-dialog-back" type="button" autofocus>&larr; back to gallery</button>
+        <div class="series-dialog-heading">
+          <h2 id="series-dialog-title"></h2>
+          <span class="series-dialog-meta"></span>
+        </div>
+      </div>
+      <div class="series-dialog-grid"></div>
     </div>
   </dialog>
 
@@ -2624,117 +2896,599 @@
           software: [afterEffectsSoftware]
         }
       ];
-      var otherWorks = [
+      var otherWorksCollections = [
         {
-          title: "demure",
-          description: "",
-          client: "Ben Lawyer",
-          date: "2026",
-          media: {
-            type: "video",
-            src: "assets/BL DEMURE.mp4",
-            previewSrc: "assets/preview/BL DEMURE.mp4",
-            aspectRatio: "9 / 16"
-          },
-          details: [],
-          instagram: "",
-          metrics: [],
-          software: [afterEffectsSoftware, davinciResolveSoftware]
+          id: "ben-lawyer",
+          title: "Ben Lawyer",
+          meta: "Ben Lawyer \u2022 2026",
+          works: [
+            {
+              title: "demure",
+              description: "",
+              client: "Ben Lawyer",
+              date: "2026",
+              media: {
+                type: "video",
+                src: "assets/BL DEMURE.mp4",
+                previewSrc: "assets/preview/BL DEMURE.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware, davinciResolveSoftware]
+            },
+            {
+              title: "firefest",
+              description: "",
+              client: "Ben Lawyer",
+              date: "2026",
+              media: {
+                type: "video",
+                src: "assets/BL FIREFEST.mp4",
+                previewSrc: "assets/preview/BL FIREFEST.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware, davinciResolveSoftware]
+            },
+            {
+              title: "iceman",
+              description: "",
+              client: "Ben Lawyer",
+              date: "2026",
+              media: {
+                type: "video",
+                src: "assets/BL ICEMAN.mp4",
+                previewSrc: "assets/preview/BL ICEMAN.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware, davinciResolveSoftware]
+            },
+            {
+              title: "kate spade",
+              description: "",
+              client: "Ben Lawyer",
+              date: "2026",
+              media: {
+                type: "video",
+                src: "assets/BL KATE SPADE.mp4",
+                previewSrc: "assets/preview/BL KATE SPADE.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware, davinciResolveSoftware]
+            },
+            {
+              title: "llc",
+              description: "",
+              client: "Ben Lawyer",
+              date: "2026",
+              media: {
+                type: "video",
+                src: "assets/BL LLC.mp4",
+                previewSrc: "assets/preview/BL LLC.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware, davinciResolveSoftware]
+            },
+            {
+              title: "popeye",
+              description: "",
+              client: "Ben Lawyer",
+              date: "2026",
+              media: {
+                type: "video",
+                src: "assets/BL POPEYE.mp4",
+                previewSrc: "assets/preview/BL POPEYE.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware, davinciResolveSoftware]
+            }
+          ]
         },
         {
-          title: "firefest",
-          description: "",
-          client: "Ben Lawyer",
-          date: "2026",
-          media: {
-            type: "video",
-            src: "assets/BL FIREFEST.mp4",
-            previewSrc: "assets/preview/BL FIREFEST.mp4",
-            aspectRatio: "9 / 16"
-          },
-          details: [],
-          instagram: "",
-          metrics: [],
-          software: [afterEffectsSoftware, davinciResolveSoftware]
+          id: "asce",
+          title: "UCSD - Associated Students Concerts and Events",
+          meta: "ASCE \u2022 2025 - 2026",
+          works: [
+            {
+              title: "Bear Garden 3 Teaser",
+              description: "",
+              client: "ASCE",
+              date: "2025 - 2026",
+              media: {
+                type: "video",
+                src: "assets/ASCE BG3.mp4",
+                previewSrc: "assets/preview/ASCE BG3.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware]
+            },
+            {
+              title: "End of the Year 2025-2026 Recap",
+              description: "",
+              client: "ASCE",
+              date: "2025 - 2026",
+              media: {
+                type: "video",
+                src: "assets/ASCE EOTY 2025-2026.mp4",
+                previewSrc: "assets/preview/ASCE EOTY 2025-2026.mp4",
+                aspectRatio: "16 / 9"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware]
+            },
+            {
+              title: "Local Artist Series",
+              description: "",
+              client: "ASCE",
+              date: "2025 - 2026",
+              media: {
+                type: "video",
+                src: "assets/ASCE LAS.mp4",
+                previewSrc: "assets/preview/ASCE LAS.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware]
+            },
+            {
+              title: "The Button Teaser",
+              description: "",
+              client: "ASCE",
+              date: "2025 - 2026",
+              media: {
+                type: "video",
+                src: "assets/ASCE The Button.mp4",
+                previewSrc: "assets/preview/ASCE The Button.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware]
+            },
+            {
+              title: "You at the Loft Teaser",
+              description: "",
+              client: "ASCE",
+              date: "2025 - 2026",
+              media: {
+                type: "video",
+                src: "assets/ASCE YATL.mp4",
+                previewSrc: "assets/preview/ASCE YATL.mp4",
+                aspectRatio: "9 / 16"
+              },
+              details: [],
+              instagram: "",
+              metrics: [],
+              software: [afterEffectsSoftware]
+            }
+          ]
         },
         {
-          title: "iceman",
-          description: "",
-          client: "Ben Lawyer",
-          date: "2026",
-          media: {
-            type: "video",
-            src: "assets/BL ICEMAN.mp4",
-            previewSrc: "assets/preview/BL ICEMAN.mp4",
-            aspectRatio: "9 / 16"
-          },
-          details: [],
-          instagram: "",
-          metrics: [],
-          software: [afterEffectsSoftware, davinciResolveSoftware]
-        },
-        {
-          title: "kate spade",
-          description: "",
-          client: "Ben Lawyer",
-          date: "2026",
-          media: {
-            type: "video",
-            src: "assets/BL KATE SPADE.mp4",
-            previewSrc: "assets/preview/BL KATE SPADE.mp4",
-            aspectRatio: "9 / 16"
-          },
-          details: [],
-          instagram: "",
-          metrics: [],
-          software: [afterEffectsSoftware, davinciResolveSoftware]
-        },
-        {
-          title: "llc",
-          description: "",
-          client: "Ben Lawyer",
-          date: "2026",
-          media: {
-            type: "video",
-            src: "assets/BL LLC.mp4",
-            previewSrc: "assets/preview/BL LLC.mp4",
-            aspectRatio: "9 / 16"
-          },
-          details: [],
-          instagram: "",
-          metrics: [],
-          software: [afterEffectsSoftware, davinciResolveSoftware]
-        },
-        {
-          title: "popeye",
-          description: "",
-          client: "Ben Lawyer",
-          date: "2026",
-          media: {
-            type: "video",
-            src: "assets/BL POPEYE.mp4",
-            previewSrc: "assets/preview/BL POPEYE.mp4",
-            aspectRatio: "9 / 16"
-          },
-          details: [],
-          instagram: "",
-          metrics: [],
-          software: [afterEffectsSoftware, davinciResolveSoftware]
+          id: "ota",
+          title: "UCSD - Out the Archive",
+          meta: "OTA \u2022 2025 - 2026",
+          sections: [
+            {
+              title: "Videos",
+              works: [
+                {
+                  title: "2026 Board Application Teasers",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "video",
+                    src: "assets/OTA 2026 R1.mp4",
+                    previewSrc: "assets/OTA 2026 R1.mp4",
+                    aspectRatio: "4 / 5"
+                  },
+                  items: [
+                    {
+                      title: "Teaser 1",
+                      media: {
+                        type: "video",
+                        src: "assets/OTA 2026 R1.mp4",
+                        previewSrc: "assets/OTA 2026 R1.mp4",
+                        aspectRatio: "4 / 5"
+                      }
+                    },
+                    {
+                      title: "Teaser 2",
+                      media: {
+                        type: "video",
+                        src: "assets/OTA 2026 R2.mp4",
+                        previewSrc: "assets/OTA 2026 R2.mp4",
+                        aspectRatio: "4 / 5"
+                      }
+                    }
+                  ],
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: [afterEffectsSoftware]
+                },
+                {
+                  title: "Aster Hours Market Promo Video",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "video",
+                    src: "assets/OTA Aster Hours Promo.mp4",
+                    previewSrc: "assets/preview/OTA Aster Hours Promo.mp4",
+                    aspectRatio: "4 / 3"
+                  },
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: [afterEffectsSoftware]
+                },
+                {
+                  title: "2025 Kickoff Social",
+                  description: "",
+                  client: "OTA",
+                  date: "2025",
+                  media: {
+                    type: "video",
+                    src: "assets/OTA Kickoff Social.mp4",
+                    previewSrc: "assets/preview/OTA Kickoff Social.mp4",
+                    aspectRatio: "9 / 16"
+                  },
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: [afterEffectsSoftware]
+                },
+                {
+                  title: "Lovers and Asters Market Teaser",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "video",
+                    src: "assets/OTA Lovers and Asters Teaser.mp4",
+                    previewSrc: "assets/preview/OTA Lovers and Asters Teaser.mp4",
+                    aspectRatio: "9 / 16"
+                  },
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: [afterEffectsSoftware]
+                },
+                {
+                  title: "Marketing Intern Appplication Teaser",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "video",
+                    src: "assets/OTA Marketing Intern App Reel.mp4",
+                    previewSrc: "assets/preview/OTA Marketing Intern App Reel.mp4",
+                    aspectRatio: "9 / 16"
+                  },
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: [afterEffectsSoftware]
+                },
+                {
+                  title: "Showcase 2025 Set List",
+                  description: "",
+                  client: "OTA",
+                  date: "2025",
+                  media: {
+                    type: "video",
+                    src: "assets/OTA Showcase 2025 Set List.mp4",
+                    previewSrc: "assets/preview/OTA Showcase 2025 Set List.mp4",
+                    aspectRatio: "9 / 16"
+                  },
+                  items: [
+                    {
+                      title: "Set List Video",
+                      media: {
+                        type: "video",
+                        src: "assets/OTA Showcase 2025 Set List.mp4",
+                        previewSrc: "assets/preview/OTA Showcase 2025 Set List.mp4",
+                        aspectRatio: "9 / 16"
+                      },
+                      software: [afterEffectsSoftware]
+                    },
+                    {
+                      title: "Set List Graphic",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA Showcase 2025 Set List.png",
+                        aspectRatio: "1 / 1"
+                      },
+                      software: []
+                    }
+                  ],
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: [afterEffectsSoftware]
+                }
+              ]
+            },
+            {
+              title: "Graphics",
+              thumbAspectRatio: "1 / 1",
+              works: [
+                {
+                  title: "Aster Hours Carousel",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "image",
+                    src: "assets/OTA AH1.png",
+                    aspectRatio: "4 / 5"
+                  },
+                  items: [
+                    {
+                      title: "",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA AH1.png",
+                        aspectRatio: "4 / 5"
+                      }
+                    },
+                    {
+                      title: "",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA AH2.png",
+                        aspectRatio: "4 / 5"
+                      }
+                    },
+                    {
+                      title: "",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA AH3.png",
+                        aspectRatio: "4 / 5"
+                      }
+                    }
+                  ],
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: []
+                },
+                {
+                  title: "OTA Album Covers",
+                  description: "",
+                  client: "OTA",
+                  date: "2025 - 2026",
+                  media: {
+                    type: "image",
+                    src: "assets/OTA C1.png",
+                    aspectRatio: "1 / 1"
+                  },
+                  items: [
+                    {
+                      title: "Cover 1",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA C1.png",
+                        aspectRatio: "1 / 1"
+                      }
+                    },
+                    {
+                      title: "Cover 2",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA C2.png",
+                        aspectRatio: "1 / 1"
+                      }
+                    }
+                  ],
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: []
+                },
+                {
+                  title: "Creative Social Picnic",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "image",
+                    src: "assets/OTA CSP.png",
+                    aspectRatio: "3 / 4"
+                  },
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: []
+                },
+                {
+                  title: "OTA Info Poster 26-27",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "image",
+                    src: "assets/OTA Info Poster 26-27.png",
+                    aspectRatio: "1582 / 2048"
+                  },
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: []
+                },
+                {
+                  title: "OTA x TREND",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "image",
+                    src: "assets/OTA x TREND.png",
+                    aspectRatio: "4 / 5"
+                  },
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: []
+                },
+                {
+                  title: "Project Bee Applications Announcement",
+                  description: "",
+                  client: "OTA",
+                  date: "2026",
+                  media: {
+                    type: "image",
+                    src: "assets/OTA PBA1.png",
+                    aspectRatio: "4 / 5"
+                  },
+                  items: [
+                    {
+                      title: "",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA PBA1.png",
+                        aspectRatio: "4 / 5"
+                      }
+                    },
+                    {
+                      title: "",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA PBA2.png",
+                        aspectRatio: "4 / 5"
+                      }
+                    }
+                  ],
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: []
+                },
+                {
+                  title: "OTA Spotify Banners",
+                  description: "",
+                  client: "OTA",
+                  date: "2025 - 2026",
+                  media: {
+                    type: "image",
+                    src: "assets/OTA SB1.png",
+                    aspectRatio: "2660 / 1140"
+                  },
+                  items: [
+                    {
+                      title: "Banner 1",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA SB1.png",
+                        aspectRatio: "2660 / 1140"
+                      }
+                    },
+                    {
+                      title: "Banner 2",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA SB2.png",
+                        aspectRatio: "2660 / 1140"
+                      }
+                    }
+                  ],
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: []
+                },
+                {
+                  title: "OTA Album Tracklists",
+                  description: "",
+                  client: "OTA",
+                  date: "2025 - 2026",
+                  media: {
+                    type: "image",
+                    src: "assets/OTA TL1.png",
+                    aspectRatio: "1 / 1"
+                  },
+                  items: [
+                    {
+                      title: "TL1",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA TL1.png",
+                        aspectRatio: "1 / 1"
+                      }
+                    },
+                    {
+                      title: "TL2",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA TL2.png",
+                        aspectRatio: "1 / 1"
+                      }
+                    },
+                    {
+                      title: "TL3",
+                      media: {
+                        type: "image",
+                        src: "assets/OTA TL3.png",
+                        aspectRatio: "1 / 1"
+                      }
+                    }
+                  ],
+                  details: [],
+                  instagram: "",
+                  metrics: [],
+                  software: []
+                }
+              ]
+            }
+          ]
         }
       ];
       var projectGrid = document.querySelector(".grid");
-      var otherWorksCarouselWrap = document.querySelector(".other-works-carousel-wrap");
-      var otherWorksTrigger = document.querySelector(".other-works-carousel-trigger");
-      var otherWorksRing = document.querySelector(".other-works-ring");
+      var otherWorksCarousels = document.querySelector(".other-works-carousels");
       var otherWorksGallery = document.querySelector(".other-works-gallery");
       var otherWorksGalleryBack = document.querySelector(".other-works-gallery-back");
-      var otherWorksGalleryGrid = document.querySelector(".other-works-gallery-grid");
-      var otherWorksExpanded = false;
+      var otherWorksGalleryMeta = document.querySelector(".other-works-gallery-meta");
+      var otherWorksGalleryGrids = document.querySelector(".other-works-gallery-grids");
+      var otherWorksExpandedCollection = null;
       var otherWorksRingAngle = 0;
       var otherWorksSpinFrame = null;
       var otherWorksSpinLastTime = null;
-      var otherWorksRingVideos = [];
-      var otherWorksGalleryVideos = [];
+      var otherWorksCollectionStates = [];
+      var seriesDialog = document.querySelector("#series-dialog");
+      var seriesDialogBack = seriesDialog.querySelector(".series-dialog-back");
+      var seriesDialogTitle = seriesDialog.querySelector("#series-dialog-title");
+      var seriesDialogMeta = seriesDialog.querySelector(".series-dialog-meta");
+      var seriesDialogGrid = seriesDialog.querySelector(".series-dialog-grid");
+      var seriesDialogVideos = [];
+      var seriesDialogTrigger = null;
+      var seriesDialogClosing = false;
+      var seriesDialogCloseTimer = null;
       var carouselCounterTrack = document.querySelector(".carousel-counter-track");
       var projectTemplate = document.querySelector("#project-card-template");
       var projectDialog = document.querySelector("#project-dialog");
@@ -3488,9 +4242,9 @@
 
         projectDialogTrigger = trigger;
         projectDialogClosing = false;
-        projectDialogBack.innerHTML = currentView === "other-works"
-          ? "&larr; back to other works"
-          : "&larr; back to selected works";
+        projectDialogBack.innerHTML = (seriesDialog && seriesDialog.open)
+          ? "&larr; back to " + (seriesDialogTitle.textContent || "gallery")
+          : (currentView === "other-works" ? "&larr; back to other works" : "&larr; back to selected works");
         projectDialogTitle.textContent = work.title;
         projectDialogSummary.textContent = work.description || "";
         projectDialogSummary.hidden = !work.description;
@@ -3593,12 +4347,12 @@
 
         if (isMobileViewport()) {
           releaseAllCarouselVideos();
-          releaseVideoPool(otherWorksRingVideos);
-          releaseVideoPool(otherWorksGalleryVideos);
+          releaseAllOtherWorksVideos();
+          releaseVideoPool(seriesDialogVideos);
         } else {
           pauseAllCarouselVideos();
-          pauseVideoPool(otherWorksRingVideos);
-          pauseVideoPool(otherWorksGalleryVideos);
+          pauseAllOtherWorksVideos();
+          pauseVideoPool(seriesDialogVideos);
         }
         stopOtherWorksSpin();
         stopCarouselAutoScroll();
@@ -3745,7 +4499,11 @@
         projectDialogMedia.textContent = "";
         updateCarouselCards();
         scheduleCarouselAutoScroll();
-        syncOtherWorksMedia();
+        if (seriesDialog && seriesDialog.open) {
+          playVideoPool(seriesDialogVideos);
+        } else {
+          syncOtherWorksMedia();
+        }
         if (projectDialogTrigger && pointerPosition) {
           projectDialogTrigger.focus({ preventScroll: true });
         }
@@ -4305,13 +5063,17 @@
           stopCarouselAutoScroll();
           pauseAllCarouselVideos();
           stopOtherWorksSpin();
-          pauseVideoPool(otherWorksRingVideos);
-          pauseVideoPool(otherWorksGalleryVideos);
+          pauseAllOtherWorksVideos();
+          pauseVideoPool(seriesDialogVideos);
         } else if (currentView === "home" && !projectDialog.open) {
           updateCarouselCards();
           scheduleCarouselAutoScroll();
         } else if (currentView === "other-works" && !projectDialog.open) {
-          syncOtherWorksMedia();
+          if (seriesDialog && seriesDialog.open) {
+            playVideoPool(seriesDialogVideos);
+          } else {
+            syncOtherWorksMedia();
+          }
         }
       });
 
@@ -4411,7 +5173,9 @@
       });
       function resumeVisibleVideos() {
         resumeVisibleCarouselVideos();
-        if (currentView === "other-works") {
+        if (seriesDialog && seriesDialog.open && !projectDialog.open) {
+          playVideoPool(seriesDialogVideos);
+        } else if (currentView === "other-works") {
           syncOtherWorksMedia();
         }
       }
@@ -4612,11 +5376,218 @@
         return copy;
       }
 
+      function createOtherWorksMediaPreview(media, videoPool, altText) {
+        if (!media) return null;
+        if (media.type === "image") {
+          var image = document.createElement("img");
+          image.src = media.previewSrc || media.src || "";
+          image.alt = altText || "";
+          image.loading = "lazy";
+          return image;
+        }
+        var videoEntry = createOtherWorksPreviewVideo(media.previewSrc || media.src || "");
+        if (videoPool) {
+          videoPool.push(videoEntry);
+        }
+        return videoEntry.element;
+      }
+
+      function finishClosingSeriesDialog() {
+        if (seriesDialogCloseTimer !== null) {
+          window.clearTimeout(seriesDialogCloseTimer);
+          seriesDialogCloseTimer = null;
+        }
+        releaseVideoPool(seriesDialogVideos);
+        seriesDialogVideos = [];
+        seriesDialogGrid.textContent = "";
+        seriesDialog.classList.remove("is-expanded");
+        if (seriesDialog.open) {
+          seriesDialog.close();
+        }
+        seriesDialogClosing = false;
+        syncOtherWorksMedia();
+        if (seriesDialogTrigger && pointerPosition) {
+          seriesDialogTrigger.focus({ preventScroll: true });
+        }
+        seriesDialogTrigger = null;
+      }
+
+      function closeSeriesDialog() {
+        if (!seriesDialog.open || seriesDialogClosing) return;
+        seriesDialogClosing = true;
+        seriesDialog.classList.remove("is-expanded");
+        pauseVideoPool(seriesDialogVideos);
+        if (reducedMotionPreference.matches) {
+          finishClosingSeriesDialog();
+        } else {
+          seriesDialogCloseTimer = window.setTimeout(finishClosingSeriesDialog, 200);
+        }
+      }
+
+      function openSeriesDialog(work, trigger) {
+        if (!introFinished || !work.items || !work.items.length || seriesDialog.open) return;
+        if (seriesDialogCloseTimer !== null) {
+          window.clearTimeout(seriesDialogCloseTimer);
+          seriesDialogCloseTimer = null;
+        }
+        seriesDialogTrigger = trigger;
+        seriesDialogClosing = false;
+        releaseVideoPool(seriesDialogVideos);
+        seriesDialogVideos = [];
+        seriesDialogGrid.textContent = "";
+        seriesDialogTitle.textContent = work.title;
+        seriesDialogMeta.textContent = work.items.length + " items";
+
+        work.items.forEach(function (subItem) {
+          var itemWork = {
+            title: subItem.title || work.title,
+            description: subItem.description !== undefined ? subItem.description : work.description,
+            client: subItem.client !== undefined ? subItem.client : work.client,
+            date: subItem.date !== undefined ? subItem.date : work.date,
+            media: subItem.media,
+            details: subItem.details !== undefined ? subItem.details : work.details,
+            instagram: subItem.instagram !== undefined ? subItem.instagram : work.instagram,
+            metrics: subItem.metrics !== undefined ? subItem.metrics : work.metrics,
+            software: subItem.software !== undefined ? subItem.software : work.software
+          };
+
+          var card = document.createElement("button");
+          card.type = "button";
+          card.className = "series-dialog-card";
+
+          var mediaBox = document.createElement("span");
+          mediaBox.className = "series-dialog-media";
+          var aspect = (itemWork.media && itemWork.media.aspectRatio) || (work.media && work.media.aspectRatio) || "4 / 5";
+          mediaBox.style.setProperty("--series-aspect", aspect);
+          var previewNode = createOtherWorksMediaPreview(itemWork.media, seriesDialogVideos, itemWork.title);
+          if (previewNode) {
+            mediaBox.appendChild(previewNode);
+          }
+
+          var label = document.createElement("span");
+          label.className = "other-works-card-title";
+          label.textContent = itemWork.title;
+
+          card.appendChild(mediaBox);
+          card.appendChild(label);
+          card.addEventListener("click", function () {
+            if (!introFinished) return;
+            openProjectDialog(itemWork, mediaBox);
+          });
+          seriesDialogGrid.appendChild(card);
+        });
+
+        seriesDialog.classList.remove("is-expanded");
+        seriesDialog.showModal();
+        syncOtherWorksMedia();
+        playVideoPool(seriesDialogVideos);
+        if (reducedMotionPreference.matches) {
+          seriesDialog.classList.add("is-expanded");
+        } else {
+          window.requestAnimationFrame(function () {
+            if (seriesDialog.open && !seriesDialogClosing) {
+              seriesDialog.classList.add("is-expanded");
+            }
+          });
+        }
+      }
+
+      if (seriesDialogBack) {
+        seriesDialogBack.addEventListener("click", closeSeriesDialog);
+      }
+      if (seriesDialog) {
+        seriesDialog.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeSeriesDialog();
+          }
+        });
+        seriesDialog.addEventListener("cancel", function (event) {
+          event.preventDefault();
+          closeSeriesDialog();
+        });
+        seriesDialog.addEventListener("click", function (event) {
+          if (event.target === seriesDialog) {
+            closeSeriesDialog();
+          }
+        });
+      }
+
+      function pauseAllOtherWorksVideos() {
+        for (var i = 0; i < otherWorksCollectionStates.length; i++) {
+          pauseVideoPool(otherWorksCollectionStates[i].ringVideos);
+          pauseVideoPool(otherWorksCollectionStates[i].galleryVideos);
+        }
+      }
+
+      function releaseAllOtherWorksVideos() {
+        for (var i = 0; i < otherWorksCollectionStates.length; i++) {
+          releaseVideoPool(otherWorksCollectionStates[i].ringVideos);
+          releaseVideoPool(otherWorksCollectionStates[i].galleryVideos);
+        }
+      }
+
+      function getCollectionWorks(collection) {
+        if (collection.sections && collection.sections.length) {
+          var combined = [];
+          collection.sections.forEach(function (section) {
+            combined = combined.concat(section.works || []);
+          });
+          return combined;
+        }
+        return collection.works || [];
+      }
+
+      function updateOtherWorksRingDepth(state, ringAngle) {
+        if (!state || !state.ringCards) return;
+        for (var i = 0; i < state.ringCards.length; i++) {
+          var card = state.ringCards[i];
+          var depth = Math.cos((ringAngle + card.cardAngle) * Math.PI / 180);
+          var blurPx = depth < 0 ? (-depth * 4.5) : 0;
+          card.element.style.setProperty("--card-blur", blurPx.toFixed(2) + "px");
+          card.element.style.setProperty("--card-blur-scale", blurPx > 0.1 ? "1.06" : "1");
+        }
+      }
+
+      function appendOtherWorksGalleryCards(grid, list, galleryVideos) {
+        list.forEach(function (work) {
+          var galleryCard = document.createElement("button");
+          galleryCard.type = "button";
+          galleryCard.className = "other-works-gallery-card";
+          var thumb = document.createElement("span");
+          thumb.className = "other-works-thumb";
+          var thumbMediaNode = createOtherWorksMediaPreview(work.media, galleryVideos, "");
+          if (thumbMediaNode) {
+            thumb.appendChild(thumbMediaNode);
+          }
+          if (work.items && work.items.length > 1) {
+            var countBadge = document.createElement("span");
+            countBadge.className = "other-works-thumb-count";
+            countBadge.textContent = String(work.items.length);
+            thumb.appendChild(countBadge);
+          }
+          var titleSpan = document.createElement("span");
+          titleSpan.className = "other-works-card-title";
+          titleSpan.textContent = work.title;
+          galleryCard.appendChild(thumb);
+          galleryCard.appendChild(titleSpan);
+          galleryCard.addEventListener("click", function () {
+            if (!introFinished) return;
+            if (work.items && work.items.length) {
+              openSeriesDialog(work, thumb);
+            } else {
+              openProjectDialog(work, thumb);
+            }
+          });
+          grid.appendChild(galleryCard);
+        });
+      }
+
       function stepOtherWorksSpin(timestamp) {
         otherWorksSpinFrame = null;
         if (
           currentView !== "other-works" ||
-          otherWorksExpanded ||
+          otherWorksExpandedCollection ||
           projectDialog.open ||
           document.hidden ||
           reducedMotionPreference.matches
@@ -4629,8 +5600,13 @@
           : 1 / 60;
         otherWorksSpinLastTime = timestamp;
         otherWorksRingAngle = (otherWorksRingAngle + dt * 24) % 360;
-        if (otherWorksRing) {
-          otherWorksRing.style.setProperty("--ring-angle", otherWorksRingAngle.toFixed(2) + "deg");
+        for (var i = 0; i < otherWorksCollectionStates.length; i++) {
+          var state = otherWorksCollectionStates[i];
+          if (state.ringElement) {
+            var angle = (otherWorksRingAngle + state.spinOffset) % 360;
+            state.ringElement.style.setProperty("--ring-angle", angle.toFixed(2) + "deg");
+            updateOtherWorksRingDepth(state, angle);
+          }
         }
         otherWorksSpinFrame = window.requestAnimationFrame(stepOtherWorksSpin);
       }
@@ -4640,7 +5616,7 @@
           otherWorksSpinFrame !== null ||
           reducedMotionPreference.matches ||
           currentView !== "other-works" ||
-          otherWorksExpanded ||
+          otherWorksExpandedCollection ||
           projectDialog.open ||
           document.hidden
         ) {
@@ -4659,85 +5635,172 @@
       }
 
       function buildOtherWorksOrder() {
-        if (!otherWorksRing || !otherWorksGalleryGrid) return;
-        releaseVideoPool(otherWorksRingVideos);
-        releaseVideoPool(otherWorksGalleryVideos);
-        otherWorksRing.textContent = "";
-        otherWorksGalleryGrid.textContent = "";
-        otherWorksRingVideos = [];
-        otherWorksGalleryVideos = [];
+        if (!otherWorksCarousels || !otherWorksGalleryGrids) return;
+        releaseAllOtherWorksVideos();
+        otherWorksCarousels.textContent = "";
+        otherWorksGalleryGrids.textContent = "";
+        otherWorksCollectionStates = [];
         otherWorksRingAngle = 0;
-        otherWorksRing.style.setProperty("--ring-angle", "0deg");
 
-        var randomizedRing = shuffleOtherWorks(otherWorks);
-        var angleStep = randomizedRing.length ? 360 / randomizedRing.length : 60;
+        otherWorksCollections.forEach(function (collection, collectionIndex) {
+          var wrap = document.createElement("div");
+          wrap.className = "other-works-carousel-wrap";
 
-        randomizedRing.forEach(function (work, index) {
-          var ringCard = document.createElement("div");
-          ringCard.className = "other-works-ring-card";
-          ringCard.style.setProperty("--card-angle", (index * angleStep) + "deg");
-          var ringVideoEntry = createOtherWorksPreviewVideo(
-            (work.media && work.media.previewSrc) || (work.media && work.media.src) || ""
-          );
-          ringCard.appendChild(ringVideoEntry.element);
-          otherWorksRing.appendChild(ringCard);
-          otherWorksRingVideos.push(ringVideoEntry);
-        });
+          var title = document.createElement("h2");
+          title.className = "other-works-carousel-title";
+          title.textContent = collection.title;
 
-        otherWorks.forEach(function (work) {
-          var galleryCard = document.createElement("button");
-          galleryCard.type = "button";
-          galleryCard.className = "other-works-gallery-card";
-          var thumb = document.createElement("span");
-          thumb.className = "other-works-thumb";
-          var galleryVideoEntry = createOtherWorksPreviewVideo(
-            (work.media && work.media.previewSrc) || (work.media && work.media.src) || ""
-          );
-          thumb.appendChild(galleryVideoEntry.element);
-          var titleSpan = document.createElement("span");
-          titleSpan.className = "other-works-card-title";
-          titleSpan.textContent = work.title;
-          galleryCard.appendChild(thumb);
-          galleryCard.appendChild(titleSpan);
-          galleryCard.addEventListener("click", function () {
-            if (!introFinished) return;
-            openProjectDialog(work, thumb);
+          var trigger = document.createElement("button");
+          trigger.className = "other-works-carousel-trigger";
+          trigger.type = "button";
+          trigger.setAttribute("aria-label", "Expand " + collection.title + " gallery");
+
+          var ringElement = document.createElement("div");
+          ringElement.className = "other-works-ring";
+          ringElement.setAttribute("aria-hidden", "true");
+          var spinOffset = collectionIndex * 24;
+          ringElement.style.setProperty("--ring-angle", spinOffset + "deg");
+          trigger.appendChild(ringElement);
+
+          var hint = document.createElement("p");
+          hint.className = "other-works-hint";
+          hint.textContent = "click to expand gallery";
+
+          wrap.appendChild(title);
+          wrap.appendChild(trigger);
+          wrap.appendChild(hint);
+          otherWorksCarousels.appendChild(wrap);
+
+          var galleryView = document.createElement("div");
+          galleryView.className = "other-works-gallery-view";
+          galleryView.hidden = true;
+          otherWorksGalleryGrids.appendChild(galleryView);
+
+          var ringVideos = [];
+          var ringCards = [];
+          var galleryVideos = [];
+          var allWorks = getCollectionWorks(collection);
+          var randomizedRing = shuffleOtherWorks(allWorks).slice(0, 5);
+          var angleStep = randomizedRing.length ? 360 / randomizedRing.length : 72;
+
+          randomizedRing.forEach(function (work, index) {
+            var cardAngle = index * angleStep;
+            var ringCard = document.createElement("div");
+            ringCard.className = "other-works-ring-card";
+            ringCard.style.setProperty("--card-angle", cardAngle + "deg");
+            var cardAspect = (work.media && work.media.aspectRatio) || "9 / 16";
+            var numericRatio = parseAspectRatio(cardAspect) || (9 / 16);
+            ringCard.style.setProperty("--card-aspect", cardAspect);
+            ringCard.style.setProperty("--card-width-scale", Math.sqrt(numericRatio).toFixed(4));
+            var ringMediaNode = createOtherWorksMediaPreview(work.media, ringVideos, "");
+            if (ringMediaNode) {
+              ringCard.appendChild(ringMediaNode);
+            }
+            ringElement.appendChild(ringCard);
+            ringCards.push({ element: ringCard, cardAngle: cardAngle });
           });
-          otherWorksGalleryGrid.appendChild(galleryCard);
-          otherWorksGalleryVideos.push(galleryVideoEntry);
+
+          if (collection.sections && collection.sections.length) {
+            var sectionsWrap = document.createElement("div");
+            sectionsWrap.className = "other-works-gallery-sections";
+            collection.sections.forEach(function (section) {
+              var sectionBox = document.createElement("div");
+              sectionBox.className = "other-works-gallery-section";
+              var heading = document.createElement("h3");
+              heading.className = "other-works-section-title";
+              heading.textContent = section.title;
+              var sectionGrid = document.createElement("div");
+              sectionGrid.className = "other-works-gallery-grid";
+              if (section.thumbAspectRatio) {
+                sectionGrid.style.setProperty("--thumb-aspect", section.thumbAspectRatio);
+              }
+              appendOtherWorksGalleryCards(sectionGrid, section.works || [], galleryVideos);
+              sectionBox.appendChild(heading);
+              sectionBox.appendChild(sectionGrid);
+              sectionsWrap.appendChild(sectionBox);
+            });
+            galleryView.appendChild(sectionsWrap);
+          } else {
+            var galleryGrid = document.createElement("div");
+            galleryGrid.className = "other-works-gallery-grid";
+            appendOtherWorksGalleryCards(galleryGrid, allWorks, galleryVideos);
+            galleryView.appendChild(galleryGrid);
+          }
+
+          trigger.addEventListener("click", function () {
+            if (!introFinished) return;
+            setOtherWorksExpanded(collection.id);
+          });
+
+          var state = {
+            id: collection.id,
+            meta: collection.meta,
+            ringElement: ringElement,
+            ringCards: ringCards,
+            ringVideos: ringVideos,
+            galleryView: galleryView,
+            galleryVideos: galleryVideos,
+            spinOffset: spinOffset
+          };
+          updateOtherWorksRingDepth(state, spinOffset);
+          otherWorksCollectionStates.push(state);
         });
       }
 
       function syncOtherWorksMedia() {
-        if (!cardsRevealed || currentView !== "other-works" || projectDialog.open || document.hidden) {
+        if (
+          !cardsRevealed ||
+          currentView !== "other-works" ||
+          projectDialog.open ||
+          (seriesDialog && seriesDialog.open) ||
+          document.hidden
+        ) {
           stopOtherWorksSpin();
           if (currentView !== "other-works" || isMobileViewport()) {
-            releaseVideoPool(otherWorksRingVideos);
-            releaseVideoPool(otherWorksGalleryVideos);
+            releaseAllOtherWorksVideos();
           } else {
-            pauseVideoPool(otherWorksRingVideos);
-            pauseVideoPool(otherWorksGalleryVideos);
+            pauseAllOtherWorksVideos();
           }
           return;
         }
-        if (otherWorksExpanded) {
+        if (otherWorksExpandedCollection) {
           stopOtherWorksSpin();
-          releaseVideoPool(otherWorksRingVideos);
-          playVideoPool(otherWorksGalleryVideos);
+          for (var i = 0; i < otherWorksCollectionStates.length; i++) {
+            var state = otherWorksCollectionStates[i];
+            releaseVideoPool(state.ringVideos);
+            if (state.id === otherWorksExpandedCollection) {
+              playVideoPool(state.galleryVideos);
+            } else {
+              releaseVideoPool(state.galleryVideos);
+            }
+          }
         } else {
-          releaseVideoPool(otherWorksGalleryVideos);
-          playVideoPool(otherWorksRingVideos);
+          for (var j = 0; j < otherWorksCollectionStates.length; j++) {
+            var ringState = otherWorksCollectionStates[j];
+            releaseVideoPool(ringState.galleryVideos);
+            playVideoPool(ringState.ringVideos);
+          }
           startOtherWorksSpin();
         }
       }
 
-      function setOtherWorksExpanded(expanded) {
-        otherWorksExpanded = Boolean(expanded);
-        if (otherWorksCarouselWrap) {
-          otherWorksCarouselWrap.hidden = otherWorksExpanded;
+      function setOtherWorksExpanded(collectionId) {
+        otherWorksExpandedCollection = collectionId || null;
+        if (otherWorksCarousels) {
+          otherWorksCarousels.hidden = Boolean(otherWorksExpandedCollection);
         }
         if (otherWorksGallery) {
-          otherWorksGallery.hidden = !otherWorksExpanded;
+          otherWorksGallery.hidden = !otherWorksExpandedCollection;
+        }
+        for (var i = 0; i < otherWorksCollectionStates.length; i++) {
+          var state = otherWorksCollectionStates[i];
+          var isSelected = state.id === otherWorksExpandedCollection;
+          if (state.galleryView) {
+            state.galleryView.hidden = !isSelected;
+          }
+          if (isSelected && otherWorksGalleryMeta) {
+            otherWorksGalleryMeta.textContent = state.meta || "";
+          }
         }
         if (layoutElement) layoutElement.scrollTop = 0;
         mainElement.scrollTop = 0;
@@ -4747,16 +5810,9 @@
         syncOtherWorksMedia();
       }
 
-      if (otherWorksTrigger) {
-        otherWorksTrigger.addEventListener("click", function () {
-          if (!introFinished) return;
-          setOtherWorksExpanded(true);
-        });
-      }
-
       if (otherWorksGalleryBack) {
         otherWorksGalleryBack.addEventListener("click", function () {
-          setOtherWorksExpanded(false);
+          setOtherWorksExpanded(null);
         });
       }
 
@@ -4821,17 +5877,22 @@
         }
 
         if (view === "other-works") {
-          otherWorksExpanded = false;
-          if (otherWorksCarouselWrap) otherWorksCarouselWrap.hidden = false;
+          if (seriesDialog && seriesDialog.open) {
+            finishClosingSeriesDialog();
+          }
+          otherWorksExpandedCollection = null;
+          if (otherWorksCarousels) otherWorksCarousels.hidden = false;
           if (otherWorksGallery) otherWorksGallery.hidden = true;
           buildOtherWorksOrder();
         } else {
-          otherWorksExpanded = false;
-          if (otherWorksCarouselWrap) otherWorksCarouselWrap.hidden = false;
+          if (seriesDialog && seriesDialog.open) {
+            finishClosingSeriesDialog();
+          }
+          otherWorksExpandedCollection = null;
+          if (otherWorksCarousels) otherWorksCarousels.hidden = false;
           if (otherWorksGallery) otherWorksGallery.hidden = true;
           stopOtherWorksSpin();
-          releaseVideoPool(otherWorksRingVideos);
-          releaseVideoPool(otherWorksGalleryVideos);
+          releaseAllOtherWorksVideos();
         }
 
         if (layoutElement) {
