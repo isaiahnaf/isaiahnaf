@@ -12,6 +12,24 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      if (window.location.protocol === "file:") return;
+      var targetPath = null;
+      try {
+        targetPath = sessionStorage.getItem("spa-redirect");
+        if (targetPath) sessionStorage.removeItem("spa-redirect");
+      } catch (e) { }
+      if (!targetPath && window.location.search) {
+        var params = new URLSearchParams(window.location.search);
+        targetPath = params.get("p");
+      }
+      if (targetPath) {
+        targetPath = targetPath.replace(/\/+$/, "") || "/";
+        window.history.replaceState(null, "", targetPath);
+      }
+    })();
+  </script>
 
   <style>
     /* Theme colors */
@@ -21,7 +39,7 @@
       --fg: #141414;
       --mute: #7a7a75;
       --line: #d9d9d3;
-      --acc: #2f5bff;
+      --acc: #e93378;
 
       box-sizing: border-box;
     }
@@ -60,12 +78,15 @@
     }
 
     a {
-      color: inherit;
+      color: var(--acc);
       text-decoration-color: var(--acc);
       text-underline-offset: 3px;
     }
 
-    a:hover,
+    a:hover {
+      opacity: 0.8;
+    }
+
     button:hover {
       color: var(--acc);
     }
@@ -142,7 +163,8 @@
       animation: sidebar-heading-highlight 0.55s ease-in 4.95s both;
     }
 
-    .intro-active .floating-nav {
+    .intro-active .floating-nav,
+    .intro-active .nav-toggle {
       opacity: 0;
       animation: page-reveal 0.65s ease 4.95s both;
     }
@@ -340,6 +362,10 @@
       pointer-events: none;
     }
 
+    .sidebar-header {
+      width: 100%;
+    }
+
     .sidebar-heading {
       position: relative;
       display: table;
@@ -383,6 +409,14 @@
     }
 
     /* Navigation */
+    .nav-toggle {
+      display: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
     nav {
       display: flex;
       flex-wrap: wrap;
@@ -509,15 +543,38 @@
 
     @media (min-width: 761px) {
 
-      body[data-view="experience"] main>section#experience:not([hidden]),
-      body[data-view="about"] main>section#about:not([hidden]) {
+      body[data-view="experience"] main>section#experience:not([hidden]) {
         --view-fade-top: calc(var(--view-title-clearance, 150px) + 112px);
         --view-fade-bottom: calc(var(--view-title-clearance, 150px) + 32px);
         padding-bottom: calc(var(--view-title-clearance, 150px) + 120px);
       }
 
+      body[data-view="about"] main>section#about:not([hidden]),
+      body[data-view="contact"] main>section#contact:not([hidden]) {
+        padding: 40px 24px;
+      }
+
+      body[data-view="about"]:not(.is-about-scrollable) main>section#about:not([hidden]),
+      body[data-view="contact"]:not(.is-contact-scrollable) main>section#contact:not([hidden]) {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      body[data-view="about"]:not(.is-about-scrollable) .scroll-fade-blur,
+      body[data-view="contact"]:not(.is-contact-scrollable) .scroll-fade-blur {
+        display: none;
+      }
+
+      body[data-view="about"].is-about-scrollable main>section#about:not([hidden]),
+      body[data-view="contact"].is-contact-scrollable main>section#contact:not([hidden]) {
+        --view-fade-top: calc(var(--view-title-clearance, 150px) + 112px);
+        --view-fade-bottom: calc(var(--view-title-clearance, 150px) + 32px);
+        padding: 32px 24px calc(var(--view-title-clearance, 150px) + 120px);
+      }
+
       body[data-view="experience"] .scroll-fade-blur,
-      body[data-view="about"] .scroll-fade-blur {
+      body[data-view="about"].is-about-scrollable .scroll-fade-blur,
+      body[data-view="contact"].is-contact-scrollable .scroll-fade-blur {
         height: calc(var(--view-title-clearance, 150px) + 112px);
         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 80px, #000 100%);
         mask-image: linear-gradient(to bottom, transparent 0%, #000 80px, #000 100%);
@@ -539,11 +596,11 @@
     /* About */
     .about-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
       align-items: center;
-      gap: clamp(28px, 4vw, 56px);
+      gap: clamp(28px, 4vw, 52px);
       width: 100%;
-      max-width: 840px;
+      max-width: 780px;
       margin: auto;
       text-align: left;
     }
@@ -601,11 +658,72 @@
       font-size: 12px;
     }
 
+    /* Contact */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-item:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-label {
+      color: var(--mute);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .contact-link {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-values {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .contact-subitem {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .contact-sublabel {
+      color: var(--mute);
+      font-size: 12px;
+    }
+
     /* Resume */
     .resume {
       width: 100%;
       max-width: 760px;
       margin: 0 auto;
+      font-family: Helvetica, Arial, sans-serif;
+      letter-spacing: -0.015em;
       text-align: left;
     }
 
@@ -618,7 +736,7 @@
       margin: 0 0 4px;
       font-size: clamp(22px, 2.5vw, 26px);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
 
     .resume-contact {
@@ -636,6 +754,7 @@
       padding-bottom: 4px;
       border-bottom: 1px solid var(--fg);
       color: var(--fg);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
       font-size: 14.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -1286,8 +1405,108 @@
       .sidebar {
         grid-column: 1;
         grid-row: 1;
+        z-index: 10;
         justify-content: flex-start;
-        padding: max(22px, calc(env(safe-area-inset-top, 0px) + 12px)) 16px 16px;
+        overflow: visible;
+        padding: max(18px, calc(env(safe-area-inset-top, 0px) + 10px)) 16px 14px;
+      }
+
+      .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .sidebar-heading {
+        margin: 0;
+      }
+
+      .sidebar-copy {
+        display: none;
+      }
+
+      .nav-toggle {
+        position: relative;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 36px;
+        height: 36px;
+        margin: -6px -4px -6px 0;
+        color: var(--fg);
+      }
+
+      .nav-toggle-lines {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 20px;
+      }
+
+      .nav-toggle-lines span {
+        display: block;
+        width: 100%;
+        height: 1.5px;
+        background: currentColor;
+        transform-origin: center;
+        transition: transform 0.22s ease, opacity 0.18s ease;
+      }
+
+      .nav-toggle[aria-expanded="true"] .nav-toggle-lines span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+
+      .nav-toggle[aria-expanded="true"] .nav-toggle-lines span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-toggle[aria-expanded="true"] .nav-toggle-lines span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
+
+      .floating-nav {
+        position: absolute;
+        z-index: 12;
+        top: 100%;
+        left: 0;
+        right: 0;
+        align-items: flex-end;
+        gap: 10px;
+        padding: 14px 16px 18px;
+        border-bottom: 1px solid #fff;
+        background: var(--sidebar-bg);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+          opacity 0.22s ease,
+          transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+          visibility 0s linear 0.22s;
+      }
+
+      .intro-active .floating-nav {
+        opacity: 0;
+        animation: none;
+      }
+
+      .sidebar.is-menu-open .floating-nav {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition:
+          opacity 0.22s ease,
+          transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+          visibility 0s;
+      }
+
+      .floating-nav button {
+        padding: 2px 4px;
+        font-size: 14px;
       }
 
       .sidebar-bg {
@@ -1301,26 +1520,56 @@
       }
 
       #home {
-        padding-top: 12px;
-        padding-bottom: calc(var(--view-title-clearance, 108px) + 12px);
+        height: 100%;
+        justify-content: flex-start;
+        padding-top: 10px;
+        padding-bottom: calc(var(--view-title-clearance, 108px) + 10px);
       }
 
       .carousel-counter {
-        margin: 0 0 12px;
+        flex: 0 0 auto;
+        margin: 0 0 10px;
+      }
+
+      .carousel-stage {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0%;
+        min-height: 0;
+        width: 100%;
       }
 
       .grid {
-        gap: 12px;
-        padding: 8px 0;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+        flex: 1 1 0%;
+        min-height: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        height: 100%;
+        padding: 0 16px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        touch-action: pan-y;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
       }
 
       .project-card {
-        flex-basis: min(62vw, calc(100% - 32px));
+        flex: 0 0 auto;
+        width: min(82vw, 380px);
+        padding: 4px;
+        transform:
+          rotateX(var(--carousel-rotation, 0deg)) scale(var(--carousel-scale, 1));
+      }
+
+      .project-card.is-active,
+      .project-card:has(:focus-visible) {
+        transform:
+          rotateX(var(--carousel-rotation, 0deg)) scale(calc(var(--carousel-scale, 1) * 1.05));
       }
 
       .project-details {
+        inset: auto 2px 2px;
         max-height: 76%;
       }
 
@@ -1488,24 +1737,13 @@
       }
     }
 
-    @media (max-width: 520px) {
-      .floating-nav {
-        gap: 6px;
-        max-width: calc(100vw - 24px);
-      }
-
-      .floating-nav button {
-        font-size: 11px;
-      }
-    }
-
     @media (max-width: 760px) and (max-height: 640px) {
       .grid {
-        padding: 6px 0;
+        padding: 0 14px;
       }
 
       .project-card {
-        flex-basis: min(60vw, calc(100% - 32px));
+        width: min(76vw, 340px);
       }
     }
 
@@ -1524,7 +1762,8 @@
       .intro-active .sidebar-bg,
       .intro-active .sidebar-heading,
       .intro-active .sidebar-copy,
-      .intro-active .floating-nav {
+      .intro-active .floating-nav,
+      .intro-active .nav-toggle {
         opacity: 1;
         transform: none;
         animation: none;
@@ -1560,8 +1799,18 @@
   <div class="layout">
     <aside class="sidebar" aria-label="Introduction and navigation">
       <div class="sidebar-bg" aria-hidden="true"></div>
-      <p class="sidebar-heading">hi, i'm isaiah nafarrete</p>
-      <nav class="floating-nav" aria-label="Menu">
+      <div class="sidebar-header">
+        <p class="sidebar-heading">hi, i'm isaiah nafarrete</p>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu">
+          <span class="nav-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+      <nav class="floating-nav" id="mobile-nav" aria-label="Menu">
         <span class="nav-highlight" aria-hidden="true"></span>
         <p class="sidebar-copy">I'm a motion designer and video editor studying Cognitive Science at UC San Diego.</p>
         <p class="sidebar-copy">I'm passionate about creating engaging visual content and telling stories through
@@ -1571,6 +1820,7 @@
         <button data-view="other-works">Other works</button>
         <button data-view="about">About</button>
         <button data-view="experience">Experience</button>
+        <button data-view="contact">Contact</button>
       </nav>
     </aside>
 
@@ -1624,9 +1874,10 @@
             from there,
             I fell in love with digital media.
 
-            I discovered software like Adobe After Effects and Cinema 4D, fell into deeper rabbitholes regarding
-            plugins, scripts
-            and extensions, and the rest is history.
+            <b>Currently learning:
+
+              - DaVinci Resolve
+              - Blender</b>
           </div>
 
           <aside class="about-media" aria-label="About photos">
@@ -1879,6 +2130,42 @@
       <!-- Other works page -->
       <section id="other-works" hidden>
         <p class="empty-state">More work will be added here.</p>
+      </section>
+
+      <!-- Contact page -->
+      <section id="contact" hidden>
+        <ul class="contact-list">
+          <!-- Copy any <li class="contact-item"> block below to add a new link -->
+          <li class="contact-item">
+            <span class="contact-label">Email</span>
+            <a class="contact-link" href="mailto:innworks00@gmail.com">innworks00@gmail.com</a>
+          </li>
+          <li class="contact-item">
+            <span class="contact-label">Instagram</span>
+            <div class="contact-values">
+              <div class="contact-subitem">
+                <span class="contact-sublabel">personal</span>
+                <a class="contact-link" href="https://www.instagram.com/isaiah.nafarrete" target="_blank"
+                  rel="noopener noreferrer">@isaiah.nafarrete</a>
+              </div>
+              <div class="contact-subitem">
+                <span class="contact-sublabel">personal media</span>
+                <a class="contact-link" href="https://www.instagram.com/iinarchives" target="_blank"
+                  rel="noopener noreferrer">@iinarchives</a>
+              </div>
+              <div class="contact-subitem">
+                <span class="contact-sublabel">edits</span>
+                <a class="contact-link" href="https://www.instagram.com/tudasai" target="_blank"
+                  rel="noopener noreferrer">@tudasai</a>
+              </div>
+            </div>
+          </li>
+          <li class="contact-item">
+            <span class="contact-label">LinkedIn</span>
+            <a class="contact-link" href="https://www.linkedin.com/in/isaiahnafarrete/" target="_blank"
+              rel="noopener noreferrer">in/isaiahnafarrete</a>
+          </li>
+        </ul>
       </section>
 
     </main>
@@ -2170,7 +2457,9 @@
       projectGrid.appendChild(carouselFragment);
 
       var intro = document.querySelector(".intro-screen");
-      var views = ["home", "about", "experience", "other-works"];
+      var views = ["home", "about", "experience", "other-works", "contact"];
+      var sidebarElement = document.querySelector(".sidebar");
+      var navToggle = document.querySelector(".nav-toggle");
       var navigation = document.querySelector(".floating-nav");
       var highlight = navigation.querySelector(".nav-highlight");
       var layoutElement = document.querySelector(".layout");
@@ -2202,7 +2491,8 @@
         home: "selected works",
         about: "about",
         experience: "education & experience",
-        "other-works": "other works"
+        "other-works": "other works",
+        contact: "contact"
       };
       var viewTitleTransitionTimer = null;
       var viewTitleCharStaggerMs = 24;
@@ -2485,11 +2775,19 @@
       function updateMobileScrollMode() {
         var savedLayoutScroll = layoutElement ? layoutElement.scrollTop : 0;
         var shouldScroll = false;
+        var shouldScrollDesktopAbout = false;
         document.body.classList.remove("is-mobile-scroll-view");
+        document.body.classList.remove("is-about-scrollable");
+        document.body.classList.remove("is-contact-scrollable");
         if (isMobileViewport() && currentView && currentView !== "home") {
           var activeSection = document.getElementById(currentView);
           if (activeSection && activeSection.scrollHeight > activeSection.clientHeight + 2) {
             shouldScroll = true;
+          }
+        } else if (!isMobileViewport() && (currentView === "about" || currentView === "contact")) {
+          var desktopSection = document.getElementById(currentView);
+          if (desktopSection && desktopSection.scrollHeight > desktopSection.clientHeight + 2) {
+            shouldScrollDesktopAbout = true;
           }
         }
         if (shouldScroll) {
@@ -2497,6 +2795,9 @@
           if (layoutElement && savedLayoutScroll > 0) {
             layoutElement.scrollTop = savedLayoutScroll;
           }
+        }
+        if (shouldScrollDesktopAbout) {
+          document.body.classList.add(currentView === "contact" ? "is-contact-scrollable" : "is-about-scrollable");
         }
         updateViewTitleClearance();
       }
@@ -2816,66 +3117,11 @@
           video.addEventListener("canplay", hideDialogStatus);
           video.addEventListener("playing", hideDialogStatus);
           var usingPreviewFallback = false;
-          var fallbackAudio = null;
-          function attachFallbackAudio() {
-            if (fallbackAudio || !work.media.src) return;
-            fallbackAudio = document.createElement("audio");
-            fallbackAudio.preload = "auto";
-            fallbackAudio.loop = true;
-            fallbackAudio.hidden = true;
-            fallbackAudio.muted = video.muted;
-            fallbackAudio.volume = video.volume;
-            fallbackAudio.src = work.media.src;
-            fallbackAudio.addEventListener("error", function () {
-              if (fallbackAudio && fallbackAudio.parentNode) {
-                fallbackAudio.parentNode.removeChild(fallbackAudio);
-              }
-              fallbackAudio = null;
-            });
-            function syncAudioTime() {
-              if (!fallbackAudio) return;
-              if (Math.abs((fallbackAudio.currentTime || 0) - (video.currentTime || 0)) > 0.25) {
-                try {
-                  fallbackAudio.currentTime = video.currentTime || 0;
-                } catch (e) { }
-              }
-            }
-            function playFallbackAudio() {
-              if (!fallbackAudio || video.paused) return;
-              syncAudioTime();
-              fallbackAudio.muted = video.muted;
-              fallbackAudio.volume = video.volume;
-              var audioPromise = fallbackAudio.play();
-              if (audioPromise && typeof audioPromise.catch === "function") {
-                audioPromise.catch(function () { });
-              }
-            }
-            video.addEventListener("play", playFallbackAudio);
-            video.addEventListener("playing", playFallbackAudio);
-            video.addEventListener("pause", function () {
-              if (fallbackAudio && !fallbackAudio.paused) {
-                fallbackAudio.pause();
-              }
-            });
-            video.addEventListener("waiting", function () {
-              if (fallbackAudio && !fallbackAudio.paused) {
-                fallbackAudio.pause();
-              }
-            });
-            video.addEventListener("seeked", syncAudioTime);
-            video.addEventListener("volumechange", function () {
-              if (!fallbackAudio) return;
-              fallbackAudio.muted = video.muted;
-              fallbackAudio.volume = video.volume;
-            });
-            projectDialogMedia.appendChild(fallbackAudio);
-          }
           video.addEventListener("error", function () {
             if (!usingPreviewFallback && work.media.previewSrc && work.media.previewSrc !== work.media.src) {
               usingPreviewFallback = true;
               video.loop = true;
-              video.muted = false;
-              attachFallbackAudio();
+              video.muted = true;
               video.src = work.media.previewSrc;
               var fallbackPlayPromise = video.play();
               if (fallbackPlayPromise && typeof fallbackPlayPromise.catch === "function") {
@@ -2968,11 +3214,12 @@
       }
 
       function finishClosingProjectDialog() {
-        projectDialogMedia.querySelectorAll("video, audio").forEach(function (mediaElement) {
-          mediaElement.pause();
-          mediaElement.removeAttribute("src");
-          mediaElement.load();
-        });
+        var dialogVideo = projectDialogMedia.querySelector("video");
+        if (dialogVideo) {
+          dialogVideo.pause();
+          dialogVideo.removeAttribute("src");
+          dialogVideo.load();
+        }
         if (projectDialog.open) projectDialog.close();
         if (projectDialogAnimation) {
           projectDialogAnimation.cancel();
@@ -3024,19 +3271,32 @@
         if (event.target === projectDialog) closeProjectDialog();
       });
 
+      function getCarouselScrollPos(vertical) {
+        return vertical ? projectGrid.scrollTop : projectGrid.scrollLeft;
+      }
+
+      function setCarouselScrollPos(vertical, value) {
+        if (vertical) {
+          projectGrid.scrollTop = value;
+        } else {
+          projectGrid.scrollLeft = value;
+        }
+      }
+
       function measureCarouselMetrics() {
         var count = works.length;
-        var clientWidth = projectGrid.clientWidth;
-        if (!count || carouselCards.length < count * 2 || !clientWidth) {
+        var vertical = isMobileViewport();
+        var viewportSize = vertical ? projectGrid.clientHeight : projectGrid.clientWidth;
+        if (!count || carouselCards.length < count * 2 || !viewportSize) {
           carouselMetrics = null;
           return null;
         }
 
         for (var i = 0; i < carouselCards.length; i++) {
           var item = carouselCards[i];
-          var width = item.element.offsetWidth;
-          item.width = width;
-          item.center = item.element.offsetLeft + width / 2;
+          var size = vertical ? item.element.offsetHeight : item.element.offsetWidth;
+          item.width = size;
+          item.center = (vertical ? item.element.offsetTop : item.element.offsetLeft) + size / 2;
         }
 
         var loopWidth = carouselCards[count].center - carouselCards[0].center;
@@ -3046,7 +3306,8 @@
         }
 
         carouselMetrics = {
-          clientWidth: clientWidth,
+          vertical: vertical,
+          clientWidth: viewportSize,
           count: count,
           anchorCenter: carouselCards[count].center,
           loopWidth: loopWidth
@@ -3055,7 +3316,11 @@
       }
 
       function getCarouselMetrics() {
-        return carouselMetrics || measureCarouselMetrics();
+        var vertical = isMobileViewport();
+        if (carouselMetrics && carouselMetrics.vertical === vertical) {
+          return carouselMetrics;
+        }
+        return measureCarouselMetrics();
       }
 
       function ensureCarouselCentered() {
@@ -3063,7 +3328,7 @@
         var metrics = getCarouselMetrics();
         if (!metrics) return;
 
-        projectGrid.scrollLeft = metrics.anchorCenter - metrics.clientWidth / 2;
+        setCarouselScrollPos(metrics.vertical, metrics.anchorCenter - metrics.clientWidth / 2);
         carouselInitialized = true;
       }
 
@@ -3071,7 +3336,7 @@
         var metrics = getCarouselMetrics();
         if (!metrics) return 0;
 
-        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+        var center = getCarouselScrollPos(metrics.vertical) + metrics.clientWidth / 2;
         var minCenter = metrics.anchorCenter - metrics.loopWidth * 0.5;
         var maxCenter = metrics.anchorCenter + metrics.loopWidth * 0.5;
         var shift = 0;
@@ -3084,7 +3349,7 @@
         }
 
         if (shift !== 0) {
-          projectGrid.scrollLeft += shift;
+          setCarouselScrollPos(metrics.vertical, getCarouselScrollPos(metrics.vertical) + shift);
           if (carouselSnapState) {
             carouselSnapState.startScrollLeft += shift;
           }
@@ -3229,13 +3494,15 @@
         ) {
           pendingResizeRecenter = false;
           cancelCarouselSnap();
-          projectGrid.scrollLeft =
-            carouselCards[lastCenteredCardIndex].center - metrics.clientWidth / 2;
+          setCarouselScrollPos(
+            metrics.vertical,
+            carouselCards[lastCenteredCardIndex].center - metrics.clientWidth / 2
+          );
         }
 
         normalizeCarouselLoop();
 
-        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+        var center = getCarouselScrollPos(metrics.vertical) + metrics.clientWidth / 2;
         var count = metrics.count;
         var rawIndex = 0;
         var videoEntries = [];
@@ -3249,7 +3516,7 @@
           var absOffset = Math.abs(offset);
           var distance = Math.min(absOffset, 1.4);
           var scale = 1 - distance * 0.18;
-          var rotation = Math.max(-36, Math.min(36, -offset * 28));
+          var rotation = Math.max(-36, Math.min(36, (metrics.vertical ? 1 : -1) * offset * 28));
           var depth = Math.max(1, Math.round(100 - absOffset * 20));
           var maxSideBlur = isMobileViewport() ? 7 : 3;
           var blurSlope = isMobileViewport() ? 8 : 3.5;
@@ -3301,7 +3568,7 @@
         var metrics = getCarouselMetrics();
         if (!metrics) return null;
 
-        var center = projectGrid.scrollLeft + metrics.clientWidth / 2;
+        var center = getCarouselScrollPos(metrics.vertical) + metrics.clientWidth / 2;
         var closestCard = null;
         var closestDistance = Infinity;
 
@@ -3325,16 +3592,20 @@
         carouselSnapState = null;
       }
 
-      function scrollCarouselTo(targetScrollLeft) {
+      function scrollCarouselTo(targetScrollPos) {
+        var metrics = getCarouselMetrics();
+        var vertical = metrics ? metrics.vertical : isMobileViewport();
         cancelCarouselSnap();
         if (reducedMotionPreference.matches) {
-          projectGrid.scrollLeft = targetScrollLeft;
+          setCarouselScrollPos(vertical, targetScrollPos);
           return;
         }
 
+        var currentScrollPos = getCarouselScrollPos(vertical);
         carouselSnapState = {
-          startScrollLeft: projectGrid.scrollLeft,
-          distance: targetScrollLeft - projectGrid.scrollLeft,
+          vertical: vertical,
+          startScrollLeft: currentScrollPos,
+          distance: targetScrollPos - currentScrollPos,
           startTime: null
         };
 
@@ -3345,8 +3616,10 @@
           }
           var progress = Math.min((timestamp - carouselSnapState.startTime) / 160, 1);
           var easedProgress = 1 - Math.pow(1 - progress, 3);
-          projectGrid.scrollLeft =
-            carouselSnapState.startScrollLeft + carouselSnapState.distance * easedProgress;
+          setCarouselScrollPos(
+            carouselSnapState.vertical,
+            carouselSnapState.startScrollLeft + carouselSnapState.distance * easedProgress
+          );
 
           if (progress < 1) {
             carouselSnapAnimationFrame = window.requestAnimationFrame(animateScroll);
@@ -3374,10 +3647,10 @@
           }
         }
 
-        var targetScrollLeft = item.center - metrics.clientWidth / 2;
-        if (Math.abs(projectGrid.scrollLeft - targetScrollLeft) < 2) return;
+        var targetScrollPos = item.center - metrics.clientWidth / 2;
+        if (Math.abs(getCarouselScrollPos(metrics.vertical) - targetScrollPos) < 2) return;
 
-        scrollCarouselTo(targetScrollLeft);
+        scrollCarouselTo(targetScrollPos);
       }
 
       function handleCarouselScroll() {
@@ -3428,7 +3701,8 @@
         var step = Math.trunc(autoScrollCarry);
         if (step !== 0) {
           autoScrollCarry -= step;
-          projectGrid.scrollLeft += step;
+          var vertical = isMobileViewport();
+          setCarouselScrollPos(vertical, getCarouselScrollPos(vertical) + step);
           updateCarouselCards();
         }
         autoScrollAnimationFrame = window.requestAnimationFrame(stepCarouselAutoScroll);
@@ -3486,15 +3760,17 @@
             stopCarouselAutoScroll();
             cancelCarouselSnap();
             var metrics = getCarouselMetrics();
-            var firstWidth = carouselCards.length ? carouselCards[0].width : 0;
-            var stride = firstWidth +
-              parseFloat(window.getComputedStyle(projectGrid).columnGap);
+            var vertical = metrics ? metrics.vertical : isMobileViewport();
+            var firstSize = carouselCards.length ? carouselCards[0].width : 0;
+            var gridStyles = window.getComputedStyle(projectGrid);
+            var gapSize = parseFloat(vertical ? gridStyles.rowGap : gridStyles.columnGap) || 0;
+            var stride = firstSize + gapSize;
             var maxScrollDelta = (metrics ? stride : 300) * 0.54;
             var scrollDelta = Math.max(
               -maxScrollDelta,
               Math.min(maxScrollDelta, delta * 4)
             );
-            projectGrid.scrollLeft += scrollDelta;
+            setCarouselScrollPos(vertical, getCarouselScrollPos(vertical) + scrollDelta);
             normalizeCarouselLoop();
             scheduleCarouselAutoScroll();
           }
@@ -3652,6 +3928,20 @@
           }
         });
 
+        function completeIntro() {
+          if (introFinished) return;
+          document.documentElement.classList.remove("intro-active");
+          introFinished = true;
+          if (!cardsRevealed) {
+            cardsRevealed = true;
+            if (currentView === "home") {
+              updateCarouselCards();
+            }
+          }
+          revealCurrentViewTitle();
+          scheduleCarouselAutoScroll();
+        }
+
         mainElement.addEventListener("animationstart", function (event) {
           if (event.target === mainElement && event.animationName === "page-reveal") {
             cardsRevealed = true;
@@ -3661,21 +3951,22 @@
           }
         });
 
+        mainElement.addEventListener("animationend", function (event) {
+          if (
+            event.target === mainElement &&
+            event.animationName === "page-reveal" &&
+            (isMobileViewport() || !lastSidebarCopy || window.getComputedStyle(lastSidebarCopy).display === "none")
+          ) {
+            completeIntro();
+          }
+        });
+
         lastSidebarCopy.addEventListener("animationend", function (event) {
           if (
             event.target === lastSidebarCopy &&
             event.animationName === "sidebar-copy-reveal"
           ) {
-            document.documentElement.classList.remove("intro-active");
-            introFinished = true;
-            if (!cardsRevealed) {
-              cardsRevealed = true;
-              if (currentView === "home") {
-                updateCarouselCards();
-              }
-            }
-            revealCurrentViewTitle();
-            scheduleCarouselAutoScroll();
+            completeIntro();
           }
         });
       }
@@ -3707,8 +3998,25 @@
           navigation.querySelector("button");
       }
 
-      // Show a page and update navigation and the URL hash.
-      function show(view) {
+      function getViewFromLocation() {
+        var hashView = location.hash ? location.hash.slice(1).toLowerCase() : "";
+        if (views.indexOf(hashView) >= 0) {
+          return hashView;
+        }
+        if (location.protocol !== "file:") {
+          var pathView = location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+          if (!pathView || pathView === "index.html" || pathView === "home") {
+            return "home";
+          }
+          if (views.indexOf(pathView) >= 0) {
+            return pathView;
+          }
+        }
+        return "home";
+      }
+
+      // Show a page and update navigation and the URL path.
+      function show(view, historyMode) {
         if (views.indexOf(view) < 0) {
           view = "home";
         }
@@ -3751,18 +4059,20 @@
 
         moveHighlight(activeButton());
 
-        if (location.hash !== "#" + view) {
-          history.replaceState(null, "", "#" + view);
-        }
-
-        if (view === "home") {
-          carouselMetrics = null;
-          ensureCarouselCentered();
-          updateCarouselCards();
-          scheduleCarouselAutoScroll();
-        } else {
-          stopCarouselAutoScroll();
-          pauseAllCarouselVideos();
+        var mode = historyMode || "replace";
+        if (mode !== "none") {
+          if (location.protocol !== "file:") {
+            var targetUrl = view === "home" ? "/" : "/" + view;
+            if (location.pathname !== targetUrl || location.hash || location.search) {
+              if (mode === "push") {
+                history.pushState(null, "", targetUrl);
+              } else {
+                history.replaceState(null, "", targetUrl);
+              }
+            }
+          } else if (location.hash) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
         }
 
         if (layoutElement) {
@@ -3774,6 +4084,19 @@
           activeSection.scrollTop = 0;
         }
         updateMobileScrollMode();
+
+        if (view === "home") {
+          if (carouselInitialized && lastCenteredCardIndex >= 0) {
+            pendingResizeRecenter = true;
+          }
+          carouselMetrics = null;
+          ensureCarouselCentered();
+          updateCarouselCards();
+          scheduleCarouselAutoScroll();
+        } else {
+          stopCarouselAutoScroll();
+          pauseAllCarouselVideos();
+        }
       }
 
       navigation.addEventListener("pointerover", function (event) {
@@ -3800,7 +4123,43 @@
         }
       });
 
+      function setMobileMenuOpen(open) {
+        if (!sidebarElement || !navToggle) return;
+        var shouldOpen = Boolean(open) && isMobileViewport();
+        sidebarElement.classList.toggle("is-menu-open", shouldOpen);
+        navToggle.setAttribute("aria-expanded", String(shouldOpen));
+        if (shouldOpen) {
+          moveHighlight(activeButton());
+        }
+      }
+
+      if (navToggle) {
+        navToggle.addEventListener("click", function () {
+          setMobileMenuOpen(!sidebarElement.classList.contains("is-menu-open"));
+        });
+      }
+
+      document.addEventListener("click", function (event) {
+        if (
+          sidebarElement &&
+          sidebarElement.classList.contains("is-menu-open") &&
+          !sidebarElement.contains(event.target)
+        ) {
+          setMobileMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && sidebarElement && sidebarElement.classList.contains("is-menu-open")) {
+          setMobileMenuOpen(false);
+          if (navToggle) navToggle.focus();
+        }
+      });
+
       window.addEventListener("resize", function () {
+        if (!isMobileViewport()) {
+          setMobileMenuOpen(false);
+        }
         moveHighlight(activeButton());
         updateMobileScrollMode();
       });
@@ -3808,12 +4167,17 @@
       // Connect navigation buttons to their pages.
       document.querySelectorAll("button[data-view]").forEach(function (button) {
         button.addEventListener("click", function () {
-          show(button.dataset.view);
+          setMobileMenuOpen(false);
+          show(button.dataset.view, "push");
         });
       });
 
+      window.addEventListener("popstate", function () {
+        show(getViewFromLocation(), "none");
+      });
+
       window.addEventListener("hashchange", function () {
-        show(location.hash.slice(1));
+        show(getViewFromLocation(), "replace");
       });
 
       window.addEventListener("load", function () {
@@ -3839,14 +4203,24 @@
           aboutBlocks.forEach(function (block) {
             var trimmed = block.trim();
             if (!trimmed) return;
+            var lines = trimmed.split(/\r?\n/);
+            var formatted = lines[0];
+            for (var lineIndex = 1; lineIndex < lines.length; lineIndex++) {
+              var nextLine = lines[lineIndex].trim();
+              if (/^-\s/.test(nextLine) && !/<br\s*\/?>\s*$/i.test(formatted)) {
+                formatted += "<br>" + nextLine;
+              } else {
+                formatted += "\n" + lines[lineIndex];
+              }
+            }
             var paragraph = document.createElement("p");
-            paragraph.innerHTML = trimmed;
+            paragraph.innerHTML = formatted;
             aboutCopy.appendChild(paragraph);
           });
         }
       }
 
-      show(location.hash.slice(1));
+      show(getViewFromLocation(), "replace");
     })();
   </script>
 </body>

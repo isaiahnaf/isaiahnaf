@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>isaiah nafarrete</title>
+  <script>
+    (function () {
+      var path = window.location.pathname.replace(/\/+$/, "") || "/";
+      var target = path + window.location.search + window.location.hash;
+      try {
+        sessionStorage.setItem("spa-redirect", target);
+      } catch (e) { }
+      window.location.replace("/?p=" + encodeURIComponent(path));
+    })();
+  </script>
+</head>
+
+<body></body>
+
+</html>
