@@ -743,7 +743,7 @@
     .other-works-carousels {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: center;
+      align-items: end;
       gap: clamp(18px, 2.5vw, 36px);
       width: 100%;
       max-width: 1240px;
@@ -763,19 +763,36 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 4px;
       width: 100%;
       min-width: 0;
+    }
+
+    .other-works-carousel-heading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
 
     .other-works-carousel-title {
       margin: 0;
       font-family: Helvetica, Arial, sans-serif;
-      font-size: clamp(22px, 2.4vw, 30px);
+      font-size: clamp(20px, 2vw, 26px);
       font-weight: 600;
       line-height: 1.1;
       letter-spacing: -0.04em;
       color: var(--fg);
+      text-align: center;
+    }
+
+    .other-works-carousel-subtitle {
+      margin: 0;
+      color: #e93378;
+      font-size: 12px;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       text-align: center;
     }
 
@@ -785,7 +802,7 @@
       place-items: center;
       width: 100%;
       max-width: 460px;
-      height: clamp(220px, 34vh, 300px);
+      height: clamp(185px, 27vh, 235px);
       perspective: 1100px;
       cursor: pointer;
     }
@@ -1733,6 +1750,26 @@
       object-fit: contain;
     }
 
+    .project-dialog-actions {
+      padding-top: 4px;
+    }
+
+    .project-dialog-actions[hidden] {
+      display: none;
+    }
+
+    .project-dialog-more {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .project-dialog-more:hover {
+      border-color: #e93378;
+      color: #e93378;
+    }
+
     /* Floating sub-gallery dialog */
     .series-dialog {
       position: fixed;
@@ -1818,7 +1855,7 @@
 
     .series-dialog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(var(--series-columns, 2), minmax(0, 1fr));
       gap: 20px;
       align-items: start;
     }
@@ -1831,6 +1868,10 @@
       width: 100%;
       text-align: left;
       color: var(--fg);
+    }
+
+    .series-dialog-card.is-wide {
+      grid-column: 1 / -1;
     }
 
     .series-dialog-media {
@@ -2221,7 +2262,7 @@
       }
 
       .other-works-carousel-wrap {
-        gap: 12px;
+        gap: 4px;
       }
 
       .other-works-carousel-title {
@@ -2229,7 +2270,7 @@
       }
 
       .other-works-carousel-trigger {
-        height: clamp(210px, 38dvh, 290px);
+        height: clamp(185px, 31dvh, 235px);
       }
 
       .other-works-ring {
@@ -2766,6 +2807,9 @@
             <p class="project-dialog-summary"></p>
           </div>
           <div class="project-dialog-additional"></div>
+          <div class="project-dialog-actions" hidden>
+            <button class="project-dialog-more" type="button">view more &rarr;</button>
+          </div>
           <section class="project-dialog-section project-dialog-client" hidden>
             <h3>Client</h3>
             <p></p>
@@ -2877,6 +2921,26 @@
             src: "assets/UCSD ASCE Sun God Takeover Teaser.mp4",
             previewSrc: "assets/preview/UCSD ASCE Sun God Takeover Teaser.mp4"
           },
+          galleryItems: [
+            {
+              title: "BTS 1",
+              media: {
+                type: "image",
+                src: "assets/UCSD ASCE SGF Takeover BTS1.png",
+                aspectRatio: "3024 / 4032"
+              },
+              software: []
+            },
+            {
+              title: "BTS 2",
+              media: {
+                type: "image",
+                src: "assets/UCSD ASCE SGF Takeover BTS2.png",
+                aspectRatio: "3024 / 4032"
+              },
+              software: []
+            }
+          ],
           details: [],
           instagram: "https://www.instagram.com/p/DXdCmcLD5uO/",
           metrics: ["64.8k views, 2.3k likes"],
@@ -2884,21 +2948,53 @@
         },
         {
           title: "UCSD Sun God Festival Changeover Slides",
-          description: "ASCE, 2026",
+          description: "Stage slides animated for UCSD's 2026 Sun God Festival.",
           date: "2026",
           media: {
             type: "video",
             src: "assets/UCSD ASCE Stage Slides Portfolio.mp4",
-            previewSrc: "assets/preview/UCSD ASCE Stage Slides Portfolio.mp4"
+            previewSrc: "assets/preview/UCSD ASCE Stage Slides Portfolio.mp4",
+            aspectRatio: "16 / 9"
           },
+          galleryItems: [
+            {
+              title: "Stage Slides Live @ Sun God",
+              media: {
+                type: "video",
+                src: "assets/UCSD ASCE Stage Slides Video.mp4",
+                previewSrc: "assets/UCSD ASCE Stage Slides Video.mp4",
+                aspectRatio: "936 / 1456"
+              },
+              software: [afterEffectsSoftware]
+            },
+            {
+              title: "Vertical Slides",
+              media: {
+                type: "image",
+                src: "assets/UCSD ASCE Stage Slides Vertical.png",
+                aspectRatio: "1170 / 1820"
+              },
+              software: []
+            },
+            {
+              title: "Horizontal Slides",
+              fullWidth: true,
+              media: {
+                type: "image",
+                src: "assets/UCSD ASCE Stage Slides Horizontal.png",
+                aspectRatio: "2860 / 780"
+              },
+              software: []
+            }
+          ],
           details: [],
           instagram: "",
-          metrics: [],
+          metrics: ["19,000+ attendees"],
           software: [afterEffectsSoftware]
         },
         {
           title: "OTA Create-a-thon Teaser",
-          description: "",
+          description: "Teaser made for OTA's \"Create-a-thon\" event.",
           date: "2026",
           media: {
             type: "video",
@@ -3018,7 +3114,8 @@
         },
         {
           id: "asce",
-          title: "UCSD - Associated Students Concerts and Events",
+          title: "Associated Students Concerts and Events",
+          subtitle: "[UCSD]",
           meta: "ASCE \u2022 2025 - 2026",
           works: [
             {
@@ -3105,7 +3202,8 @@
         },
         {
           id: "ota",
-          title: "UCSD - Out the Archive",
+          title: "Out the Archive",
+          subtitle: "[UCSD]",
           meta: "OTA \u2022 2025 - 2026",
           sections: [
             {
@@ -3505,6 +3603,7 @@
       var seriesDialogTrigger = null;
       var seriesDialogClosing = false;
       var seriesDialogCloseTimer = null;
+      var seriesReturnWork = null;
       var carouselCounterTrack = document.querySelector(".carousel-counter-track");
       var projectTemplate = document.querySelector("#project-card-template");
       var projectDialog = document.querySelector("#project-dialog");
@@ -3518,6 +3617,9 @@
       var projectDialogInstagram = projectDialog.querySelector(".project-dialog-instagram");
       var projectDialogMetrics = projectDialog.querySelector(".project-dialog-metrics");
       var projectDialogSoftware = projectDialog.querySelector(".project-dialog-software");
+      var projectDialogActions = projectDialog.querySelector(".project-dialog-actions");
+      var projectDialogMore = projectDialog.querySelector(".project-dialog-more");
+      var activeProjectWork = null;
       var projectDialogTrigger = null;
       var projectDialogAnimation = null;
       var projectDialogClosing = false;
@@ -3558,12 +3660,20 @@
           tile.addEventListener("click", function (event) {
             event.preventDefault();
             if (!introFinished) return;
-            openProjectDialog(work, tile);
+            if (work.items && work.items.length) {
+              openSeriesDialog(work, tile);
+            } else {
+              openProjectDialog(work, tile);
+            }
           });
           detailsBox.style.cursor = "pointer";
           detailsBox.addEventListener("click", function (event) {
             if (!introFinished || event.target.closest("a, button")) return;
-            openProjectDialog(work, tile);
+            if (work.items && work.items.length) {
+              openSeriesDialog(work, tile);
+            } else {
+              openProjectDialog(work, tile);
+            }
           });
         } else if (work.href && work.href !== "#") {
           tile.href = work.href;
@@ -4256,8 +4366,12 @@
       function openProjectDialog(work, trigger) {
         if (!introFinished || !work.media || projectDialog.open) return;
 
+        activeProjectWork = work;
         projectDialogTrigger = trigger;
         projectDialogClosing = false;
+        if (projectDialogActions) {
+          projectDialogActions.hidden = !(work.galleryItems && work.galleryItems.length);
+        }
         projectDialogBack.innerHTML = (seriesDialog && seriesDialog.open)
           ? "&larr; back to " + (seriesDialogTitle.textContent || "gallery")
           : (currentView === "other-works" ? "&larr; back to other works" : "&larr; back to selected works");
@@ -4525,6 +4639,10 @@
         }
         projectDialogTrigger = null;
         projectDialogClosing = false;
+        activeProjectWork = null;
+        if (projectDialogActions) {
+          projectDialogActions.hidden = true;
+        }
       }
 
       function closeProjectDialog() {
@@ -4546,6 +4664,21 @@
       }
 
       projectDialogBack.addEventListener("click", closeProjectDialog);
+      if (projectDialogMore) {
+        projectDialogMore.addEventListener("click", function () {
+          if (!activeProjectWork || !activeProjectWork.galleryItems || !activeProjectWork.galleryItems.length) return;
+          var targetWork = activeProjectWork;
+          var returnTrigger = projectDialogTrigger;
+          finishClosingProjectDialog();
+          openSeriesDialog({
+            title: targetWork.title,
+            client: "ASCE",
+            date: targetWork.date,
+            items: targetWork.galleryItems,
+            software: targetWork.software
+          }, returnTrigger, targetWork);
+        });
+      }
       projectDialog.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
           event.preventDefault();
@@ -4681,7 +4814,13 @@
       }
 
       function canPlayCarouselVideos() {
-        return cardsRevealed && currentView === "home" && !projectDialog.open && !document.hidden;
+        return (
+          cardsRevealed &&
+          currentView === "home" &&
+          !projectDialog.open &&
+          !(seriesDialog && seriesDialog.open) &&
+          !document.hidden
+        );
       }
 
       function playCarouselVideo(video) {
@@ -5082,8 +5221,12 @@
           pauseAllOtherWorksVideos();
           pauseVideoPool(seriesDialogVideos);
         } else if (currentView === "home" && !projectDialog.open) {
-          updateCarouselCards();
-          scheduleCarouselAutoScroll();
+          if (seriesDialog && seriesDialog.open) {
+            playVideoPool(seriesDialogVideos);
+          } else {
+            updateCarouselCards();
+            scheduleCarouselAutoScroll();
+          }
         } else if (currentView === "other-works" && !projectDialog.open) {
           if (seriesDialog && seriesDialog.open) {
             playVideoPool(seriesDialogVideos);
@@ -5408,11 +5551,14 @@
         return videoEntry.element;
       }
 
-      function finishClosingSeriesDialog() {
+      function finishClosingSeriesDialog(skipReturn) {
         if (seriesDialogCloseTimer !== null) {
           window.clearTimeout(seriesDialogCloseTimer);
           seriesDialogCloseTimer = null;
         }
+        var returnWork = !skipReturn ? seriesReturnWork : null;
+        var returnTrigger = seriesDialogTrigger;
+        seriesReturnWork = null;
         releaseVideoPool(seriesDialogVideos);
         seriesDialogVideos = [];
         seriesDialogGrid.textContent = "";
@@ -5421,11 +5567,17 @@
           seriesDialog.close();
         }
         seriesDialogClosing = false;
-        syncOtherWorksMedia();
-        if (seriesDialogTrigger && pointerPosition) {
-          seriesDialogTrigger.focus({ preventScroll: true });
-        }
         seriesDialogTrigger = null;
+        if (returnWork && returnTrigger) {
+          openProjectDialog(returnWork, returnTrigger);
+          return;
+        }
+        updateCarouselCards();
+        scheduleCarouselAutoScroll();
+        syncOtherWorksMedia();
+        if (returnTrigger && pointerPosition) {
+          returnTrigger.focus({ preventScroll: true });
+        }
       }
 
       function closeSeriesDialog() {
@@ -5434,25 +5586,44 @@
         seriesDialog.classList.remove("is-expanded");
         pauseVideoPool(seriesDialogVideos);
         if (reducedMotionPreference.matches) {
-          finishClosingSeriesDialog();
+          finishClosingSeriesDialog(false);
         } else {
-          seriesDialogCloseTimer = window.setTimeout(finishClosingSeriesDialog, 200);
+          seriesDialogCloseTimer = window.setTimeout(function () {
+            finishClosingSeriesDialog(false);
+          }, 200);
         }
       }
 
-      function openSeriesDialog(work, trigger) {
+      function openSeriesDialog(work, trigger, returnWork) {
         if (!introFinished || !work.items || !work.items.length || seriesDialog.open) return;
         if (seriesDialogCloseTimer !== null) {
           window.clearTimeout(seriesDialogCloseTimer);
           seriesDialogCloseTimer = null;
         }
+        seriesReturnWork = returnWork || null;
         seriesDialogTrigger = trigger;
         seriesDialogClosing = false;
+        if (seriesDialogBack) {
+          seriesDialogBack.innerHTML = seriesReturnWork
+            ? "&larr; back to " + seriesReturnWork.title
+            : (currentView === "home" ? "&larr; back to selected works" : "&larr; back to gallery");
+        }
+        if (isMobileViewport()) {
+          releaseAllCarouselVideos();
+        } else {
+          pauseAllCarouselVideos();
+        }
+        stopCarouselAutoScroll();
         releaseVideoPool(seriesDialogVideos);
         seriesDialogVideos = [];
         seriesDialogGrid.textContent = "";
         seriesDialogTitle.textContent = work.title;
         seriesDialogMeta.textContent = work.items.length + " items";
+        var nonWideCount = work.items.filter(function (subItem) {
+          return !subItem.fullWidth;
+        }).length;
+        var columnCount = nonWideCount > 0 ? Math.min(3, nonWideCount) : 1;
+        seriesDialogGrid.style.setProperty("--series-columns", String(columnCount));
 
         work.items.forEach(function (subItem) {
           var itemWork = {
@@ -5469,7 +5640,7 @@
 
           var card = document.createElement("button");
           card.type = "button";
-          card.className = "series-dialog-card";
+          card.className = subItem.fullWidth ? "series-dialog-card is-wide" : "series-dialog-card";
 
           var mediaBox = document.createElement("span");
           mediaBox.className = "series-dialog-media";
@@ -5662,9 +5833,20 @@
           var wrap = document.createElement("div");
           wrap.className = "other-works-carousel-wrap";
 
+          var heading = document.createElement("div");
+          heading.className = "other-works-carousel-heading";
+
           var title = document.createElement("h2");
           title.className = "other-works-carousel-title";
           title.textContent = collection.title;
+          heading.appendChild(title);
+
+          if (collection.subtitle) {
+            var subtitle = document.createElement("p");
+            subtitle.className = "other-works-carousel-subtitle";
+            subtitle.textContent = collection.subtitle;
+            heading.appendChild(subtitle);
+          }
 
           var trigger = document.createElement("button");
           trigger.className = "other-works-carousel-trigger";
@@ -5682,7 +5864,7 @@
           hint.className = "other-works-hint";
           hint.textContent = "click to expand gallery";
 
-          wrap.appendChild(title);
+          wrap.appendChild(heading);
           wrap.appendChild(trigger);
           wrap.appendChild(hint);
           otherWorksCarousels.appendChild(wrap);
@@ -5894,7 +6076,7 @@
 
         if (view === "other-works") {
           if (seriesDialog && seriesDialog.open) {
-            finishClosingSeriesDialog();
+            finishClosingSeriesDialog(true);
           }
           otherWorksExpandedCollection = null;
           if (otherWorksCarousels) otherWorksCarousels.hidden = false;
@@ -5902,7 +6084,7 @@
           buildOtherWorksOrder();
         } else {
           if (seriesDialog && seriesDialog.open) {
-            finishClosingSeriesDialog();
+            finishClosingSeriesDialog(true);
           }
           otherWorksExpandedCollection = null;
           if (otherWorksCarousels) otherWorksCarousels.hidden = false;
